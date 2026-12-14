@@ -1,9 +1,9 @@
 # Vesper
 
-**Fast, private AI desktop workspace for Windows.**
+**Fast, private AI workspace for Windows & Android.**
 
 - **Website:** https://zstudio-lab.github.io/Vesper/
-- **Download:** https://zstudio-lab.github.io/Vesper/download.html
-- **Latest Release:** https://github.com/ZStudio-lab/Vesper/releases/latest
+- **Download (Windows & Android):** https://zstudio-lab.github.io/Vesper/download.html
+- **Latest Release (v1.0.0):** https://github.com/ZStudio-lab/Vesper/releases/tag/v1.0.0
 
-> Proprietary desktop software. &copy; 2026 Vesper. All rights reserved.
+> Proprietary software. &copy; 2026 Vesper. All rights reserved.
