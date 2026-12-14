@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vesper — Fast, Private AI Desktop Workspace</title>
+    <meta
+      name="description"
+      content="Meet Vesper: a calm, proprietary Windows desktop AI workspace crafted in the spirit of Claude Desktop. Bring your own keys for frontier and local models."
+    />
+    <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Minimal Claude-style Navigation -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-lockup" aria-label="Vesper Home">
+          <img src="./vesper-icon.svg" alt="" class="brand-mark" width="26" height="26" />
+          <span class="brand-name">Vesper</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#overview">Overview</a>
+          <a href="#quick-entry">Quick Entry</a>
+          <a href="#artifacts">Artifacts</a>
+          <a href="#models">Models</a>
+          <a href="#security">Privacy</a>
+          <a href="./download.html">Download</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn"
+            aria-label="Toggle appearance"
+            title="Switch light / dark appearance"
+          >
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3c-.11.6-.17 1.22-.17 1.85a8.5 8.5 0 0 0 9.96 8.37Z" />
+            </svg>
+          </button>
+          <a href="./download.html" class="btn btn-ink">Download Vesper</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Claude Editorial Broadsheet Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <p class="hero-kicker">Vesper for Windows &middot; Version 1.0</p>
+          <h1 class="hero-title">
+            Meet your thinking<br />
+            partner, <em>built for speed</em>
+          </h1>
+          <p class="hero-subtitle">
+            Vesper is a quiet, native Windows workspace designed for deep writing, engineering, and
+            research. Connect your own Anthropic, OpenAI, Gemini, or local models directly—with zero
+            wrapper fees and zero middleman servers.
+          </p>
+          <div class="hero-cta">
+            <a href="./download.html" class="btn btn-coral btn-lg">Download for Windows</a>
+            <a href="#overview" class="btn btn-outline btn-lg">Explore Vesper</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial App Frame Showcase -->
+      <section id="overview" class="overview-band">
+        <div class="container">
+          <div class="editorial-frame">
+            <div class="frame-topbar">
+              <div class="frame-left">
+                <span class="frame-hamburger" aria-hidden="true">&#9776;</span>
+                <div class="frame-switcher" role="tablist" aria-label="Workspace modes">
+                  <button type="button" class="frame-tab active" data-scene="chat" role="tab" aria-selected="true">
+                    Chat
+                  </button>
+                  <button type="button" class="frame-tab" data-scene="cowork" role="tab" aria-selected="false">
+                    Cowork
+                  </button>
+                  <button type="button" class="frame-tab" data-scene="code" role="tab" aria-selected="false">
+                    Code
+                  </button>
+                </div>
+              </div>
+              <div class="frame-title">Vesper</div>
+              <div class="frame-controls" aria-hidden="true">&minus;&emsp;&#9633;&emsp;&times;</div>
+            </div>
+
+            <!-- Chat Scene -->
+            <div class="frame-scene active" data-scene-panel="chat">
+              <div class="claude-layout">
+                <aside class="claude-sidebar">
+                  <div class="sb-new">+ New chat</div>
+                  <div class="sb-links">
+                    <span>Search</span>
+                    <span>Projects</span>
+                    <span>Artifacts</span>
+                  </div>
+                  <div class="sb-label">Recents</div>
+                  <div class="sb-recents">
+                    <span class="active">Quarterly strategy memo</span>
+                    <span>Launch landing narrative</span>
+                    <span>Product roadmap outline</span>
+                    <span>Local model benchmarks</span>
+                  </div>
+                </aside>
+
+                <div class="claude-thread">
+                  <div class="thread-messages">
+                    <div class="user-msg">
+                      <div class="user-bubble">
+                        Draft a clear opening note for our product launch—concise, warm, and human.
+                      </div>
+                    </div>
+
+                    <div class="assistant-msg">
+                      <img src="./vesper-icon.svg" alt="" class="ai-avatar" width="22" height="22" />
+                      <div class="ai-content">
+                        <div class="thought-line">Thought for 2 seconds &rsaquo;</div>
+                        <p class="ai-serif">
+                          Great tools disappear behind the work they make possible. Vesper brings calm
+                          typography, instant desktop responsiveness, and direct control over every model
+                          you use—all in a workspace that stays strictly yours.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="claude-prompt-box">
+                    <div class="prompt-placeholder">How can Vesper help you today?</div>
+                    <div class="prompt-footer">
+                      <div class="prompt-tools">
+                        <span class="tool-plus">+</span>
+                        <span class="tool-seg"><strong>Chat</strong> &nbsp;Cowork</span>
+                        <span class="tool-web">Web</span>
+                      </div>
+                      <div class="prompt-right">
+                        <span class="model-label">Sonnet 4.5 &or;</span>
+                        <span class="send-circle">&uarr;</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cowork Scene -->
+            <div class="frame-scene" data-scene-panel="cowork">
+              <div class="scene-centered">
+                <div class="scene-card">
+                  <div class="trace-pill">Searched the web &middot; 12s &rsaquo;</div>
+                  <p class="ai-serif">
+                    In Cowork mode, Vesper coordinates multi-step web research and structured reasoning so
+                    even compact, low-latency models produce thorough, well-verified answers
+                    <span class="source-tag">Primary Research</span>
+                    <span class="source-tag">Verified Sources</span>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Code Scene -->
+            <div class="frame-scene" data-scene-panel="code">
+              <div class="scene-split">
+                <div class="split-left">
+                  <div class="thought-line">Inspected 3 project files &rsaquo;</div>
+                  <p class="ai-serif">
+                    I updated the typography scale and prepared a live interactive preview alongside the
+                    conversation so you can review every detail before saving.
+                  </p>
+                </div>
+                <div class="split-right">
+                  <div class="split-head">
+                    <span>DesignSpec.html</span>
+                    <span class="split-mode">Preview</span>
+                  </div>
+                  <div class="split-preview">
+                    <div class="preview-pill">Interactive Artifact</div>
+                    <h4>Typography &amp; Spacing Rhythm</h4>
+                    <p>Newsreader headlines paired with Inter UI copy and warm parchment surfaces.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Split Feature 1: Quick Entry -->
+      <section id="quick-entry" class="split-section">
+        <div class="container split-grid">
+          <div class="split-copy">
+            <span class="section-kicker">Quick Entry</span>
+            <h2 class="section-heading">Capture ideas at the speed of thought</h2>
+            <p class="section-body">
+              Press <code>Alt + Space</code> from anywhere on Windows to summon a weightless floating
+              bar. Ask a quick question, capture a screenshot, drop files, or speak aloud—then press
+              Enter to pick up seamlessly in Vesper.
+            </p>
+          </div>
+
+          <div class="warm-canvas">
+            <p class="canvas-caption">Interactive preview &mdash; type below and press Enter</p>
+            <form id="demoQuickEntryForm" class="quick-capsule">
+              <img src="./vesper-icon.svg" alt="" class="capsule-icon" width="22" height="22" />
+              <input
+                id="demoQuickInput"
+                type="text"
+                placeholder="What can I help you with today?"
+                autocomplete="off"
+              />
+              <button type="submit" class="capsule-send" aria-label="Submit prompt">&uarr;</button>
+            </form>
+            <div id="demoQuickResult" class="canvas-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Split Feature 2: Artifacts & Workspaces -->
+      <section id="artifacts" class="split-section split-reverse">
+        <div class="container split-grid">
+          <div class="warm-canvas warm-canvas-dark">
+            <div class="artifact-mock">
+              <div class="artifact-mock-top">
+                <span>Quarterly_Brief.md</span>
+                <div class="artifact-toggle">
+                  <button type="button" class="art-btn active" data-art-tab="preview">Preview</button>
+                  <button type="button" class="art-btn" data-art-tab="source">Markdown</button>
+                </div>
+              </div>
+              <div id="artPreviewView" class="artifact-mock-body">
+                <h4>Executive Summary</h4>
+                <p>
+                  Direct model connections reduce round-trip latency while keeping sensitive drafts
+                  entirely on your own hardware.
+                </p>
+              </div>
+              <pre id="artSourceView" class="artifact-mock-code" hidden><code>## Executive Summary
+
+Direct model connections reduce round-trip latency while keeping sensitive drafts strictly on your own hardware.</code></pre>
+            </div>
+          </div>
+
+          <div class="split-copy">
+            <span class="section-kicker">Artifacts &amp; Workspaces</span>
+            <h2 class="section-heading">Work side by side with your creations</h2>
+            <p class="section-body">
+              Whenever Vesper drafts a document, diagram, or interactive web prototype, it opens cleanly
+              beside your conversation—ready to preview, refine, copy, or export in one click.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Feature 3: Models & BYOK -->
+      <section id="models" class="models-band">
+        <div class="container">
+          <div class="models-header">
+            <span class="section-kicker">Bring Your Own Key</span>
+            <h2 class="section-heading">
+              Every major model, <em>one calm desktop</em>
+            </h2>
+            <p class="section-body">
+              Connect the API keys you already own—or run completely offline with local models. Switch
+              at any moment without losing Projects, Writing Styles, or conversation history.
+            </p>
+          </div>
+
+          <div class="provider-selector" id="providerSelector">
+            <button type="button" class="prov-pill active" data-provider="anthropic">Anthropic</button>
+            <button type="button" class="prov-pill" data-provider="openai">OpenAI</button>
+            <button type="button" class="prov-pill" data-provider="gemini">Google Gemini</button>
+            <button type="button" class="prov-pill" data-provider="ollama">Ollama Local</button>
+            <button type="button" class="prov-pill" data-provider="openrouter">OpenRouter</button>
+            <button type="button" class="prov-pill" data-provider="groq">Groq</button>
+            <button type="button" class="prov-pill" data-provider="deepseek">DeepSeek</button>
+          </div>
+
+          <div class="provider-showcase">
+            <div class="prov-left">
+              <span class="prov-tag" id="pvTag">Direct Connection</span>
+              <h3 id="pvTitle">Claude Opus, Sonnet &amp; Haiku</h3>
+              <p id="pvDesc">
+                Stream directly from Anthropic with extended thinking controls, vision attachments,
+                and clean model naming.
+              </p>
+            </div>
+            <div class="prov-right" id="pvModels">
+              <div class="prov-row"><strong>Opus</strong><span>Deep reasoning &amp; complex synthesis</span></div>
+              <div class="prov-row"><strong>Sonnet</strong><span>Everyday writing &amp; engineering</span></div>
+              <div class="prov-row"><strong>Haiku</strong><span>Instant low-latency responses</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proprietary Security & Privacy Contrast Band -->
+      <section id="security" class="trust-band">
+        <div class="container">
+          <div class="trust-header">
+            <span class="section-kicker trust-kicker">Privacy &amp; Security</span>
+            <h2 class="section-heading trust-title">
+              Private by architecture.<br />
+              <em>Yours from the first launch.</em>
+            </h2>
+          </div>
+
+          <div class="trust-grid">
+            <article class="trust-card">
+              <h3>Local Hardware Encryption</h3>
+              <p>
+                Your provider API keys are encrypted directly on your Windows device and never pass
+                through external middleman servers.
+              </p>
+            </article>
+            <article class="trust-card">
+              <h3>Seamless Cloud Continuity</h3>
+              <p>
+                Sign in with one click when you want your chats, Projects, and memory backed up across
+                machines—or stay 100% offline anytime.
+              </p>
+            </article>
+            <article class="trust-card">
+              <h3>Controlled Desktop Actions</h3>
+              <p>
+                Workspace actions, file reads, and external tools always ask for explicit approval so
+                nothing runs without your consent.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean Proprietary Download Section -->
+      <section id="download" class="download-band">
+        <div class="container download-wrap">
+          <img src="./vesper-icon.svg" alt="" class="dl-logo" width="52" height="52" />
+          <h2 class="section-heading">Get Vesper for Windows</h2>
+          <p class="section-body">
+            Native desktop performance for Windows 10 and Windows 11 (64-bit). Includes global Quick
+            Entry, Chat, Cowork &amp; Code workspaces, Live Artifacts, and encrypted key storage.
+          </p>
+
+          <div class="dl-box">
+            <a
+              href="../release/Vesper%20Setup%201.0.0.exe"
+              download="Vesper Setup 1.0.0.exe"
+              class="btn btn-ink btn-lg"
+            >
+              Download Vesper Setup 1.0.0.exe
+            </a>
+            <div class="dl-meta">
+              Version 1.0.0 &middot; Windows x64 Installer &middot; 149 MB &middot;
+              <a href="./download.html" class="dl-link">All platforms &amp; FAQ</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Proprietary Editorial Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup footer-lockup">
+            <img src="./vesper-icon.svg" alt="" class="brand-mark" width="24" height="24" />
+            <span class="brand-name">Vesper</span>
+          </div>
+          <p class="footer-legal">
+            &copy; 2026 Vesper. Proprietary software. All rights reserved.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>Product</h4>
+            <a href="#overview">Overview</a>
+            <a href="#quick-entry">Quick Entry</a>
+            <a href="#artifacts">Artifacts</a>
+          </div>
+          <div>
+            <h4>Capabilities</h4>
+            <a href="#models">Supported Models</a>
+            <a href="#overview">Cowork &amp; Code</a>
+            <a href="#download">Download</a>
+          </div>
+          <div>
+            <h4>Trust</h4>
+            <a href="#security">Privacy Architecture</a>
+            <a href="#security">Local Key Vault</a>
+            <a href="#download">Windows Requirements</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

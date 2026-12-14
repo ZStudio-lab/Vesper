@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download Vesper — Desktop App for Windows</title>
+    <meta
+      name="description"
+      content="Download Vesper for Windows. Think, hand off tasks, and code all in one calm, private desktop workspace."
+    />
+    <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand-lockup" aria-label="Vesper Home">
+          <img src="./vesper-icon.svg" alt="" class="brand-mark" width="26" height="26" />
+          <span class="brand-name">Vesper</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html#overview">Overview</a>
+          <a href="./index.html#quick-entry">Quick Entry</a>
+          <a href="./index.html#artifacts">Artifacts</a>
+          <a href="./index.html#models">Models</a>
+          <a href="./index.html#security">Privacy</a>
+          <a href="./download.html" class="nav-active">Download</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn"
+            aria-label="Toggle appearance"
+            title="Switch light / dark appearance"
+          >
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3c-.11.6-.17 1.22-.17 1.85a8.5 8.5 0 0 0 9.96 8.37Z" />
+            </svg>
+          </button>
+          <a
+            href="../release/Vesper%20Setup%201.0.0.exe"
+            download="Vesper Setup 1.0.0.exe"
+            class="btn btn-ink"
+          >
+            Download for Windows
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- claude.com/download Hero -->
+      <section class="dl-hero">
+        <div class="container dl-hero-inner">
+          <img src="./vesper-icon.svg" alt="" class="dl-logo" width="54" height="54" />
+          <h1 class="hero-title dl-title">Download Vesper</h1>
+          <p class="hero-subtitle dl-subtitle">
+            Think, hand off tasks, and code, all in one place.
+          </p>
+
+          <div class="dl-primary-actions">
+            <a
+              href="../release/Vesper%20Setup%201.0.0.exe"
+              download="Vesper Setup 1.0.0.exe"
+              class="btn btn-ink btn-lg"
+            >
+              Download for Windows
+            </a>
+          </div>
+          <p class="dl-version-note">
+            Vesper Setup 1.0.0.exe &middot; Windows 10 &amp; 11 (64-bit) &middot; 149 MB
+          </p>
+        </div>
+      </section>
+
+      <!-- Platform Cards Grid -->
+      <section class="platform-section">
+        <div class="container">
+          <div class="platform-grid">
+            <article class="platform-card platform-available">
+              <div class="platform-top">
+                <span class="platform-os">Windows</span>
+                <span class="platform-badge">Available now</span>
+              </div>
+              <h2>Vesper for Windows</h2>
+              <p>
+                Native desktop client for Windows 10 and Windows 11 (x64) with system tray support
+                and global <code>Alt + Space</code> Quick Entry.
+              </p>
+              <a
+                href="../release/Vesper%20Setup%201.0.0.exe"
+                download="Vesper Setup 1.0.0.exe"
+                class="btn btn-coral btn-full"
+              >
+                Download .exe Installer
+              </a>
+            </article>
+
+            <article class="platform-card">
+              <div class="platform-top">
+                <span class="platform-os">macOS</span>
+                <span class="platform-badge muted">In development</span>
+              </div>
+              <h2>Vesper for Mac</h2>
+              <p>
+                Universal Apple Silicon &amp; Intel build bringing the same quiet BYOK desktop
+                experience to macOS.
+              </p>
+              <span class="platform-status">Scheduled for upcoming release</span>
+            </article>
+
+            <article class="platform-card">
+              <div class="platform-top">
+                <span class="platform-os">Linux</span>
+                <span class="platform-badge muted">In development</span>
+              </div>
+              <h2>Vesper for Linux</h2>
+              <p>
+                Native desktop packages for Ubuntu, Debian, and Fedora workstations with local MCP
+                and Ollama integration.
+              </p>
+              <span class="platform-status">Scheduled for upcoming release</span>
+            </article>
+          </div>
+
+          <div class="compat-banner">
+            <strong>Full capability on every setup:</strong> Vesper unlocks Chat, Cowork, Code,
+            Artifacts, live Web Search, MCP servers, and Quick Entry out of the box—whether you connect
+            cloud API keys or run local models offline.
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Desktop Comparison -->
+      <section class="desktop-vs-section">
+        <div class="container">
+          <div class="section-intro">
+            <span class="section-kicker">Why Desktop</span>
+            <h2 class="section-heading">Built for the rhythm of your computer</h2>
+          </div>
+
+          <div class="trust-grid">
+            <article class="why-card">
+              <h3>Instant Quick Entry</h3>
+              <p>
+                Summon Vesper from any window with <code>Alt + Space</code>, attach files or capture
+                screenshots, and launch straight into a conversation.
+              </p>
+            </article>
+            <article class="why-card">
+              <h3>Local Files &amp; Cowork</h3>
+              <p>
+                Grant controlled access to project folders so Vesper can read context, propose edits,
+                and run verified checks beside you.
+              </p>
+            </article>
+            <article class="why-card">
+              <h3>Hardware Key Vault</h3>
+              <p>
+                Your API keys stay encrypted on your Windows device and stream straight to your chosen
+                model provider with minimal latency.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- claude.com/download FAQ Accordion -->
+      <section class="faq-section">
+        <div class="container faq-wrap">
+          <h2 class="section-heading faq-heading">Frequently asked questions</h2>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>How do I install Vesper on Windows?</summary>
+              <p>
+                Download <code>Vesper Setup 1.0.0.exe</code> above and run the installer. Vesper
+                installs cleanly without administrative friction, adds Start Menu and tray shortcuts,
+                and registers <code>Alt + Space</code> for Quick Entry.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which AI providers and models are supported?</summary>
+              <p>
+                You can connect your own keys for Anthropic (Claude Opus, Sonnet, Haiku), OpenAI,
+                Google Gemini, OpenRouter, Groq, DeepSeek, or custom OpenAI-compatible endpoints—plus
+                100% local models through Ollama.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Do my API keys leave my computer?</summary>
+              <p>
+                No. Provider keys are encrypted locally using Windows hardware protection and never
+                leave your device or route through intermediary servers.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How does sign-in and cloud sync work?</summary>
+              <p>
+                On first launch you can either sign in with one click for private cloud backup of your
+                chats, Projects, and memory—or choose <em>Continue with local BYOK</em> to stay completely
+                local.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Are local workspace and tool actions safe?</summary>
+              <p>
+                Yes. In Cowork and Code modes, Vesper prompts for explicit approval before executing
+                terminal commands or external MCP actions on your machine.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup footer-lockup">
+            <img src="./vesper-icon.svg" alt="" class="brand-mark" width="24" height="24" />
+            <span class="brand-name">Vesper</span>
+          </div>
+          <p class="footer-legal">
+            &copy; 2026 Vesper. Proprietary software. All rights reserved.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>Product</h4>
+            <a href="./index.html#overview">Overview</a>
+            <a href="./index.html#quick-entry">Quick Entry</a>
+            <a href="./index.html#artifacts">Artifacts</a>
+          </div>
+          <div>
+            <h4>Capabilities</h4>
+            <a href="./index.html#models">Supported Models</a>
+            <a href="./index.html#overview">Cowork &amp; Code</a>
+            <a href="./download.html">Download</a>
+          </div>
+          <div>
+            <h4>Trust</h4>
+            <a href="./index.html#security">Privacy Architecture</a>
+            <a href="./index.html#security">Local Key Vault</a>
+            <a href="./download.html">Windows Requirements</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
