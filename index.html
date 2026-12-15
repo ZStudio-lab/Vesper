@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vesper Support &amp; Setup Guide — Official Documentation</title>
+    <meta
+      name="description"
+      content="Complete setup guide, BYOK provider configuration, Windows Screen Control, Whisper.cpp voice dictation, video uploads, GitHub sync, and troubleshooting for Vesper."
+    />
+    <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">
+          <img src="./vesper-icon.svg" alt="" width="24" height="24" />
+          <span>Vesper</span>
+          <span class="brand-badge">Support &amp; Docs</span>
+        </a>
+
+        <div class="top-actions">
+          <div class="search-box">
+            <input type="search" id="docSearch" placeholder="Filter guide topics..." aria-label="Search docs" />
+          </div>
+          <button type="button" class="btn" id="themeBtn" title="Toggle theme">Theme</button>
+          <a href="https://zstudio-lab.github.io/Vesper/" class="btn">Main Site</a>
+          <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.0.0" class="btn btn-primary">Download v1.0.0</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout" id="top">
+      <aside class="sidebar">
+        <div class="sb-group">
+          <div class="sb-title">Getting Started</div>
+          <a class="sb-link" href="#installation">Installation (Windows &amp; Android)</a>
+          <a class="sb-link" href="#providers">BYOK Providers &amp; API Keys</a>
+          <a class="sb-link" href="#github-sync">GitHub Cloud Sync</a>
+        </div>
+        <div class="sb-group">
+          <div class="sb-title">Core Features</div>
+          <a class="sb-link" href="#screen-control">Windows Screen Control</a>
+          <a class="sb-link" href="#voice-whisper">Real-Time Voice (Whisper.cpp)</a>
+          <a class="sb-link" href="#media-uploads">Video &amp; Image Uploads</a>
+          <a class="sb-link" href="#cowork-code">Cowork &amp; Code Modes</a>
+          <a class="sb-link" href="#artifacts-library">Artifacts, Library &amp; Projects</a>
+        </div>
+        <div class="sb-group">
+          <div class="sb-title">Reference</div>
+          <a class="sb-link" href="#shortcuts">Shortcuts &amp; System Tray</a>
+          <a class="sb-link" href="#storage">Data Locations &amp; Privacy</a>
+          <a class="sb-link" href="#troubleshooting">Troubleshooting &amp; FAQ</a>
+        </div>
+      </aside>
+
+      <main>
+        <div class="hero">
+          <h1>Vesper Setup &amp; Support Guide</h1>
+          <p>
+            Everything you need to install, configure, and master <strong>Vesper</strong> on Windows 10/11
+            and Android 6.0+. Bring your own API keys, sync securely via GitHub, dictate with local
+            Whisper.cpp, and automate desktop tasks with Vesper's separate AI cursor.
+          </p>
+          <div class="quick-cards">
+            <a class="qcard" href="#installation">
+              <h3>1. Install Vesper</h3>
+              <p>Windows .exe installer &amp; Android APK setup steps.</p>
+            </a>
+            <a class="qcard" href="#providers">
+              <h3>2. Connect API Keys</h3>
+              <p>Anthropic, OpenAI, Gemini, NVIDIA NIM, Ollama &amp; 16+ providers.</p>
+            </a>
+            <a class="qcard" href="#screen-control">
+              <h3>3. Screen Control</h3>
+              <p>Non-hijacking AI cursor, 100px grid, Accessibility Tree &amp; Stop HUD.</p>
+            </a>
+            <a class="qcard" href="#voice-whisper">
+              <h3>4. Local Speech</h3>
+              <p>Real-time Whisper.cpp dictation with device &amp; language picker.</p>
+            </a>
+          </div>
+        </div>
+
+        <section class="doc-section" id="installation">
+          <h2>1. Installation (Windows &amp; Android)</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Windows 10 / 11 (x64)</h4>
+              <ul>
+                <li>Download <code>Vesper.Setup.1.0.0.exe</code> from the <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.0.0">v1.0.0 Release</a>.</li>
+                <li>If Windows SmartScreen appears (because Vesper is unsigned indie software), click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
+                <li>Vesper installs per-user, remembers your window size/position, and lives in the system tray.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Android 6.0+ (APK)</h4>
+              <ul>
+                <li>Download <code>Vesper-1.0.0-android.apk</code> on your phone.</li>
+                <li>Allow <strong>Install unknown apps</strong> for your browser/file manager when prompted.</li>
+                <li>If Play Protect warns about an unknown developer, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="providers">
+          <h2>2. BYOK Providers &amp; API Keys</h2>
+          <p>
+            Vesper connects directly from your device to your chosen AI provider with zero middleman servers.
+            Open <strong>Settings &rarr; Providers</strong> (or tap any provider button on Android) and paste your API key.
+          </p>
+          <table>
+            <thead>
+              <tr><th>Provider</th><th>Key Format / Auth</th><th>Highlights</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Anthropic</strong></td><td><code>sk-ant-...</code></td><td>Claude Opus, Sonnet &amp; Haiku, Extended Thinking, Vision</td></tr>
+              <tr><td><strong>OpenAI</strong></td><td><code>sk-...</code></td><td>GPT-5 / GPT-4o / o-series reasoning &amp; Vision</td></tr>
+              <tr><td><strong>Google Gemini</strong></td><td><code>AIza...</code></td><td>Native video &amp; audio understanding, 1M+ context</td></tr>
+              <tr><td><strong>NVIDIA NIM</strong></td><td><code>nvapi-...</code></td><td>Llama, Nemotron, Qwen, DeepSeek &amp; Vision models</td></tr>
+              <tr><td><strong>xAI, DeepSeek, Groq, Mistral, Perplexity, OpenRouter, Together, Fireworks, Cerebras</strong></td><td>Provider API Key</td><td>Full OpenAI-compatible streaming &amp; model refresh</td></tr>
+              <tr><td><strong>Ollama (Local / LAN)</strong></td><td>No key required</td><td>Point to <code>http://127.0.0.1:11434/v1</code> or LAN IP</td></tr>
+              <tr><td><strong>Custom Providers</strong></td><td>OpenAI or Anthropic format</td><td>Add multiple custom endpoints without overwriting</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" id="github-sync">
+          <h2>3. GitHub Cloud Sync (Desktop &amp; Android)</h2>
+          <p>
+            Sign in with <strong>Continue with GitHub</strong> (or continue offline with Local BYOK). When signed in,
+            Vesper stores an encrypted backup in a private GitHub Gist (<code>vesper-cloud-sync.json</code>):
+          </p>
+          <ul>
+            <li><strong>What syncs:</strong> Conversations, Projects, Memory items, Scheduled Tasks, Preferences, Provider configs, and encrypted API keys.</li>
+            <li><strong>Permanent Deletion:</strong> Deleted chats record a deletion tombstone ID so deleted conversations are never restored during sync.</li>
+            <li><strong>Key Encryption:</strong> API keys are encrypted before leaving your device and decrypted only inside your signed-in Vesper clients.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="screen-control">
+          <h2>4. Windows Screen Control (Computer Use)</h2>
+          <p>
+            Vesper can inspect your Windows desktop and interact with UI controls without hijacking your physical mouse cursor.
+          </p>
+          <ol>
+            <li>Click the <strong>+</strong> button in the composer and toggle <strong>Screen control</strong> on.</li>
+            <li>Use a vision-capable model (Claude, GPT-4o/5, Gemini, etc.).</li>
+            <li><strong>How it works:</strong>
+              <ul>
+                <li><code>screen_capture</code> overlays a <strong>100px coordinate grid</strong> and extracts the live <strong>Windows UI Automation Accessibility Tree</strong> (control names + exact <code>(x, y)</code> centers).</li>
+                <li>A separate coral <strong>Vesper AI Cursor</strong> overlay shows where the AI is acting, while Windows UIA (<code>InvokePattern</code>, <code>TogglePattern</code>, <code>ValuePattern</code>) and <code>PostMessage</code> trigger controls without moving your real mouse.</li>
+                <li>A floating top-center <strong>Stop HUD</strong> appears during Screen Control so you can abort immediately anytime. Stopping also hides the AI cursor instantly.</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="callout">
+            <strong>Tip:</strong> When Cowork or Code workspace tools are enabled alongside Screen Control, Vesper prefers fast CLI commands (like <code>winget</code> or PowerShell) for installing or launching apps instead of clicking through the Start menu.
+          </div>
+        </section>
+
+        <section class="doc-section" id="voice-whisper">
+          <h2>5. Real-Time Local Voice Dictation (Whisper.cpp)</h2>
+          <p>
+            On Windows Desktop, Vesper runs a local <strong>Whisper.cpp</strong> engine (<code>whisper-server.exe</code> + <code>ggml-tiny.bin</code>) kept warm in memory for near-instant, real-time streaming dictation:
+          </p>
+          <ul>
+            <li><strong>First use:</strong> Vesper automatically downloads the Windows Whisper.cpp binary and small <code>ggml-tiny.bin</code> model (~77 MB) into <code>%APPDATA%\vesper-desktop\whisper\</code>.</li>
+            <li><strong>Live waveform bar:</strong> Click the Mic icon to start dictating; words stream live into your prompt every ~850ms. Click <strong>&times;</strong> to cancel or <strong>&check;</strong> to finalize.</li>
+            <li><strong>Mic dropdown (&darr;):</strong> Test your microphone with the live input level meter, switch input devices, and choose your dictation language (<code>Auto</code>, English, Spanish, French, German, Hindi, Japanese, Chinese).</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="media-uploads">
+          <h2>6. Video, Image &amp; File Uploads</h2>
+          <ul>
+            <li><strong>Images:</strong> Drag &amp; drop, paste (<code>Ctrl + V</code>), pick files, or capture a screenshot. Previews appear as rounded square tiles above your prompt.</li>
+            <li><strong>Videos (<code>.mp4</code>, <code>.mov</code>, <code>.webm</code>, <code>.mkv</code>, <code>.avi</code>):</strong> Desktop uses native Windows Media Foundation (<code>MediaComposition</code>) and Android uses <code>MediaMetadataRetriever</code> to extract duration and up to 6 keyframes while showing a live <em>Processing&hellip;</em> badge. Gemini also receives native video payloads (&le;16 MB).</li>
+            <li><strong>Video cards:</strong> Display the file name and <code>EXT &middot; M:SS</code> length badge.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="cowork-code">
+          <h2>7. Cowork &amp; Code Modes</h2>
+          <ul>
+            <li><strong>Phased Timeline:</strong> Each thinking + tool-call phase is grouped into one collapsible dropdown between assistant responses (<code>DropdownA &rarr; ResponseA &rarr; DropdownB &rarr; ResponseB</code>). Raw thoughts remain hidden behind <em>Thinking&hellip;</em> / <em>Thought for Xs</em>.</li>
+            <li><strong>Workspace Panel:</strong> Browse files, inspect Git diffs, and run approved commands inside your selected workspace folder.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="artifacts-library">
+          <h2>8. Artifacts, Your Library &amp; Projects</h2>
+          <ul>
+            <li><strong>Artifacts:</strong> Live side-by-side preview for HTML, React, SVG, Mermaid, Markdown, and Code. If you close the Artifacts panel, it stays closed until you click an artifact card.</li>
+            <li><strong>Your Library:</strong> Search (<code>Ctrl + F</code>), switch between <em>Recents</em>, <em>Artifacts</em>, <em>Chats</em>, <em>Tasks</em>, and <em>Styles</em>, and toggle Grid/List views.</li>
+            <li><strong>Projects:</strong> Dedicated workspaces with custom system instructions, knowledge files, and grouped chats.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="shortcuts">
+          <h2>9. Shortcuts &amp; System Tray</h2>
+          <table>
+            <thead>
+              <tr><th>Action</th><th>Shortcut / Location</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Open Quick Entry</td><td><code>Alt + Space</code> (global)</td></tr>
+              <tr><td>New Chat</td><td><code>Ctrl + N</code></td></tr>
+              <tr><td>Search Library / Chats</td><td><code>Ctrl + F</code> / <code>Ctrl + K</code></td></tr>
+              <tr><td>System Tray Menu</td><td><strong>Show App</strong>, <strong>Reset Window Position</strong>, <strong>Open Quick Entry</strong>, <strong>BYOK plan</strong>, <strong>Restart Vesper</strong>, <strong>Exit</strong></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" id="storage">
+          <h2>10. Data Locations &amp; Privacy</h2>
+          <ul>
+            <li><strong>Windows App Data:</strong> <code>%APPDATA%\vesper-desktop\</code> (stores <code>vesper-data.json</code>, DPAPI-encrypted <code>vesper-secrets.json</code>, and <code>whisper\</code>).</li>
+            <li><strong>Persistence:</strong> Window position/size/maximized state, sidebar width, model selection, and composer toggles (Cowork, Web search, Screen control, Artifacts) persist across restarts.</li>
+            <li><strong>Session Naming:</strong> New chats are automatically named by your active model after the first reply.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="troubleshooting">
+          <h2>11. Troubleshooting &amp; FAQ</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Mic meter or dictation isn't picking up audio</h4>
+              <p>Open the Mic dropdown (&darr;), check the live input meter bar, and select the correct hardware microphone. Ensure Windows Microphone Privacy settings allow desktop apps.</p>
+            </div>
+            <div class="card">
+              <h4>Screen Control missed a button</h4>
+              <p>Ensure you are using a vision-capable model. Vesper automatically retries via UIA parent tree walking and returns an error if no target exists at those coordinates.</p>
+            </div>
+            <div class="card">
+              <h4>Resetting Whisper.cpp cache</h4>
+              <p>Delete <code>%APPDATA%\vesper-desktop\whisper\</code> and click the Mic button again to re-download a fresh binary and <code>ggml-tiny.bin</code> model.</p>
+            </div>
+            <div class="card">
+              <h4>Window opened off-screen</h4>
+              <p>Right-click the Vesper tray icon in the Windows taskbar and click <strong>Reset Window Position</strong>.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const themeBtn = document.getElementById('themeBtn');
+      const applyTheme = (dark) => document.documentElement.classList.toggle('dark', dark);
+      const saved = localStorage.getItem('vesper-docs-theme');
+      applyTheme(saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+      themeBtn.addEventListener('click', () => {
+        const next = !document.documentElement.classList.contains('dark');
+        applyTheme(next);
+        localStorage.setItem('vesper-docs-theme', next ? 'dark' : 'light');
+      });
+
+      const searchInput = document.getElementById('docSearch');
+      const sections = Array.from(document.querySelectorAll('section.doc-section'));
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        sections.forEach((sec) => {
+          sec.style.display = !q || sec.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+    </script>
+  </body>
+</html>
