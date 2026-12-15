@@ -67,6 +67,15 @@
         ['DeepSeek Chat', 'Fast general assistance'],
       ],
     },
+    nvidia: {
+      tag: 'NVIDIA NIM',
+      title: 'Nemotron, Llama & Qwen on NIM',
+      desc: 'Connect your NVIDIA NIM API key for ultra-fast hosted open-weights, multimodal vision, and reasoning models.',
+      models: [
+        ['Nemotron 3 Nano Omni', 'Multimodal vision & reasoning'],
+        ['Llama 3.3 / Qwen 3', 'High-throughput coding & chat'],
+      ],
+    },
   };
 
   // Appearance toggle
