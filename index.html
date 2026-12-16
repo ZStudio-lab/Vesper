@@ -32,7 +32,7 @@
           </div>
           <button type="button" class="btn" id="themeBtn" title="Toggle theme">Theme</button>
           <a href="https://zstudio-lab.github.io/Vesper/" class="btn">Main Site</a>
-          <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.0.0" class="btn btn-primary">Download v1.0.0</a>
+          <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.1.0" class="btn btn-primary">Download v1.1.0</a>
         </div>
       </div>
     </header>
@@ -49,7 +49,8 @@
           <div class="sb-title">Core Features</div>
           <a class="sb-link" href="#screen-control">Windows Screen Control</a>
           <a class="sb-link" href="#voice-whisper">Real-Time Voice (Whisper.cpp)</a>
-          <a class="sb-link" href="#media-uploads">Video &amp; Image Uploads</a>
+          <a class="sb-link" href="#media-uploads">Video Understanding &amp; Editing</a>
+          <a class="sb-link" href="#office-plugins">Microsoft Office &amp; Claude Plugins</a>
           <a class="sb-link" href="#cowork-code">Cowork &amp; Code Modes</a>
           <a class="sb-link" href="#artifacts-library">Artifacts, Library &amp; Projects</a>
         </div>
@@ -95,7 +96,7 @@
             <div class="card">
               <h4>Windows 10 / 11 (x64)</h4>
               <ul>
-                <li>Download <code>Vesper.Setup.1.0.0.exe</code> from the <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.0.0">v1.0.0 Release</a>.</li>
+                <li>Download <code>Vesper.Setup.1.1.0.exe</code> from the <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.1.0">v1.1.0 Release</a>.</li>
                 <li>If Windows SmartScreen appears (because Vesper is unsigned indie software), click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
                 <li>Vesper installs per-user, remembers your window size/position, and lives in the system tray.</li>
               </ul>
@@ -180,11 +181,19 @@
         </section>
 
         <section class="doc-section" id="media-uploads">
-          <h2>6. Video, Image &amp; File Uploads</h2>
+          <h2>6. Video Understanding &amp; FFmpeg Editing</h2>
           <ul>
             <li><strong>Images:</strong> Drag &amp; drop, paste (<code>Ctrl + V</code>), pick files, or capture a screenshot. Previews appear as rounded square tiles above your prompt.</li>
-            <li><strong>Videos (<code>.mp4</code>, <code>.mov</code>, <code>.webm</code>, <code>.mkv</code>, <code>.avi</code>):</strong> Desktop uses native Windows Media Foundation (<code>MediaComposition</code>) and Android uses <code>MediaMetadataRetriever</code> to extract duration and up to 6 keyframes while showing a live <em>Processing&hellip;</em> badge. Gemini also receives native video payloads (&le;16 MB).</li>
-            <li><strong>Video cards:</strong> Display the file name and <code>EXT &middot; M:SS</code> length badge.</li>
+            <li><strong>Native Video &amp; Contact Sheets:</strong> Google Gemini receives native video payloads (inline &le;16 MB, Gemini Files API up to 2 GB) and Qwen/NVIDIA Omni models receive <code>video_url</code>. Other vision models receive dynamically scaled <code>1&times;1</code>&ndash;<code>3&times;3</code> numbered (<code>#N M:SS</code>) contact sheets with automatic throttled segment batching for tight ITPM limits (such as Groq).</li>
+            <li><strong>Built-in FFmpeg Video Editor (<code>video_analyze</code>, <code>video_edit</code>):</strong> Auto-downloads <code>ffmpeg.exe</code> on first edit and uses GPU hardware encoding (NVENC/AMF/QSV) when available. Supports trims, jump-cuts, silence removal, <code>9:16</code>/<code>1:1</code>/<code>4:5</code>/<code>16:9</code> reframing (<code>crop</code> or <code>blur_pad</code>), speed, audio loudness normalization, color grading, WhisperCpp auto-captions, and MP4/WebM/GIF export &mdash; rendered directly as playable <strong>Video Artifacts</strong>.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="office-plugins">
+          <h2>6b. Microsoft Office &amp; Claude Plugins</h2>
+          <ul>
+            <li><strong>Microsoft Office (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>):</strong> Attach &amp; read Word, Excel, and PowerPoint files, or launch <strong>Docs</strong>, <strong>Slides</strong>, and <strong>Sheets</strong> from <em>Your library</em> to generate real Office files as clickable Artifacts with in-app previews and one-click <strong>Open in Word / Excel / PowerPoint</strong>. PowerPoint decks support 16:9 widescreen, themes, solid/gradient backgrounds, transitions, entrance animations, two-column layouts, tables, and speaker notes.</li>
+            <li><strong>Claude Plugins &amp; MCP Compatibility:</strong> Browse the <strong>Plugins</strong> page with live GitHub catalog discovery, install any GitHub or local Claude plugin folder, and auto-load <code>claude_desktop_config.json</code>, <code>.mcp.json</code> (with <code>${CLAUDE_PLUGIN_ROOT}</code>), <code>CLAUDE.md</code>, <code>skills/*/SKILL.md</code>, <code>/command</code> slash prompts, and <code>PreToolUse</code>/<code>PostToolUse</code> hooks.</li>
           </ul>
         </section>
 
@@ -199,8 +208,8 @@
         <section class="doc-section" id="artifacts-library">
           <h2>8. Artifacts, Your Library &amp; Projects</h2>
           <ul>
-            <li><strong>Artifacts:</strong> Live side-by-side preview for HTML, React, SVG, Mermaid, Markdown, and Code. If you close the Artifacts panel, it stays closed until you click an artifact card.</li>
-            <li><strong>Your Library:</strong> Search (<code>Ctrl + F</code>), switch between <em>Recents</em>, <em>Artifacts</em>, <em>Chats</em>, <em>Tasks</em>, and <em>Styles</em>, and toggle Grid/List views.</li>
+            <li><strong>Artifacts:</strong> Live side-by-side preview for HTML, React, SVG, Mermaid, Markdown, Code, Video, and Microsoft Office (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>) files.</li>
+            <li><strong>Your Library:</strong> Search (<code>Ctrl + F</code>), switch between unified <em>Recents</em>, <em>Artifacts</em> (with <em>Template</em> type filter), <em>Chats</em>, <em>Tasks</em>, and <em>Styles</em>, or click <strong>Docs / Slides / Sheets / Design</strong> to start a creation chat.</li>
             <li><strong>Projects:</strong> Dedicated workspaces with custom system instructions, knowledge files, and grouped chats.</li>
           </ul>
         </section>
