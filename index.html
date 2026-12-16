@@ -51,6 +51,7 @@
           <a class="sb-link" href="#voice-whisper">Real-Time Voice (Whisper.cpp)</a>
           <a class="sb-link" href="#media-uploads">Video Understanding &amp; Editing</a>
           <a class="sb-link" href="#office-plugins">Microsoft Office &amp; Claude Plugins</a>
+          <a class="sb-link" href="#context-compaction">Context Compaction (/compact)</a>
           <a class="sb-link" href="#cowork-code">Cowork &amp; Code Modes</a>
           <a class="sb-link" href="#artifacts-library">Artifacts, Library &amp; Projects</a>
         </div>
@@ -197,10 +198,23 @@
           </ul>
         </section>
 
+        <section class="doc-section" id="context-compaction">
+          <h2>6c. Context Compaction &amp; Cost Savings (<code>/compact</code>)</h2>
+          <p>
+            Long multi-turn conversations and heavy media attachments can quickly drive up API token costs. Vesper includes built-in automatic and on-demand context compaction:
+          </p>
+          <ul>
+            <li><strong>Automatic Context Compaction:</strong> Enabled by default (<em>Settings &rarr; Auto-compact context to save costs</em>). When a conversation grows large, Vesper automatically summarizes older turns into a compact prefix while preserving recent messages verbatim, and prunes old image/video payloads from earlier turns.</li>
+            <li><strong>Manual <code>/compact</code> Command:</strong> Type <code>/compact</code> in the composer at any time to immediately summarize and compress the active conversation history and view exact estimated token savings.</li>
+            <li><strong>Cached &amp; Resilient:</strong> Compaction caches the summarized prefix in memory for subsequent turns and falls back to extractive compaction if the model call times out.</li>
+          </ul>
+        </section>
+
         <section class="doc-section" id="cowork-code">
           <h2>7. Cowork &amp; Code Modes</h2>
           <ul>
             <li><strong>Phased Timeline:</strong> Each thinking + tool-call phase is grouped into one collapsible dropdown between assistant responses (<code>DropdownA &rarr; ResponseA &rarr; DropdownB &rarr; ResponseB</code>). Raw thoughts remain hidden behind <em>Thinking&hellip;</em> / <em>Thought for Xs</em>.</li>
+            <li><strong>Interactive Ask Cards (<code>ask_user</code>):</strong> When the assistant asks for clarification with multiple-choice options or custom input, selecting an answer collapses the prompt into a clean two-line summary card positioned directly above the assistant's follow-up response.</li>
             <li><strong>Workspace Panel:</strong> Browse files, inspect Git diffs, and run approved commands inside your selected workspace folder.</li>
           </ul>
         </section>
