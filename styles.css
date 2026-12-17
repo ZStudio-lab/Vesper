@@ -920,6 +920,231 @@ html.dark .moon-icon {
   color: #afada5;
 }
 
+/* Vesper Code CLI */
+.cli-band {
+  padding: 96px 0;
+  background: var(--bg-canvas);
+}
+
+.cli-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.cli-features {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.cli-features li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.cli-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-coral);
+}
+
+.cli-features strong {
+  display: block;
+  color: var(--text-ink);
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 1px;
+}
+
+.cli-cta {
+  justify-content: flex-start;
+  margin-top: 28px;
+}
+
+.cli-legal {
+  margin: 18px 0 0;
+  font-size: 12.5px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.cli-terminal {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #171715;
+  border: 1px solid #2f2e2a;
+  color: #ecebe4;
+  box-shadow: 0 28px 70px rgba(20, 20, 19, 0.2);
+}
+
+.cli-term-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  background: #121210;
+  border-bottom: 1px solid #2b2a27;
+  font-size: 12px;
+  color: #9b9991;
+}
+
+.cli-term-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.cli-term-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #3a3935;
+  display: block;
+}
+
+.cli-term-dots i:first-child {
+  background: #d97757;
+}
+
+.cli-install-box {
+  padding: 18px 18px 0;
+}
+
+.cli-install-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a6a49c;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.cli-command {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 12px;
+  background: #22211e;
+  border: 1px solid #35342f;
+}
+
+.cli-command code {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: #f4f3ee;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+}
+
+.cli-copy-btn {
+  flex-shrink: 0;
+  border: 1px solid #44423c;
+  background: #2f2e2a;
+  color: #ecebe4;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cli-copy-btn:hover {
+  background: #3a3934;
+  border-color: #5a5850;
+}
+
+.cli-copy-btn.copied {
+  background: var(--accent-coral);
+  border-color: var(--accent-coral);
+  color: #ffffff;
+}
+
+.cli-term-body {
+  margin: 0;
+  padding: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: #cfcdc5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+}
+
+.cli-term-body .t-prompt {
+  color: #e59377;
+}
+
+.cli-term-body .t-accent {
+  color: #f0b39d;
+}
+
+.cli-term-body .t-green {
+  color: #9ec98e;
+}
+
+.cli-term-body .t-dim {
+  color: #8c8a83;
+}
+
+.cli-term-body .t-cursor {
+  color: #e59377;
+  animation: cliBlink 1.1s steps(2, start) infinite;
+}
+
+@keyframes cliBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.dl-cli-command {
+  margin-top: 18px;
+  text-align: left;
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+}
+
+.dl-cli-command code {
+  color: var(--text-ink);
+}
+
+.dl-cli-command .cli-copy-btn {
+  background: var(--text-ink);
+  color: var(--bg-canvas);
+  border-color: transparent;
+}
+
+.dl-cli-command .cli-copy-btn:hover {
+  opacity: 0.9;
+  background: var(--text-ink);
+  border-color: transparent;
+}
+
+.dl-cli-command .cli-copy-btn.copied {
+  background: var(--accent-coral);
+  color: #ffffff;
+}
+
 /* Proprietary Download */
 .download-band {
   padding: 96px 0;
@@ -1207,10 +1432,31 @@ html.dark .moon-icon {
   .provider-showcase,
   .trust-grid,
   .platform-grid,
-  .footer-grid {
+  .footer-grid,
+  .cli-grid {
     grid-template-columns: 1fr;
   }
   .split-reverse .warm-canvas {
     order: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .cli-command {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cli-command code {
+    white-space: normal;
+    word-break: break-all;
+  }
+  .cli-copy-btn {
+    align-self: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cli-term-body .t-cursor {
+    animation: none;
   }
 }

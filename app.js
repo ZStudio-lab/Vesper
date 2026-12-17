@@ -159,4 +159,45 @@
       }
     });
   });
+
+  // Copy-to-clipboard buttons (Vesper Code CLI install command)
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  };
+
+  document.querySelectorAll('[data-copy-target]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const target = document.getElementById(button.getAttribute('data-copy-target') || '');
+      if (!target) return;
+      const text = (target.textContent || '').trim();
+      if (!text) return;
+      const original = button.textContent;
+      try {
+        await copyText(text);
+        button.textContent = 'Copied!';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.textContent = original;
+          button.classList.remove('copied');
+        }, 1800);
+      } catch {
+        button.textContent = 'Copy failed';
+        setTimeout(() => {
+          button.textContent = original;
+        }, 1800);
+      }
+    });
+  });
 })();

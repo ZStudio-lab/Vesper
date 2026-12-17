@@ -9,10 +9,10 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vesper — Fast, Private AI Desktop Workspace</title>
+    <title>Vesper — Fast, Private AI Desktop Workspace &amp; Vesper Code CLI</title>
     <meta
       name="description"
-      content="Meet Vesper: a calm, proprietary Windows desktop AI workspace crafted in the spirit of Claude Desktop. Bring your own keys for frontier and local models."
+      content="Meet Vesper: a calm, closed-source proprietary Windows desktop AI workspace with Vesper Code CLI — a terminal AI coding agent you can install with one PowerShell command."
     />
     <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,6 +38,7 @@
           <a href="#artifacts">Artifacts</a>
           <a href="#capabilities">Capabilities</a>
           <a href="#models">Models</a>
+          <a href="#cli">CLI</a>
           <a href="https://zstudio-lab.github.io/Vesper-Support/">Support &amp; Docs</a>
           <a href="./download.html">Download</a>
         </nav>
@@ -67,7 +68,7 @@
       <!-- Claude Editorial Broadsheet Hero -->
       <section class="hero">
         <div class="container hero-inner">
-          <p class="hero-kicker">Vesper for Windows &middot; Version 1.0</p>
+          <p class="hero-kicker">Vesper for Windows &middot; Desktop v1.1.1 &middot; Code CLI v1.0.0</p>
           <h1 class="hero-title">
             Meet your thinking<br />
             partner, <em>built for speed</em>
@@ -75,10 +76,12 @@
           <p class="hero-subtitle">
             Vesper is a quiet, native Windows workspace designed for deep writing, engineering, and
             research. Connect your own Anthropic, OpenAI, Gemini, or local models directly—with zero
-            wrapper fees and zero middleman servers.
+            wrapper fees and zero middleman servers. Take it to your terminal with
+            <strong>Vesper Code CLI v1.0.0</strong>, installed with a single PowerShell command.
           </p>
           <div class="hero-cta">
             <a href="./download.html" class="btn btn-coral btn-lg">Download for Windows &amp; Android</a>
+            <a href="#cli" class="btn btn-ink btn-lg">Get Vesper Code CLI v1.0.0</a>
             <a href="https://zstudio-lab.github.io/Vesper-Support/" class="btn btn-outline btn-lg">Setup &amp; Support Guide</a>
           </div>
         </div>
@@ -355,6 +358,117 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
         </div>
       </section>
 
+      <!-- Vesper Code CLI -->
+      <section id="cli" class="cli-band">
+        <div class="container cli-grid">
+          <div class="cli-copy">
+            <span class="section-kicker">Vesper Code CLI &middot; Version 1.0.0</span>
+            <h2 class="section-heading">
+              Your Vesper workspace,<br />
+              <em>right in the terminal</em>
+            </h2>
+            <p class="section-body">
+              Vesper Code CLI is a terminal AI coding agent powered by Vesper Cowork. Sign in with the
+              same GitHub account as Vesper Desktop and it pulls your providers, models, preferences,
+              and encrypted API keys straight from your account&rsquo;s private cloud sync&mdash;then
+              checks your providers for model list changes automatically.
+            </p>
+
+            <ul class="cli-features">
+              <li>
+                <strong>One-command PowerShell install</strong>
+                Downloads <code>vesper.exe</code>, verifies its SHA-256 checksum, installs to
+                <code>%LOCALAPPDATA%\Programs\Vesper Code</code>, and adds <code>vesper</code> to your
+                user PATH. No administrator rights required.
+              </li>
+              <li>
+                <strong>Providers from your Vesper account</strong>
+                Providers, preferences, and decrypted API keys come from your account&rsquo;s private
+                cloud sync&mdash;not from local desktop app files. Local keys and environment variables
+                still override account keys.
+              </li>
+              <li>
+                <strong>Model update detection</strong>
+                Checks enabled providers on startup, every 10&nbsp;minutes, and on demand with
+                <code>/models refresh</code>. Changes are reported, and removed providers or models are
+                reconciled automatically.
+              </li>
+              <li>
+                <strong>A complete terminal coding agent</strong>
+                Interactive chat, <code>-p</code> print mode, sessions, tools &amp; permission modes,
+                context compaction, plugins, export, and mouse-friendly chat scrolling with copy.
+              </li>
+            </ul>
+
+            <div class="hero-cta cli-cta">
+              <a
+                href="https://github.com/ZStudio-lab/Vesper/releases/download/cli-v1.0.0/vesper.exe"
+                class="btn btn-ink btn-lg"
+              >
+                Download vesper.exe (v1.0.0)
+              </a>
+              <a
+                href="https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.0.0"
+                class="btn btn-outline btn-lg"
+              >
+                CLI Release Notes
+              </a>
+              <a
+                href="https://zstudio-lab.github.io/Vesper-Support/#cli-install"
+                class="btn btn-outline btn-lg"
+              >
+                CLI Setup &amp; Docs
+              </a>
+            </div>
+            <p class="cli-legal">
+              Vesper Code CLI is <strong>closed-source, proprietary software</strong>. Copyright
+              &copy; 2026 Vesper. All rights reserved. Not licensed for redistribution or modification.
+            </p>
+          </div>
+
+          <div class="cli-terminal" aria-label="Vesper Code CLI install example">
+            <div class="cli-term-bar">
+              <span class="cli-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="cli-term-title">Windows PowerShell &mdash; Vesper Code CLI v1.0.0</span>
+            </div>
+            <div class="cli-install-box">
+              <div class="cli-install-label">Install with PowerShell</div>
+              <div class="cli-command">
+                <code id="cliInstallCommand">irm https://zstudio-lab.github.io/Vesper/install.ps1 | iex</code>
+                <button
+                  type="button"
+                  class="cli-copy-btn"
+                  data-copy-target="cliInstallCommand"
+                  aria-label="Copy PowerShell install command"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+            <pre class="cli-term-body"><span class="t-prompt">PS C:\Users\you&gt;</span> irm https://zstudio-lab.github.io/Vesper/install.ps1 | iex
+
+<span class="t-accent">  Vesper Code CLI v1.0.0 installer</span>
+<span class="t-dim">  Closed-source, proprietary software. (c) 2026 Vesper.</span>
+
+  Downloading .../releases/download/cli-v1.0.0/vesper.exe
+  Verified SHA-256 checksum.
+<span class="t-green">  Installed to C:\Users\you\AppData\Local\Programs\Vesper Code\vesper.exe</span>
+  Added Vesper Code CLI to your user PATH.
+
+<span class="t-green">  Done! Type 'vesper' to start.</span>
+
+<span class="t-prompt">PS C:\Users\you&gt;</span> vesper
+<span class="t-accent">  ▀▀█▄   Vesper Code v1.0.0</span>
+<span class="t-dim">  Sign in with GitHub to sync providers from your Vesper account.</span>
+  Loaded 17 providers from your Vesper account.
+  Model updates detected.
+    Ollama (Local): +1 added (Qwen 3 · 8B)
+
+<span class="t-prompt">›</span> <span class="t-cursor">▌</span></pre>
+          </div>
+        </div>
+      </section>
+
       <!-- Proprietary Security & Privacy Contrast Band -->
       <section id="security" class="trust-band">
         <div class="container">
@@ -406,7 +520,8 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
           <h2 class="section-heading">Get Vesper for Windows &amp; Android</h2>
           <p class="section-body">
             Native desktop performance for Windows 10/11 and mobile speed for Android 6.0+, with
-            encrypted API key &amp; provider syncing across devices.
+            encrypted API key &amp; provider syncing across devices. Prefer the terminal? Install
+            <strong>Vesper Code CLI v1.0.0</strong> with one PowerShell command.
           </p>
 
           <div class="dl-box">
@@ -424,10 +539,24 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
                 Download for Android (.apk)
               </a>
             </div>
+            <div class="cli-command dl-cli-command">
+              <code id="cliInstallCommandBottom">irm https://zstudio-lab.github.io/Vesper/install.ps1 | iex</code>
+              <button
+                type="button"
+                class="cli-copy-btn"
+                data-copy-target="cliInstallCommandBottom"
+                aria-label="Copy PowerShell install command"
+              >
+                Copy
+              </button>
+            </div>
             <div class="dl-meta">
-              Version 1.1.1 &middot; Windows x64 &amp; Android 6.0+ &middot;
+              Desktop v1.1.1 &middot; Code CLI v1.0.0 &middot; Windows x64 &amp; Android 6.0+ &middot;
               <a href="./download.html" class="dl-link">All platforms &amp; FAQ</a> &middot;
               <a href="https://zstudio-lab.github.io/Vesper-Support/" class="dl-link">Setup &amp; Support Docs</a>
+            </div>
+            <div class="dl-meta">
+              Vesper and Vesper Code CLI are closed-source, proprietary software. All rights reserved.
             </div>
           </div>
         </div>
@@ -443,7 +572,8 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
             <span class="brand-name">Vesper</span>
           </div>
           <p class="footer-legal">
-            &copy; 2026 Vesper. Proprietary software. All rights reserved.
+            &copy; 2026 Vesper. Vesper and Vesper Code CLI are closed-source, proprietary software.
+            All rights reserved.
           </p>
         </div>
 
@@ -458,6 +588,7 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
             <h4>Capabilities</h4>
             <a href="#models">Supported Models</a>
             <a href="#capabilities">Screen Control &amp; Speech</a>
+            <a href="#cli">Vesper Code CLI v1.0.0</a>
             <a href="#download">Download</a>
           </div>
           <div>

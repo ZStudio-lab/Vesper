@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Download Vesper — Desktop App for Windows</title>
+    <title>Download Vesper — Desktop App &amp; Vesper Code CLI for Windows</title>
     <meta
       name="description"
-      content="Download Vesper for Windows. Think, hand off tasks, and code all in one calm, private desktop workspace."
+      content="Download Vesper for Windows and Android, or install Vesper Code CLI v1.0.0 with one PowerShell command. Closed-source, proprietary software."
     />
     <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,6 +30,7 @@
           <a href="./index.html#quick-entry">Quick Entry</a>
           <a href="./index.html#artifacts">Artifacts</a>
           <a href="./index.html#models">Models</a>
+          <a href="./index.html#cli">CLI</a>
           <a href="./index.html#security">Privacy</a>
           <a href="https://zstudio-lab.github.io/Vesper-Support/">Support &amp; Docs</a>
           <a href="./download.html" class="nav-active">Download</a>
@@ -86,7 +87,7 @@
             </a>
           </div>
           <p class="dl-version-note">
-            v1.1.1 &middot; Windows 10/11 x64 &middot; Android 6.0+ APK &middot;
+            Desktop v1.1.1 &middot; Code CLI v1.0.0 &middot; Windows 10/11 x64 &middot; Android 6.0+ APK &middot;
             <a href="https://zstudio-lab.github.io/Vesper-Support/" class="dl-link">Setup &amp; Support Guide &rarr;</a>
           </p>
         </div>
@@ -130,6 +131,40 @@
               >
                 Download .apk (25.7 MB)
               </a>
+            </article>
+
+            <article class="platform-card platform-available">
+              <div class="platform-top">
+                <span class="platform-os">Windows CLI</span>
+                <span class="platform-badge">v1.0.0</span>
+              </div>
+              <h2>Vesper Code CLI</h2>
+              <p>
+                Terminal AI coding agent powered by Vesper Cowork. Pulls providers, models, and keys
+                from your Vesper account and detects model list updates. Install with one PowerShell
+                command&mdash;no admin rights needed.
+              </p>
+              <div class="cli-command dl-cli-command" style="margin-bottom: 12px;">
+                <code id="cliInstallCommandDownload">irm https://zstudio-lab.github.io/Vesper/install.ps1 | iex</code>
+                <button
+                  type="button"
+                  class="cli-copy-btn"
+                  data-copy-target="cliInstallCommandDownload"
+                  aria-label="Copy PowerShell install command"
+                >
+                  Copy
+                </button>
+              </div>
+              <a
+                href="https://github.com/ZStudio-lab/Vesper/releases/download/cli-v1.0.0/vesper.exe"
+                class="btn btn-coral btn-full"
+              >
+                Download vesper.exe (Windows x64)
+              </a>
+              <p class="platform-status">
+                Closed-source, proprietary software. Adds the <code>vesper</code> command to your user PATH.
+                <a href="https://zstudio-lab.github.io/Vesper-Support/#cli-install" class="dl-link">CLI setup guide</a>
+              </p>
             </article>
 
             <article class="platform-card">
@@ -218,6 +253,28 @@
             </details>
 
             <details class="faq-item">
+              <summary>How do I install Vesper Code CLI?</summary>
+              <p>
+                Open Windows PowerShell and run
+                <code>irm https://zstudio-lab.github.io/Vesper/install.ps1 | iex</code>.
+                The script downloads <code>vesper.exe</code> v1.0.0, verifies its SHA-256 checksum,
+                installs it to <code>%LOCALAPPDATA%\Programs\Vesper Code</code>, and adds that folder to
+                your user PATH so you can run <code>vesper</code> from any new terminal. You can also
+                download <code>vesper.exe</code> directly above. See the
+                <a href="https://zstudio-lab.github.io/Vesper-Support/#cli-install">CLI Setup Guide</a>.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is Vesper open source?</summary>
+              <p>
+                No. Vesper Desktop, the Android app, and Vesper Code CLI are closed-source, proprietary
+                software. Copyright &copy; 2026 Vesper. All rights reserved. The apps are free to download
+                for personal use and connect directly to model providers using your own API keys.
+              </p>
+            </details>
+
+            <details class="faq-item">
               <summary>Which AI providers and models are supported?</summary>
               <p>
                 You can connect your own keys for Anthropic (Claude Opus, Sonnet, Haiku), OpenAI,
@@ -273,7 +330,8 @@
             <span class="brand-name">Vesper</span>
           </div>
           <p class="footer-legal">
-            &copy; 2026 Vesper. Proprietary software. All rights reserved.
+            &copy; 2026 Vesper. Vesper and Vesper Code CLI are closed-source, proprietary software.
+            All rights reserved.
           </p>
         </div>
 
@@ -287,6 +345,7 @@
           <div>
             <h4>Capabilities</h4>
             <a href="./index.html#models">Supported Models</a>
+            <a href="./index.html#cli">Vesper Code CLI v1.0.0</a>
             <a href="./index.html#overview">Cowork &amp; Code</a>
             <a href="./download.html">Download</a>
           </div>
