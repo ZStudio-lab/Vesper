@@ -6,7 +6,7 @@
     <title>Vesper Support &amp; Setup Guide — Official Documentation</title>
     <meta
       name="description"
-      content="Complete setup guide, BYOK provider configuration, Windows Screen Control, Whisper.cpp voice dictation, video uploads, GitHub sync, and troubleshooting for Vesper."
+      content="Complete setup guide for Vesper Desktop and Vesper Code CLI v1.0.0: PowerShell installation, BYOK provider configuration, account sync, model updates, Windows Screen Control, Whisper.cpp voice dictation, video uploads, and troubleshooting."
     />
     <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,6 +32,7 @@
           </div>
           <button type="button" class="btn" id="themeBtn" title="Toggle theme">Theme</button>
           <a href="https://zstudio-lab.github.io/Vesper/" class="btn">Main Site</a>
+          <a href="#cli-install" class="btn">CLI v1.0.0</a>
           <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.1.1" class="btn btn-primary">Download v1.1.1</a>
         </div>
       </div>
@@ -56,6 +57,14 @@
           <a class="sb-link" href="#artifacts-library">Artifacts, Library &amp; Projects</a>
         </div>
         <div class="sb-group">
+          <div class="sb-title">Vesper Code CLI v1.0.0</div>
+          <a class="sb-link" href="#cli-install">Install (PowerShell)</a>
+          <a class="sb-link" href="#cli-account">Sign In &amp; Account Sync</a>
+          <a class="sb-link" href="#cli-models">Providers, Models &amp; Updates</a>
+          <a class="sb-link" href="#cli-commands">Commands, Flags &amp; Data</a>
+          <a class="sb-link" href="#cli-troubleshooting">CLI Troubleshooting</a>
+        </div>
+        <div class="sb-group">
           <div class="sb-title">Reference</div>
           <a class="sb-link" href="#shortcuts">Shortcuts &amp; System Tray</a>
           <a class="sb-link" href="#storage">Data Locations &amp; Privacy</a>
@@ -68,8 +77,9 @@
           <h1>Vesper Setup &amp; Support Guide</h1>
           <p>
             Everything you need to install, configure, and master <strong>Vesper</strong> on Windows 10/11
-            and Android 6.0+. Bring your own API keys, sync securely via GitHub, dictate with local
-            Whisper.cpp, and automate desktop tasks with Vesper's separate AI cursor.
+            and Android 6.0+, plus <strong>Vesper Code CLI v1.0.0</strong> for the terminal. Bring your own
+            API keys, sync securely via GitHub, dictate with local Whisper.cpp, automate desktop tasks
+            with Vesper's separate AI cursor, and run the <code>vesper</code> coding agent from PowerShell.
           </p>
           <div class="quick-cards">
             <a class="qcard" href="#installation">
@@ -87,6 +97,10 @@
             <a class="qcard" href="#voice-whisper">
               <h3>4. Local Speech</h3>
               <p>Real-time Whisper.cpp dictation with device &amp; language picker.</p>
+            </a>
+            <a class="qcard" href="#cli-install">
+              <h3>5. Vesper Code CLI v1.0.0</h3>
+              <p>Install with one PowerShell command and run <code>vesper</code> in the terminal.</p>
             </a>
           </div>
         </div>
@@ -282,6 +296,276 @@
             </div>
           </div>
         </section>
+
+        <section class="doc-section" id="cli-install">
+          <h2>12. Vesper Code CLI v1.0.0 — Installation (Windows)</h2>
+          <p>
+            <strong>Vesper Code CLI</strong> is a closed-source, proprietary terminal AI coding agent
+            powered by Vesper Cowork. It ships as a single native executable and is used with the command
+            <code>vesper</code>. The CLI signs in with the same GitHub account as Vesper Desktop and loads
+            providers, models, preferences, and encrypted API keys from your account&mdash;not from the
+            desktop app's local files. It also checks providers for model list changes automatically.
+          </p>
+
+          <h3>Install with PowerShell (recommended)</h3>
+          <p>Open <strong>Windows PowerShell</strong> (or Windows Terminal) and run this one command:</p>
+          <div class="install-command">
+            <pre><code id="cliInstallSupport">irm https://zstudio-lab.github.io/Vesper/install.ps1 | iex</code></pre>
+            <button type="button" class="copy-btn" data-copy-target="cliInstallSupport">Copy</button>
+          </div>
+          <p>The installer script performs these steps:</p>
+          <ul>
+            <li>Downloads <code>vesper.exe</code> v1.0.0 from the official <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.0.0">Vesper Code CLI v1.0.0 release</a> on GitHub.</li>
+            <li>Verifies the SHA-256 checksum of the downloaded executable.</li>
+            <li>Installs it to <code>%LOCALAPPDATA%\Programs\Vesper Code\vesper.exe</code> &mdash; per-user, with no administrator rights required.</li>
+            <li>Adds <code>%LOCALAPPDATA%\Programs\Vesper Code</code> to your user <code>PATH</code> environment variable and updates the current PowerShell session so <code>vesper</code> works right away. New terminals pick it up automatically.</li>
+            <li>If a <code>vesper</code> process is already running, the script asks you to close it before replacing the executable.</li>
+          </ul>
+
+          <p>After installation, launch the CLI from any terminal:</p>
+          <pre><code>vesper</code></pre>
+          <p>
+            Check the installed version with <code>vesper --version</code> (prints <code>vesper-code 1.0.0</code>)
+            and see all options with <code>vesper --help</code>.
+          </p>
+
+          <h3>Manual installation</h3>
+          <ul>
+            <li>Download <code>vesper.exe</code> directly from the <a href="https://github.com/ZStudio-lab/Vesper/releases/download/cli-v1.0.0/vesper.exe">cli-v1.0.0 release asset</a> (~111 MB).</li>
+            <li>Place it in a folder that is on your user <code>PATH</code> (for example <code>%LOCALAPPDATA%\Programs\Vesper Code</code>). If you choose a different folder, add it to your user <code>PATH</code> environment variable, then open a new terminal and run <code>vesper</code>.</li>
+            <li>You can also re-run the PowerShell installer at any time to repair or update the installation; it replaces <code>vesper.exe</code> in place.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Requirements:</strong> 64-bit Windows 10 or Windows 11, PowerShell 5.1+ for the installer,
+            and an internet connection for GitHub sign-in, account sync, and model checks. Ollama
+            (<code>http://localhost:11434</code>) is optional and enables local models.
+          </div>
+          <div class="callout">
+            <strong>Proprietary notice:</strong> Vesper Code CLI is <strong>closed-source, proprietary
+            software</strong>. Copyright &copy; 2026 Vesper. All rights reserved. Redistribution,
+            sublicensing, or modification is not permitted.
+          </div>
+        </section>
+
+        <section class="doc-section" id="cli-account">
+          <h2>12b. Sign In &amp; Account Sync (Vesper Code CLI)</h2>
+          <p>
+            Vesper Code CLI uses the same GitHub OAuth application as Vesper Desktop. On first launch, or
+            when you run <code>vesper login</code>, a browser window opens so you can authorize the CLI.
+            The OAuth callback is handled locally on <code>127.0.0.1:42813/callback</code> and the session
+            token is saved to <code>%USERPROFILE%\.vesper-code\auth.json</code>. The CLI requires a
+            signed-in account for both interactive and <code>-p</code> print mode.
+          </p>
+
+          <table>
+            <thead>
+              <tr><th>Command</th><th>What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>vesper login</code></td><td>Opens GitHub sign-in in your browser and saves the CLI session.</td></tr>
+              <tr><td><code>vesper whoami</code></td><td>Shows the signed-in GitHub account.</td></tr>
+              <tr><td><code>vesper logout</code></td><td>Signs out, removes the saved session, and clears cached account/model data.</td></tr>
+              <tr><td><code>/login</code>, <code>/logout</code></td><td>Sign in or out from inside the interactive CLI.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Providers and keys come from your account</h3>
+          <ul>
+            <li><strong>No GUI local files:</strong> The CLI does not read the desktop app's local <code>vesper-data.json</code> or <code>vesper-secrets.json</code>. Providers, preferences (<code>defaultProviderId</code>, <code>defaultModel</code>, <code>globalInstructions</code>), and encrypted API keys are fetched from your Vesper account's private GitHub Gist cloud sync (<code>vesper-cloud-sync.json</code>, description <code>Vesper Desktop Cloud Sync (Private)</code>).</li>
+            <li><strong>Encrypted API keys:</strong> The gist stores keys as an AES-256-GCM encrypted blob (<code>encryptedApiKeys</code>). The CLI derives the vault key from your GitHub account ID (<code>sha256("vesper-vault-v1:" + uid)</code>) and decrypts keys locally on your machine.</li>
+            <li><strong>Local overrides still win:</strong> Keys saved in <code>%USERPROFILE%\.vesper-code\keys.json</code> (via <code>/key &lt;provider&gt; &lt;key&gt;</code>) and provider environment variables (for example <code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>GEMINI_API_KEY</code>, <code>DEEPSEEK_API_KEY</code>, <code>NVIDIA_API_KEY</code>) take precedence over account keys.</li>
+            <li><strong>Sync cadence:</strong> The CLI syncs your account at startup and every 5 minutes, using conditional GitHub ETag requests to avoid unnecessary downloads. Live provider model checks run at startup, every 10 minutes, and on demand.</li>
+            <li><strong>Offline cache:</strong> The last synced account snapshot is cached in <code>%USERPROFILE%\.vesper-code\account-cache.json</code> (encrypted key blob only&mdash;no plaintext keys) and live model lists in <code>models-cache.json</code>. If the network or GitHub is unavailable, the CLI reports the error and continues with cached providers, or built-in defaults if no cache exists.</li>
+            <li><strong>No sync uploaded yet?</strong> If your account has no cloud-sync gist, the CLI reports <em>No provider sync found in your Vesper account yet</em> and uses cached/default providers. Sign in to a Vesper app with the same account and enable cloud sync to upload your providers.</li>
+          </ul>
+          <div class="callout">
+            <strong>Tip:</strong> Run <code>/status</code> in the CLI to see your provider source
+            (<code>Vesper account</code>, <code>Vesper account (cached)</code>, or <code>built-in defaults</code>)
+            and the last sync time.
+          </div>
+        </section>
+
+        <section class="doc-section" id="cli-models">
+          <h2>12c. Providers, Models &amp; Update Detection (Vesper Code CLI)</h2>
+          <p>
+            Vesper Code CLI combines the provider catalog from your Vesper account with live model lists
+            queried directly from provider APIs. On startup, every 10 minutes, and whenever you run
+            <code>/models refresh</code>, it checks each enabled provider that has a usable key (or does
+            not require a key, such as Ollama) and compares the result with the current catalog.
+          </p>
+          <ul>
+            <li><strong>Change notices:</strong> When models or providers are added or removed, the CLI posts a notice such as <em>Model updates detected</em> or <em>Providers updated from your Vesper account</em>, with per-provider added/removed lists.</li>
+            <li><strong>Account preference updates:</strong> Changes saved in Vesper Desktop (default provider/model, provider entries, added/removed models, custom providers) appear after the next account sync; key changes are decrypted automatically.</li>
+            <li><strong>Active selection reconciliation:</strong> If the active provider is removed, the CLI switches to your account default provider or the first usable provider. If the active model disappears, it switches to the account default model or the first available model, and tells you what changed.</li>
+            <li><strong>Live cache precedence:</strong> Live model lists fetched after the account snapshot's last update are kept; older live results never overwrite newer account edits.</li>
+          </ul>
+
+          <table>
+            <thead>
+              <tr><th>Command</th><th>What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/models</code></td><td>Lists providers and their model counts, flagging the active provider and providers without a key.</td></tr>
+              <tr><td><code>/models &lt;provider&gt;</code></td><td>Lists the models available for a specific provider (for example <code>/models ollama</code>).</td></tr>
+              <tr><td><code>/models refresh</code></td><td>Checks your Vesper account and all checkable provider APIs for provider and model changes right now.</td></tr>
+              <tr><td><code>/model</code></td><td>Opens the interactive model picker for the active provider.</td></tr>
+              <tr><td><code>/model list</code></td><td>Lists models in chat and reports any model changes found in the account's live list.</td></tr>
+              <tr><td><code>/model &lt;alias|name|id&gt;</code></td><td>Switches the active model, for example <code>/model sonnet</code> or a full model ID.</td></tr>
+              <tr><td><code>/provider</code></td><td>Lists account providers and shows which have keys configured.</td></tr>
+              <tr><td><code>/provider &lt;id&gt;</code></td><td>Switches the active provider, for example <code>/provider ollama</code> or a custom provider ID.</td></tr>
+              <tr><td><code>/key &lt;provider&gt; &lt;key&gt;</code></td><td>Saves a local API key override to <code>~/.vesper-code/keys.json</code>.</td></tr>
+              <tr><td><code>/status</code>, <code>/doctor</code></td><td>Shows account, sync source, active provider/model, and diagnostics.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            <strong>Why a provider was skipped:</strong> Providers without a key are listed as
+            <code>[no-key]</code> and are not polled. Perplexity is excluded from live model listing.
+            If a provider API check fails, the refresh summary reports how many providers could not be checked.
+          </div>
+        </section>
+
+        <section class="doc-section" id="cli-commands">
+          <h2>12d. Commands, Flags &amp; Terminal Usage (Vesper Code CLI)</h2>
+          <h3>Starting the CLI</h3>
+          <table>
+            <thead>
+              <tr><th>Command</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>vesper</code></td><td>Start the interactive terminal coding agent in the current folder.</td></tr>
+              <tr><td><code>vesper "prompt"</code> or <code>vesper -p "prompt"</code></td><td>Run a single prompt non-interactively and exit.</td></tr>
+              <tr><td><code>vesper -c</code></td><td>Continue the most recent session in this directory.</td></tr>
+              <tr><td><code>vesper -r [idOrName]</code></td><td>Resume a specific session by ID/name, or the latest session.</td></tr>
+              <tr><td><code>vesper --provider &lt;id&gt;</code></td><td>Override the provider (any provider synced to your Vesper account, including custom providers).</td></tr>
+              <tr><td><code>vesper --model &lt;aliasOrId&gt;</code></td><td>Override the model (<code>sonnet</code>, <code>opus</code>, <code>haiku</code>, or a full model ID).</td></tr>
+              <tr><td><code>vesper --permission-mode &lt;mode&gt;</code></td><td>Set tool approval mode: <code>ask</code>, <code>auto-edits</code>, <code>plan</code>, or <code>full-auto</code>.</td></tr>
+              <tr><td><code>vesper --output-format &lt;fmt&gt;</code></td><td>Print-mode output: <code>text</code>, <code>json</code>, or <code>stream-json</code>.</td></tr>
+              <tr><td><code>vesper --allowedTools &lt;tools&gt;</code> / <code>--disallowedTools &lt;tools&gt;</code></td><td>Comma-separated tool allow/deny lists.</td></tr>
+              <tr><td><code>vesper -y</code></td><td>Auto-approve all tool calls (dangerously skip permissions).</td></tr>
+              <tr><td><code>vesper login | logout | whoami</code></td><td>Manage the GitHub account session.</td></tr>
+              <tr><td><code>vesper --version</code> / <code>vesper --help</code></td><td>Show version (<code>vesper-code 1.0.0</code>) or full command help.</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Additional print-mode options include <code>--system-prompt</code>,
+            <code>--append-system-prompt</code>, and <code>-y</code> / <code>--dangerously-skip-permissions</code>.
+          </p>
+
+          <h3>Interactive slash commands</h3>
+          <p>
+            Type <code>/</code> to open command autocomplete. Available commands include:
+          </p>
+          <table>
+            <thead>
+              <tr><th>Area</th><th>Commands</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Account &amp; help</td><td><code>/login</code>, <code>/logout</code>, <code>/help</code>, <code>/status</code>, <code>/doctor</code>, <code>/debug</code></td></tr>
+              <tr><td>Models &amp; providers</td><td><code>/model</code>, <code>/models</code>, <code>/provider</code>, <code>/key</code>, <code>/effort</code>, <code>/plan</code></td></tr>
+              <tr><td>Session &amp; history</td><td><code>/resume</code>, <code>/branch</code>, <code>/fork</code>, <code>/rewind</code>, <code>/rename</code>, <code>/export</code>, <code>/compact</code>, <code>/clear</code>, <code>/exit</code></td></tr>
+              <tr><td>Code review &amp; tools</td><td><code>/diff</code>, <code>/review</code>, <code>/security-review</code>, <code>/init</code>, <code>/memory</code>, <code>/permissions</code>, <code>/mcp</code>, <code>/plugin</code>, <code>/reload-plugins</code></td></tr>
+              <tr><td>Usage &amp; context</td><td><code>/context</code>, <code>/cost</code>, <code>/stats</code>, <code>/btw</code></td></tr>
+              <tr><td>Background work</td><td><code>/background</code>, <code>/tasks</code>, <code>/batch</code>, <code>/loop</code></td></tr>
+            </tbody>
+          </table>
+
+          <h3>Terminal behavior &amp; data locations</h3>
+          <ul>
+            <li><strong>Main-screen UI:</strong> The CLI renders inline in your terminal's main screen buffer (no alternate screen), preserving scrollback. Output widths are clamped to the terminal width so frames do not wrap or create horizontal scrollbars.</li>
+            <li><strong>Mouse support:</strong> The mouse wheel scrolls only the chat viewport while the header, input, footer, and overlays stay fixed. Click or drag to select and copy text; a footer toast confirms the copy. SGR 1006 mouse reporting is enabled while the CLI runs and restored on exit.</li>
+            <li><strong>Data folder:</strong> Everything lives under <code>%USERPROFILE%\.vesper-code\</code>:
+              <ul>
+                <li><code>auth.json</code> &mdash; GitHub CLI session token.</li>
+                <li><code>config.json</code> &mdash; local CLI config (provider/model, permission mode, effort, trusted folders, tool lists, thinking settings).</li>
+                <li><code>keys.json</code> &mdash; local API key overrides saved with <code>/key</code>.</li>
+                <li><code>account-cache.json</code> &mdash; last synced account providers/preferences (encrypted key blob only).</li>
+                <li><code>models-cache.json</code> &mdash; latest live provider model lists.</li>
+                <li><code>sessions\</code> &mdash; saved CLI conversation history; <code>MEMORY.md</code> &mdash; user memory.</li>
+              </ul>
+            </li>
+            <li><strong>Desktop data is separate:</strong> Desktop app data remains in <code>%APPDATA%\vesper-desktop\</code>; CLI never reads those files.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="cli-troubleshooting">
+          <h2>12e. Vesper Code CLI Troubleshooting</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4><code>vesper</code> is not recognized</h4>
+              <p>
+                Close and reopen your terminal so it reloads your user <code>PATH</code>, then run
+                <code>vesper --version</code>. Verify that <code>%LOCALAPPDATA%\Programs\Vesper Code</code>
+                is listed in your user PATH and contains <code>vesper.exe</code>. Re-running the PowerShell
+                installer repairs the PATH entry and the executable.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Installer says Vesper is running</h4>
+              <p>
+                Close every open <code>vesper</code> terminal session (and any background CLI process) and
+                run the install command again. The installer replaces <code>vesper.exe</code> in place and
+                will not terminate your sessions.
+              </p>
+            </div>
+            <div class="card">
+              <h4>SmartScreen or antivirus warning</h4>
+              <p>
+                Vesper Code CLI is unsigned indie software: click <strong>More info</strong> &rarr;
+                <strong>Run anyway</strong> if Windows SmartScreen appears. The installer verifies the
+                release's SHA-256 checksum before installing so corrupted or tampered downloads are rejected.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Sign-in browser does not complete</h4>
+              <p>
+                Run <code>vesper login</code> again and finish GitHub authorization in the browser window
+                that opens. The callback uses <code>127.0.0.1:42813</code>; make sure no other process is
+                blocking that local port and that your browser can reach localhost. Use
+                <code>vesper whoami</code> to confirm the signed-in account.
+              </p>
+            </div>
+            <div class="card">
+              <h4>No providers synced / empty provider list</h4>
+              <p>
+                Confirm the CLI is signed in to the same GitHub account as Vesper Desktop
+                (<code>vesper whoami</code>). Open a Vesper app signed in to that account and enable GitHub
+                cloud sync so your providers upload to <code>vesper-cloud-sync.json</code>. Then run
+                <code>/models refresh</code>. If you are offline, the CLI falls back to
+                <code>account-cache.json</code> or built-in defaults; <code>/status</code> shows which
+                source is active.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Models did not update after adding or removing one</h4>
+              <p>
+                Run <code>/models refresh</code> in the interactive CLI. Only enabled providers with a
+                usable key (or no key requirement) are polled; providers without a key are marked
+                <code>[no-key]</code>. For Ollama, make sure the server is running at
+                <code>http://localhost:11434</code>. The summary reports providers that could not be
+                checked.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Wrong provider or model selected</h4>
+              <p>
+                Use <code>/provider</code> and <code>/model</code> to list and switch. If the account
+                default is wrong, update it in Vesper Desktop; the CLI applies preference changes on the
+                next account sync (within 5 minutes) or after <code>/models refresh</code>. A model that
+                disappears from your account or provider is replaced automatically with a notice.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Resetting CLI cache or config</h4>
+              <p>
+                To clear synced data, run <code>vesper logout</code> (also clears account and model caches)
+                or delete <code>account-cache.json</code> and <code>models-cache.json</code> under
+                <code>%USERPROFILE%\.vesper-code\</code>. Delete <code>keys.json</code> to remove local key
+                overrides. To update the CLI, re-run the PowerShell install command.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -302,6 +586,46 @@
         const q = e.target.value.trim().toLowerCase();
         sections.forEach((sec) => {
           sec.style.display = !q || sec.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      };
+
+      document.querySelectorAll('[data-copy-target]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const target = document.getElementById(button.getAttribute('data-copy-target') || '');
+          if (!target) return;
+          const text = (target.textContent || '').trim();
+          if (!text) return;
+          const original = button.textContent;
+          try {
+            await copyText(text);
+            button.textContent = 'Copied!';
+            button.classList.add('copied');
+            setTimeout(() => {
+              button.textContent = original;
+              button.classList.remove('copied');
+            }, 1800);
+          } catch {
+            button.textContent = 'Copy failed';
+            setTimeout(() => {
+              button.textContent = original;
+            }, 1800);
+          }
         });
       });
     </script>
