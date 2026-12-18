@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="branding/png/vesper-lockup-horizontal-cream-1600.png">
-    <source media="(prefers-color-scheme: light)" srcset="branding/png/vesper-lockup-horizontal-ink-1600.png">
-    <img src="branding/png/vesper-lockup-horizontal-ink-1600.png" alt="Vesper" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZStudio-lab/Vesper/main/branding/png/vesper-lockup-horizontal-cream-1600.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ZStudio-lab/Vesper/main/branding/png/vesper-lockup-horizontal-ink-1600.png">
+    <img src="https://raw.githubusercontent.com/ZStudio-lab/Vesper/main/branding/png/vesper-lockup-horizontal-ink-1600.png" alt="Vesper" width="360">
   </picture>
 </p>
 
@@ -25,10 +25,6 @@
   <a href="https://zstudio-lab.github.io/Vesper-Support/"><strong>Support &amp; Docs</strong></a> &nbsp;·&nbsp;
   <a href="source/"><strong>Source</strong></a> &nbsp;·&nbsp;
   <a href="branding/README.md"><strong>Brand assets</strong></a>
-</p>
-
-<p align="center">
-  <img src="branding/web/og-image-1200x630.png" alt="Vesper — The open-source AI workspace" width="860">
 </p>
 
 ---

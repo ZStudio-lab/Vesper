@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../branding/png/vesper-lockup-horizontal-cream-1600.png">
-    <source media="(prefers-color-scheme: light)" srcset="../branding/png/vesper-lockup-horizontal-ink-1600.png">
-    <img src="../branding/png/vesper-lockup-horizontal-ink-1600.png" alt="Vesper" width="300">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZStudio-lab/Vesper/main/branding/png/vesper-lockup-horizontal-cream-1600.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ZStudio-lab/Vesper/main/branding/png/vesper-lockup-horizontal-ink-1600.png">
+    <img src="https://raw.githubusercontent.com/ZStudio-lab/Vesper/main/branding/png/vesper-lockup-horizontal-ink-1600.png" alt="Vesper" width="300">
   </picture>
 </p>
 
