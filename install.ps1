@@ -20,7 +20,7 @@ $ProgressPreference = 'SilentlyContinue'
 $Repo = 'ZStudio-lab/Vesper'
 $AssetName = 'vesper.exe'
 $ExpectedHashes = @{
-    '1.0.0' = 'EF956CFD8502272F6AD1DEB8792505675B112D7A5135C46E7B13B4E4AFBD4AD7'
+    '1.0.0' = '104C69F515B2F0B8BB7A8DD011D238062E307594EE87490A2DA07DA89DCE4A8D'
 }
 
 function Test-PathEntry {
