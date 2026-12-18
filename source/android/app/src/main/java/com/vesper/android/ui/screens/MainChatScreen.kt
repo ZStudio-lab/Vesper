@@ -8,8 +8,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -79,6 +77,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -243,7 +242,7 @@ fun MainChatScreen(
             styles = ui.snapshot.styles,
             selectedStyleId = ui.selectedStyleId,
             embedded = embedded,
-            placeholder = if (embedded) "How can I help you today?" else "Reply to Vesper…",
+            placeholder = if (embedded) "How can I help you with today?" else "Reply to Vesper…",
             onPromptChange = onDraftChange,
             onRemoveAttachment = onRemoveAttachment,
             onTogglePlusMenu = { showPlusMenu = !showPlusMenu },
@@ -473,21 +472,28 @@ fun MainChatScreen(
                             }
                             Text(
                                 text = headerTitle,
-                                fontSize = 15.sp,
+                                fontSize = 15.5.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = palette.textPrimary,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 textAlign = TextAlign.Center
                             )
+                            Spacer(modifier = Modifier.height(3.dp))
                             Row(
+                                modifier = Modifier
+                                    .widthIn(max = 210.dp)
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(palette.bgSurface)
+                                    .border(1.dp, palette.borderSubtle, RoundedCornerShape(999.dp))
+                                    .padding(horizontal = 8.dp, vertical = 3.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
                                 Text(
                                     text = currentModelInfo.shortName,
-                                    fontSize = 11.5.sp,
-                                    color = palette.textMuted,
+                                    fontSize = 10.5.sp,
+                                    color = palette.textSecondary,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f, fill = false)
@@ -495,8 +501,8 @@ fun MainChatScreen(
                                 Icon(
                                     Icons.Rounded.ExpandMore,
                                     contentDescription = "Change model",
-                                    tint = palette.textMuted,
-                                    modifier = Modifier.size(14.dp)
+                                    tint = palette.textSecondary,
+                                    modifier = Modifier.size(13.dp)
                                 )
                             }
                         }
@@ -962,7 +968,6 @@ private fun AccountFooter(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ClaudeHomeView(
     userName: String,
@@ -977,86 +982,222 @@ private fun ClaudeHomeView(
         else -> "Good evening"
     }
     val name = userName.trim().takeIf { it.isNotBlank() }
-    val chips = remember {
-        listOf(
-            "Write" to "Help me draft a clear, well-structured piece of writing.",
-            "Learn" to "Explain how something works in simple terms, with a clear analogy.",
-            "Code" to "Review this code, explain any bugs you find, and suggest a clean fix:\n",
-            "Life stuff" to "Help me plan and organize something in my day-to-day life."
-        )
-    }
+    val writingPrompt = "Help me draft a clear, well-structured piece of writing."
+    val learningPrompt = "Explain how something works in simple terms, with a clear analogy."
+    val codePrompt = "Review this code, explain any bugs you find, and suggest a clean fix:\n"
+    val lifePrompt = "Help me plan and organize something in my day-to-day life."
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 18.dp)
+            .padding(horizontal = 20.dp)
     ) {
-        Spacer(modifier = Modifier.height(26.dp))
-        VesperMark(size = 30.dp, boxed = false)
-        Spacer(modifier = Modifier.height(14.dp))
-        Text(
-            text = if (name != null) "$greeting, $name" else greeting,
-            fontFamily = FontFamily.Serif,
-            fontSize = 30.sp,
-            lineHeight = 36.sp,
-            letterSpacing = (-0.4).sp,
-            fontWeight = FontWeight.Normal,
-            color = palette.textPrimary
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = "What can I help you with today?",
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            color = palette.textSecondary
-        )
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(22.dp))
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            VesperMark(size = 36.dp, boxed = false)
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = if (name != null) "$greeting, $name" else greeting,
+                fontFamily = FontFamily.Serif,
+                fontSize = 28.sp,
+                lineHeight = 34.sp,
+                letterSpacing = (-0.3).sp,
+                fontWeight = FontWeight.Normal,
+                color = palette.textPrimary,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "What can I help you with today?",
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = palette.textSecondary,
+                textAlign = TextAlign.Center
+            )
+        }
+        Spacer(modifier = Modifier.height(22.dp))
 
         composer()
 
-        Spacer(modifier = Modifier.height(16.dp))
-        FlowRow(
+        Spacer(modifier = Modifier.height(24.dp))
+        Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            chips.forEach { (label, prompt) ->
-                HomeSuggestionChip(label = label, onClick = { onQuickSuggestion(prompt) })
-            }
-            HomeSuggestionChip(
-                label = "Vesper's choice",
-                onClick = { onQuickSuggestion(quickPrompts.random().prompt) }
+            Text(
+                text = "QUICK START",
+                fontFamily = FontFamily.Monospace,
+                fontSize = 10.5.sp,
+                letterSpacing = 1.4.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = palette.textMuted
+            )
+            Text(
+                text = "Tap to fill",
+                fontSize = 11.sp,
+                color = palette.textMuted
             )
         }
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            HomeActionCard(
+                modifier = Modifier.weight(1f),
+                icon = Icons.Rounded.Edit,
+                label = "Write",
+                hint = "Draft & polish",
+                onClick = { onQuickSuggestion(writingPrompt) }
+            )
+            HomeActionCard(
+                modifier = Modifier.weight(1f),
+                icon = Icons.Rounded.Lightbulb,
+                label = "Learn",
+                hint = "Explain simply",
+                onClick = { onQuickSuggestion(learningPrompt) }
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            HomeActionCard(
+                modifier = Modifier.weight(1f),
+                icon = Icons.Rounded.Code,
+                label = "Code",
+                hint = "Review & fix",
+                onClick = { onQuickSuggestion(codePrompt) }
+            )
+            HomeActionCard(
+                modifier = Modifier.weight(1f),
+                icon = Icons.Rounded.Tune,
+                label = "Life stuff",
+                hint = "Plan & organize",
+                onClick = { onQuickSuggestion(lifePrompt) }
+            )
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        HomeChoiceCard(onClick = { onQuickSuggestion(quickPrompts.random().prompt) })
         Spacer(modifier = Modifier.height(28.dp))
     }
 }
 
 @Composable
-private fun HomeSuggestionChip(
+private fun HomeActionCard(
+    modifier: Modifier = Modifier,
+    icon: ImageVector,
     label: String,
+    hint: String,
     onClick: () -> Unit
 ) {
     val palette = LocalVesperPalette.current
-    val shape = RoundedCornerShape(999.dp)
-    Box(
-        modifier = Modifier
-            .height(36.dp)
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        modifier = modifier
             .clip(shape)
             .background(palette.bgElevated)
             .border(1.dp, palette.borderSubtle, shape)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp),
-        contentAlignment = Alignment.Center
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text(
-            text = label,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Medium,
-            color = palette.textPrimary,
-            maxLines = 1
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(palette.accentSoft),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = palette.accent,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(
+                text = label,
+                fontSize = 13.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = palette.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = hint,
+                fontSize = 10.5.sp,
+                color = palette.textMuted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun HomeChoiceCard(onClick: () -> Unit) {
+    val palette = LocalVesperPalette.current
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(palette.accentSoft)
+            .border(1.dp, palette.accent.copy(alpha = 0.28f), shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 13.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(palette.accent.copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Star,
+                contentDescription = null,
+                tint = palette.accent,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = "Vesper's choice",
+                fontSize = 13.5.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = palette.textPrimary,
+                maxLines = 1
+            )
+            Text(
+                text = "Let Vesper pick a prompt to get you started",
+                fontSize = 11.5.sp,
+                color = palette.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Icon(
+            imageVector = Icons.Rounded.ArrowUpward,
+            contentDescription = null,
+            tint = palette.accent,
+            modifier = Modifier
+                .size(18.dp)
+                .rotate(45f)
         )
     }
 }
@@ -1087,8 +1228,8 @@ private fun ComposerBar(
     val palette = LocalVesperPalette.current
     val hasProcessing = attachments.any { it.processingStatus != null }
     val canSend = (prompt.isNotBlank() || attachments.isNotEmpty()) && !hasProcessing
-    val cardShape = RoundedCornerShape(24.dp)
-    val cardElevation = if (embedded) 2.dp else 0.dp
+    val cardShape = RoundedCornerShape(26.dp)
+    val cardElevation = if (embedded) 3.dp else 0.dp
 
     Column(
         modifier = if (embedded) {
@@ -1179,7 +1320,7 @@ private fun ComposerBar(
                         },
                         shape = cardShape
                     )
-                    .padding(start = 12.dp, end = 10.dp, top = 10.dp, bottom = 8.dp)
+                    .padding(start = 14.dp, end = 12.dp, top = 13.dp, bottom = 10.dp)
             ) {
                 if (attachments.isNotEmpty()) {
                     Row(
@@ -1208,8 +1349,8 @@ private fun ComposerBar(
                         Text(
                             text = if (isStreaming) "Vesper is replying…" else placeholder,
                             color = palette.textMuted,
-                            fontSize = 15.5.sp,
-                            lineHeight = 22.sp
+                            fontSize = 16.sp,
+                            lineHeight = 23.sp
                         )
                     }
                     BasicTextField(
@@ -1217,8 +1358,8 @@ private fun ComposerBar(
                         onValueChange = onPromptChange,
                         textStyle = TextStyle(
                             color = palette.textPrimary,
-                            fontSize = 15.5.sp,
-                            lineHeight = 22.sp
+                            fontSize = 16.sp,
+                            lineHeight = 23.sp
                         ),
                         cursorBrush = SolidColor(palette.accent),
                         maxLines = 6,
@@ -1226,7 +1367,7 @@ private fun ComposerBar(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -1238,7 +1379,7 @@ private fun ComposerBar(
                             icon = Icons.Rounded.Add,
                             contentDescription = "Attachments and tools",
                             onClick = onTogglePlusMenu,
-                            size = 34.dp,
+                            size = 38.dp,
                             active = showPlusMenu,
                             background = if (showPlusMenu) palette.bgHover else palette.bgSurface,
                             tint = palette.textPrimary,
@@ -1365,7 +1506,7 @@ private fun ComposerBar(
                             icon = if (isListening) Icons.Rounded.MicOff else Icons.Rounded.Mic,
                             contentDescription = if (isListening) "Stop dictation" else "Voice dictation",
                             onClick = onToggleMic,
-                            size = 34.dp,
+                            size = 38.dp,
                             background = Color.Transparent,
                             borderColor = Color.Transparent,
                             tint = if (isListening) palette.danger else palette.textSecondary
@@ -1385,7 +1526,7 @@ private fun ComposerBar(
                         }
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
+                                .size(40.dp)
                                 .clip(sendShape)
                                 .background(sendBg)
                                 .border(

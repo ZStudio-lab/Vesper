@@ -95,12 +95,80 @@
           <div class="hero-cards">
             <article class="showcase-card">
               <a class="showcase-visual" href="#overview" aria-label="Explore the Vesper desktop workspace">
-                <img
-                  src="./app-desktop.png"
-                  alt="Vesper desktop app showing the final reply and composer"
-                  class="app-shot app-shot-wide"
-                  loading="lazy"
-                />
+                <div class="mock-window">
+                  <aside class="mw-side">
+                    <div class="mw-side-top">
+                      <span class="mw-ico">≡</span>
+                      <span class="mw-ico mw-ico-active">◧</span>
+                      <span class="mw-ico">‹</span>
+                      <span class="mw-ico">›</span>
+                      <span class="mw-ico mw-ico-end">▣</span>
+                    </div>
+                    <div class="mw-new">+ &nbsp;New</div>
+                    <div class="mw-nav-item">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                      Search
+                    </div>
+                    <div class="mw-nav-item">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>
+                      Projects
+                    </div>
+                    <div class="mw-nav-item">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v16M15 4v16M20 4v16"/></svg>
+                      Your library
+                    </div>
+                    <div class="mw-nav-item">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+                      Explore <em>Beta</em>
+                    </div>
+                    <div class="mw-nav-item">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5H4v5a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5V8h-5V3"/></svg>
+                      Plugins
+                    </div>
+                    <div class="mw-sep"></div>
+                    <div class="mw-recent-head">Chats and tasks <span>⌄</span></div>
+                    <div class="mw-recent active"><i></i> hi</div>
+                    <div class="mw-side-fill"></div>
+                    <div class="mw-profile">
+                      <span class="mw-avatar">Z</span>
+                      <span class="mw-profile-name">Zerith Stu...</span>
+                      <span class="mw-profile-plan">· BYO...</span>
+                      <span class="mw-profile-end">▣</span>
+                    </div>
+                  </aside>
+                  <div class="mw-stage">
+                    <div class="mw-banner">BYOK &middot; 8 providers &middot; <b>Manage keys</b></div>
+                    <div class="mw-center">
+                      <div class="mw-greeting">
+                        <svg class="mw-mark" viewBox="0 0 32 32" aria-hidden="true">
+                          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                            <path d="M16 4v5.5M16 22.5V28M4 16h5.5M22.5 16H28M7.5 7.5l3.9 3.9M20.6 20.6l3.9 3.9M24.5 7.5l-3.9 3.9M11.4 20.6l-3.9 3.9"/>
+                          </g>
+                          <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+                        </svg>
+                        Evening thoughts, Zerith
+                      </div>
+                      <div class="mw-composer">
+                        <div class="mw-placeholder">How can I help you today?</div>
+                        <div class="mw-composer-row">
+                          <span class="mw-plus">+</span>
+                          <span class="mw-seg"><b>Chat</b> Cowork</span>
+                          <span class="mw-composer-spacer"></span>
+                          <span class="mw-model-pill">DeepSeek V4.1 Flash 1... <i>Medium ⌄</i></span>
+                          <svg class="mw-row-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                          <svg class="mw-row-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 6v12M20 10v4"/></svg>
+                        </div>
+                      </div>
+                      <div class="mw-chips">
+                        <span>Write</span>
+                        <span>Learn</span>
+                        <span>Code</span>
+                        <span>Life stuff</span>
+                        <span>Vesper&rsquo;s choice</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </a>
               <h3 class="showcase-title"><a href="#overview">Desktop</a></h3>
               <p class="showcase-desc">Sessions, artifacts, browser, and native screen control in one fast Windows workspace.</p>
@@ -112,12 +180,41 @@
 
             <article class="showcase-card">
               <a class="showcase-visual" href="#cli" aria-label="Explore Vesper Code CLI">
-                <img
-                  src="./app-cli.png"
-                  alt="Vesper Code CLI in Windows Terminal showing synced providers and model updates"
-                  class="app-shot app-shot-wide"
-                  loading="lazy"
-                />
+                <div class="mock-term-win">
+                  <div class="mtm-bar">
+                    <div class="mtm-tab"><span class="mtm-tab-logo"></span> Vesper <span class="mtm-x">×</span></div>
+                    <span class="mtm-plus">+</span>
+                    <span class="mtm-chev">⌄</span>
+                    <span class="mtm-win-controls" aria-hidden="true"><i>−</i><i>□</i><i>×</i></span>
+                  </div>
+                  <div class="mtm-body">
+                    <div class="mtm-head">
+                      <div class="mtm-logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                      <div class="mtm-head-text">
+                        <div class="mtm-title">Vesper <span>v1.2.0</span></div>
+                        <div class="mtm-sub">DeepSeek V4.1 Flash 1214 Free &middot; BYOK (TokenRouter)</div>
+                        <div class="mtm-path">C:\Users\User</div>
+                      </div>
+                    </div>
+                    <div class="mtm-blue">
+                      <div>Providers updated from your Vesper account (22 providers).</div>
+                      <div class="mtm-indent">NVIDIA NIM: +2 added (Mistral Large 4 1t A 52b, Nemotron 3.5 Content Safety), -1 removed</div>
+                      <div class="mtm-indent">TokenRouter: -2 removed (DeepSeek V3.5 Flash Free, Nemotron 3 Nano Omni 30b A 3b)</div>
+                    </div>
+                    <div class="mtm-gap"></div>
+                    <div class="mtm-blue">
+                      <div>Model updates detected.</div>
+                      <div class="mtm-indent">NVIDIA NIM: +1 added (Nemotron 3.5 Decision 8b), -2 removed (Mistral Large 4 1t A 52b)</div>
+                      <div class="mtm-indent">TokenRouter: +2 added (GLM 5.3 Flash Free, Nemotron 3 Nano Omni 30b A 3b Reasoning)</div>
+                    </div>
+                    <div class="mtm-spacer"></div>
+                    <div class="mtm-status"><span>providers: 22 | /provider to switch</span><span>medium /effort</span></div>
+                    <div class="mtm-rule"></div>
+                    <div class="mtm-prompt"><b>›</b> Try &ldquo;fix typecheck errors&rdquo; <span>(Left: past sessions | Right: accept)</span></div>
+                    <div class="mtm-rule"></div>
+                    <div class="mtm-status"><span class="mtm-mode">&gt;&gt; auto mode on (shift+tab to cycle)</span><span>thinking: on</span></div>
+                  </div>
+                </div>
               </a>
               <h3 class="showcase-title"><a href="#cli">Terminal</a></h3>
               <p class="showcase-desc">Vesper Code CLI &mdash; a fast terminal coding agent with sessions, tools, and synced providers.</p>
@@ -129,12 +226,44 @@
 
             <article class="showcase-card">
               <a class="showcase-visual" href="./download.html" aria-label="Download Vesper for Android">
-                <img
-                  src="./app-android.jpg"
-                  alt="Vesper for Android home screen with greeting and composer"
-                  class="app-shot app-shot-android"
-                  loading="lazy"
-                />
+                <div class="mock-phone">
+                  <div class="mp-status"><span>10:16</span><span>VoLTE &nbsp;78% ▰</span></div>
+                  <div class="mp-top">
+                    <span class="mp-bar-ico">≡</span>
+                    <div class="mp-title">
+                      <b>Vesper</b>
+                      <span class="mp-model">nemotron-3.5-super-vl-120b-a ⌄</span>
+                    </div>
+                    <span class="mp-edit">✎</span>
+                  </div>
+                  <div class="mp-hero">
+                    <svg class="mp-mark" viewBox="0 0 32 32" aria-hidden="true">
+                      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <path d="M16 4v5.5M16 22.5V28M4 16h5.5M22.5 16H28M7.5 7.5l3.9 3.9M20.6 20.6l3.9 3.9M24.5 7.5l-3.9 3.9M11.4 20.6l-3.9 3.9"/>
+                      </g>
+                      <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+                    </svg>
+                    <div class="mp-greeting">Good evening, Zerith</div>
+                    <div class="mp-sub">What can I help you with today?</div>
+                  </div>
+                  <div class="mp-composer">
+                    <div class="mp-placeholder">How can I help you with today?</div>
+                    <div class="mp-composer-row">
+                      <span class="mp-plus">+</span>
+                      <span class="mp-spacer"></span>
+                      <svg class="mp-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                      <span class="mp-send">↑</span>
+                    </div>
+                  </div>
+                  <div class="mp-quick-head">QUICK START <span>Tap to fill</span></div>
+                  <div class="mp-grid">
+                    <span><i>✎</i> Write</span>
+                    <span><i>◇</i> Learn</span>
+                    <span><i>‹›</i> Code</span>
+                    <span><i>≡</i> Life stuff</span>
+                  </div>
+                  <div class="mp-choice"><i>✦</i> Vesper&rsquo;s choice</div>
+                </div>
               </a>
               <h3 class="showcase-title"><a href="./download.html">Mobile</a></h3>
               <p class="showcase-desc">Vesper for Android with a Quick Entry widget, voice dictation, and encrypted sync.</p>
@@ -312,15 +441,14 @@
           </div>
 
           <div class="warm-canvas">
-            <img
-              src="./app-quick-entry.png"
-              alt="Vesper Quick Entry floating bar"
-              class="quick-entry-shot"
-              loading="lazy"
-            />
-            <p class="canvas-caption">Actual Quick Entry bar &middot; interactive preview below &mdash; type and press Enter</p>
+            <p class="canvas-caption">Quick Entry &middot; interactive preview &mdash; type and press Enter</p>
             <form id="demoQuickEntryForm" class="quick-capsule">
-              <img src="./vesper-icon.svg" alt="" class="capsule-icon" width="22" height="22" />
+              <svg class="capsule-mark" viewBox="0 0 32 32" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M16 4v5.5M16 22.5V28M4 16h5.5M22.5 16H28M7.5 7.5l3.9 3.9M20.6 20.6l3.9 3.9M24.5 7.5l-3.9 3.9M11.4 20.6l-3.9 3.9"/>
+                </g>
+                <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+              </svg>
               <input
                 id="demoQuickInput"
                 type="text"
