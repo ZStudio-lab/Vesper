@@ -6,7 +6,7 @@
     <title>Vesper Support &amp; Setup Guide — Official Documentation</title>
     <meta
       name="description"
-      content="Complete setup guide for Vesper Desktop and Vesper Code CLI v1.2.0: PowerShell installation, BYOK provider configuration, account sync, model updates, Windows Screen Control, Whisper.cpp voice dictation, video uploads, and troubleshooting."
+      content="Open-source (GNU GPL v3.0) setup guide for Vesper Desktop, Vesper for Android, and Vesper Code CLI v1.2.0: PowerShell installation, BYOK provider configuration, account sync, model updates, Windows Screen Control, Whisper.cpp voice dictation, video uploads, build-from-source instructions, and troubleshooting."
     />
     <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,6 +69,7 @@
           <a class="sb-link" href="#shortcuts">Shortcuts &amp; System Tray</a>
           <a class="sb-link" href="#storage">Data Locations &amp; Privacy</a>
           <a class="sb-link" href="#troubleshooting">Troubleshooting &amp; FAQ</a>
+          <a class="sb-link" href="#opensource">Open Source &amp; GPL License</a>
         </div>
       </aside>
 
@@ -80,6 +81,8 @@
             and Android 6.0+, plus <strong>Vesper Code CLI v1.2.0</strong> for the terminal. Bring your own
             API keys, sync securely via GitHub, dictate with local Whisper.cpp, automate desktop tasks
             with Vesper's separate AI cursor, and run the <code>vesper</code> coding agent from PowerShell.
+            Vesper is free and open-source software under the GNU GPL v3.0 or later &mdash;
+            <a href="#opensource">build it from source</a> or inspect the code anytime.
           </p>
           <div class="quick-cards">
             <a class="qcard" href="#installation">
@@ -101,6 +104,10 @@
             <a class="qcard" href="#cli-install">
               <h3>5. Vesper Code CLI v1.2.0</h3>
               <p>Install with one PowerShell command and run <code>vesper</code> in the terminal.</p>
+            </a>
+            <a class="qcard" href="#opensource">
+              <h3>6. Open Source (GPLv3)</h3>
+              <p>Source code, build scripts, license, and how to build Vesper yourself.</p>
             </a>
           </div>
         </div>
@@ -300,8 +307,8 @@
         <section class="doc-section" id="cli-install">
           <h2>12. Vesper Code CLI v1.2.0 — Installation (Windows)</h2>
           <p>
-            <strong>Vesper Code CLI</strong> is a closed-source, proprietary terminal AI coding agent
-            powered by Vesper Cowork. It ships as a single native executable and is used with the command
+            <strong>Vesper Code CLI</strong> is a free and open-source terminal AI coding agent
+            licensed under the GNU GPL v3.0 or later, powered by Vesper Cowork. It ships as a single native executable and is used with the command
             <code>vesper</code>. The CLI signs in with the same GitHub account as Vesper Desktop and loads
             providers, models, preferences, and encrypted API keys from your account&mdash;not from the
             desktop app's local files. It also checks providers for model list changes automatically.
@@ -342,9 +349,14 @@
             (<code>http://localhost:11434</code>) is optional and enables local models.
           </div>
           <div class="callout">
-            <strong>Proprietary notice:</strong> Vesper Code CLI is <strong>closed-source, proprietary
-            software</strong>. Copyright &copy; 2026 Vesper. All rights reserved. Redistribution,
-            sublicensing, or modification is not permitted.
+            <strong>License notice:</strong> Vesper Code CLI is <strong>free and open-source
+            software</strong> licensed under the GNU General Public License v3.0 or later
+            (GPL-3.0-or-later). Copyright &copy; 2026 Vesper contributors. You may inspect, modify,
+            build, and redistribute it under the GPL terms. Source code and build scripts are in the
+            <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Vesper source tree</a>;
+            the full license text is in
+            <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">LICENSE</a>.
+            The software is provided <strong>WITHOUT ANY WARRANTY</strong>; see the license for details.
           </div>
         </section>
 
@@ -565,6 +577,78 @@
               </p>
             </div>
           </div>
+        </section>
+
+        <section class="doc-section" id="opensource">
+          <h2>13. Open Source &amp; GPL License</h2>
+          <p>
+            Vesper Desktop (Windows), Vesper for Android, and Vesper Code CLI are <strong>free and
+            open-source software</strong> licensed under the <strong>GNU General Public License
+            v3.0 or later (GPL-3.0-or-later)</strong>. You are free to inspect, study, modify, build,
+            and redistribute the software under the terms of the license.
+          </p>
+
+          <div class="callout">
+            <strong>Source code:</strong> <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">github.com/ZStudio-lab/Vesper/tree/main/source</a><br />
+            <strong>License text:</strong> <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">github.com/ZStudio-lab/Vesper/blob/main/LICENSE</a><br />
+            <strong>Build guide:</strong> <a href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md">source/README.md</a><br />
+            <strong>Download releases:</strong> <a href="https://github.com/ZStudio-lab/Vesper/releases">github.com/ZStudio-lab/Vesper/releases</a>
+          </div>
+
+          <h3>What is included</h3>
+          <ul>
+            <li><strong>Windows Desktop:</strong> Electron main process, AI providers, tools/MCP integration, sync services, React UI, styles, and build configuration.</li>
+            <li><strong>Android:</strong> Kotlin + Jetpack Compose app source, resources, Gradle build scripts, and wrapper scripts.</li>
+            <li><strong>Vesper Code CLI:</strong> TypeScript/Ink source, Bun build script, package metadata, and build configuration.</li>
+            <li><strong>Installer scripts:</strong> Windows web-bootstrap installer source and NSIS hook script.</li>
+            <li><strong>Documentation and assets:</strong> README, license, icons, and static assets needed to build.</li>
+          </ul>
+
+          <h3>What is not included</h3>
+          <p>
+            The open-source tree is intentionally limited to <strong>source code and scripts</strong>.
+            For security and repository hygiene the following are not committed:
+          </p>
+          <ul>
+            <li>Built binaries and release artifacts (<code>.exe</code>, <code>.apk</code>, <code>dist/</code>, <code>dist-electron/</code>, <code>release/</code>).</li>
+            <li>Installed dependencies (<code>node_modules/</code>, <code>.gradle/</code>, <code>app/build/</code>).</li>
+            <li>Signing keys and credentials: Android keystores (<code>*.jks</code>), signing passwords, certificate signing requests, and GitHub OAuth client secrets.</li>
+            <li>Local machine configuration such as <code>android/local.properties</code> and <code>.env</code> files.</li>
+            <li>The private <code>Something</code> folder and local <code>.backup</code> snapshots.</li>
+            <li>Personal chat data, API keys, and account caches created by the apps at runtime.</li>
+          </ul>
+
+          <h3>Build from source (summary)</h3>
+          <pre><code># Windows desktop
+npm ci
+npm run build
+npm run package:win
+
+# Vesper Code CLI
+cd "Vesper Code"
+npm ci
+npm run build
+npm run build:exe
+
+# Android
+cd android
+./gradlew assembleRelease</code></pre>
+          <p>
+            Full prerequisites, OAuth environment variables, Android signing instructions, and
+            installer build steps are documented in
+            <a href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md"><code>source/README.md</code></a>.
+          </p>
+
+          <h3>License summary</h3>
+          <p>
+            This program is free software: you can redistribute it and/or modify it under the terms of
+            the GNU General Public License as published by the Free Software Foundation, either version
+            3 of the License, or (at your option) any later version. This program is distributed in the
+            hope that it will be useful, but <strong>WITHOUT ANY WARRANTY</strong>; without even the
+            implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+            <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">GNU General Public License</a>
+            for the full terms. Third-party dependencies remain under their own respective licenses.
+          </p>
         </section>
       </main>
     </div>
