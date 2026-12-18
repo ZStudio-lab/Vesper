@@ -11,7 +11,7 @@
 # Copyright (c) 2026 Vesper. All rights reserved.
 
 param(
-    [string]$Version = '1.0.0'
+    [string]$Version = '1.1.1'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,6 +21,7 @@ $Repo = 'ZStudio-lab/Vesper'
 $AssetName = 'vesper.exe'
 $ExpectedHashes = @{
     '1.0.0' = '09FAB358279B24E118A41FA9C7761A1F102B39E89609C5A42EA95BBEC2EC2561'
+    '1.1.1' = 'F308D0E07918E1E0766E8ABB995F5FC1ED6304F8D3286AF62F365323D4623513'
 }
 
 function Test-PathEntry {
