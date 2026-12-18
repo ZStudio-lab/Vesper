@@ -1,0 +1,17 @@
+<resources>
+    <style name="Theme.Vesper" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/vesper_bg_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Vesper.QuickEntry" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.55</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+    <color name="vesper_bg_dark">#1C1C1A</color>
+</resources>

@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="54"
+        android:translateY="54">
+        <path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" />
+        <group android:rotation="36"><path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" /></group>
+        <group android:rotation="72"><path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" /></group>
+        <group android:rotation="108"><path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" /></group>
+        <group android:rotation="144"><path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" /></group>
+        <group android:rotation="180"><path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" /></group>
+        <group android:rotation="216"><path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" /></group>
+        <group android:rotation="252"><path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" /></group>
+        <group android:rotation="288"><path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" /></group>
+        <group android:rotation="324"><path android:strokeColor="#FAF9F5" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M0,-8 L0,-25" /></group>
+        <path
+            android:fillColor="#FAF9F5"
+            android:pathData="M-4.6,0 A4.6,4.6 0 1,0 4.6,0 A4.6,4.6 0 1,0 -4.6,0Z" />
+    </group>
+</vector>

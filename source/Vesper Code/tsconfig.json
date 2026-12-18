@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "baseUrl": ".",
+    "paths": {
+      "ink": ["./node_modules/ink/build/index.d.ts"]
+    },
+    "jsx": "react-jsx",
+    "outDir": "./dist",
+    "rootDir": "..",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "../electron/defaults.ts",
+    "../electron/providers/**/*.ts",
+    "../electron/tools/workspace.ts",
+    "../electron/tools/webSearch.ts",
+    "../electron/tools/compaction.ts",
+    "../electron/tools/claudeCompat.ts",
+    "../electron/tools/askUser.ts",
+    "../shared/**/*.ts"
+  ]
+}

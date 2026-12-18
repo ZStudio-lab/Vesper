@@ -7,8 +7,10 @@
 # checksum, installs it to %LOCALAPPDATA%\Programs\Vesper Code, and adds that
 # folder to your user PATH so the app is available as the "vesper" command.
 #
-# Vesper Code CLI is closed-source, proprietary software.
-# Copyright (c) 2026 Vesper. All rights reserved.
+# Vesper Code CLI is free software licensed under the GNU General Public
+# License v3.0 or later (GPL-3.0-or-later). Source code is available at:
+# https://github.com/ZStudio-lab/Vesper/tree/main/source
+# Copyright (c) 2026 Vesper contributors.
 
 param(
     [string]$Version = '1.2.0'
@@ -61,7 +63,7 @@ try {
 
     Write-Host ''
     Write-Host "  Vesper Code CLI v$Version installer" -ForegroundColor Cyan
-    Write-Host '  Closed-source, proprietary software. (c) 2026 Vesper.'
+    Write-Host '  Free & open-source software under GNU GPL v3.0 or later.'
     Write-Host ''
 
     if (Get-Process -Name 'vesper' -ErrorAction SilentlyContinue) {

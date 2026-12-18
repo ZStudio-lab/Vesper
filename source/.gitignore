@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-electron/
+release/
+.vite/
+*.log
+*.jks
+*.keystore
+*.pfx
+*.p12
+*.csr
+.env
+.env.*
+Something/
+.backup/
+.github-pages/
+website/
+android/.gradle/
+android/local.properties
+android/vesper-signing.properties
+android/app/build/
+Vesper Code/node_modules/
+Vesper Code/dist/

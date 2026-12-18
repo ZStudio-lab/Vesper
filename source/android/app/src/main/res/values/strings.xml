@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Vesper</string>
+    <string name="widget_name">Vesper Quick Entry</string>
+    <string name="widget_prompt_hint">What can I help you with today?</string>
+</resources>
