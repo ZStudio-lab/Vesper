@@ -1,6 +1,14 @@
-# Vesper — Source Code
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../branding/png/vesper-lockup-horizontal-cream-1600.png">
+    <source media="(prefers-color-scheme: light)" srcset="../branding/png/vesper-lockup-horizontal-ink-1600.png">
+    <img src="../branding/png/vesper-lockup-horizontal-ink-1600.png" alt="Vesper" width="300">
+  </picture>
+</p>
 
-This folder contains the source code and build scripts for **Vesper Desktop (Windows)**, **Vesper for Android**, **Vesper Code CLI**, and the helper installer scripts.
+<h3 align="center">Source code &amp; build scripts</h3>
+
+This folder contains the source code and build scripts for **Vesper Desktop (Windows)**, **Vesper for Android**, **Vesper Code CLI**, and the helper installer scripts. See the [repository README](../README.md) for features, downloads, and the project overview.
 
 Vesper is free software licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**. See [LICENSE](LICENSE).
 
