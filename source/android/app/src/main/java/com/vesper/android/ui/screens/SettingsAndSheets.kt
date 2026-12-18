@@ -2,6 +2,7 @@ package com.vesper.android.ui.screens
 
 import android.annotation.SuppressLint
 import android.webkit.WebView
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -38,6 +39,7 @@ import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Psychology
@@ -71,17 +73,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.vesper.android.R
 import com.vesper.android.model.AppSettings
 import com.vesper.android.model.ArtifactItem
 import com.vesper.android.model.CloudUserInfo
@@ -97,6 +104,7 @@ import com.vesper.android.ui.components.SecondaryButton
 import com.vesper.android.ui.components.SectionLabel
 import com.vesper.android.ui.components.VesperCard
 import com.vesper.android.ui.components.VesperIconButton
+import com.vesper.android.ui.components.VesperMark
 import com.vesper.android.ui.components.VesperTextField
 import com.vesper.android.ui.theme.LocalVesperPalette
 import kotlinx.coroutines.delay
@@ -564,7 +572,8 @@ fun SettingsSheet(
                     Triple("providers", "Providers", Icons.Rounded.Key),
                     Triple("general", "General", Icons.Rounded.Settings),
                     Triple("memory", "Memory & projects", Icons.Rounded.Psychology),
-                    Triple("account", "Account", Icons.Rounded.Cloud)
+                    Triple("account", "Account", Icons.Rounded.Cloud),
+                    Triple("about", "About", Icons.Rounded.Info)
                 ).forEach { (id, label, icon) ->
                     SettingsTabPill(
                         label = label,
@@ -641,6 +650,8 @@ fun SettingsSheet(
                         onSignOut = onSignOut,
                         onRequestClearAll = { confirmClear = true }
                     )
+
+                    "about" -> AboutTab(currentAppVersion = currentAppVersion)
                 }
             }
             Spacer(modifier = Modifier.height(10.dp))
@@ -723,6 +734,272 @@ private fun SettingsTabPill(
             fontSize = 12.5.sp,
             fontWeight = FontWeight.SemiBold,
             color = if (selected) palette.bgCanvas else palette.textSecondary
+        )
+    }
+}
+
+@Composable
+private fun AboutTab(currentAppVersion: String) {
+    val palette = LocalVesperPalette.current
+    val uriHandler = LocalUriHandler.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp, bottom = 20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "Version $currentAppVersion",
+            fontFamily = FontFamily.Monospace,
+            fontSize = 12.sp,
+            color = palette.textMuted
+        )
+        Spacer(modifier = Modifier.height(3.dp))
+        Text(
+            text = "Released under the GNU GPL v3.0 or later",
+            fontSize = 12.sp,
+            color = palette.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.clickable {
+                uriHandler.openUri("https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE")
+            }
+        )
+
+        Spacer(modifier = Modifier.height(18.dp))
+        VesperMark(size = 44.dp, boxed = false)
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "Vesper",
+            fontFamily = FontFamily.Serif,
+            fontWeight = FontWeight.Medium,
+            fontSize = 32.sp,
+            lineHeight = 36.sp,
+            color = palette.textPrimary
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = "OPEN-SOURCE AI WORKSPACE",
+            fontFamily = FontFamily.Monospace,
+            fontSize = 9.5.sp,
+            letterSpacing = 1.8.sp,
+            color = palette.textMuted
+        )
+
+        Spacer(modifier = Modifier.height(18.dp))
+        Text(
+            text = "Written by Zerith and the Vesper contributors.",
+            fontSize = 13.sp,
+            lineHeight = 19.sp,
+            color = palette.textPrimary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = "Inspired by the open-source community and the tools that came before it.",
+            fontSize = 12.5.sp,
+            lineHeight = 19.sp,
+            color = palette.textSecondary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = "First published in 2026",
+            fontSize = 12.5.sp,
+            color = palette.textSecondary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = "zstudio-lab.github.io/Vesper",
+            fontFamily = FontFamily.Monospace,
+            fontSize = 12.sp,
+            color = palette.accent,
+            modifier = Modifier.clickable {
+                uriHandler.openUri("https://zstudio-lab.github.io/Vesper/")
+            }
+        )
+
+        Spacer(modifier = Modifier.height(14.dp))
+        Text(
+            text = "Vesper, the open-source AI workspace for Windows, Android, and the terminal.",
+            fontSize = 12.sp,
+            lineHeight = 18.sp,
+            color = palette.textSecondary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(5.dp))
+        Text(
+            text = "Free software under the GNU General Public License v3.0 or later. Free as in freedom.",
+            fontSize = 12.sp,
+            lineHeight = 18.sp,
+            color = palette.textSecondary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = "Typeset in Inter, JetBrains Mono, and Newsreader.",
+            fontSize = 11.sp,
+            color = palette.textMuted,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(5.dp))
+        Text(
+            text = "Third-party notices & build documentation",
+            fontSize = 11.5.sp,
+            color = palette.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.clickable {
+                uriHandler.openUri("https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md")
+            }
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+        Text(
+            text = "BUILT WITH & INSPIRED BY",
+            fontFamily = FontFamily.Monospace,
+            fontSize = 9.5.sp,
+            letterSpacing = 1.6.sp,
+            color = palette.textMuted
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            AboutCreditCard(
+                modifier = Modifier.weight(1f),
+                name = "OpenCode",
+                role = "Coding agent & design inspiration",
+                logoRes = R.drawable.ic_logo_opencode,
+                onClick = { uriHandler.openUri("https://opencode.ai") }
+            )
+            AboutCreditCard(
+                modifier = Modifier.weight(1f),
+                name = "DeepSeek",
+                role = "Reasoning models",
+                logoRes = R.drawable.ic_logo_deepseek,
+                onClick = { uriHandler.openUri("https://www.deepseek.com") }
+            )
+            AboutCreditCard(
+                modifier = Modifier.weight(1f),
+                name = "NVIDIA",
+                role = "NIM inference & accelerated models",
+                logoRes = R.drawable.ic_logo_nvidia,
+                onClick = { uriHandler.openUri("https://www.nvidia.com") }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(18.dp))
+        Text(
+            text = "Software is better when it's built in the open.",
+            fontFamily = FontFamily.Serif,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+            color = palette.textSecondary,
+            textAlign = TextAlign.Center
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            AboutPill(label = "GPL-3.0-or-later")
+            AboutPill(label = "GitHub") {
+                uriHandler.openUri("https://github.com/ZStudio-lab/Vesper")
+            }
+            AboutPill(label = "Source") {
+                uriHandler.openUri("https://github.com/ZStudio-lab/Vesper/tree/main/source")
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = "\u00A9 2026 Zerith \u00B7 Vesper contributors",
+            fontSize = 11.sp,
+            color = palette.textMuted,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Image(
+            painter = painterResource(id = R.drawable.ic_zerith_signature),
+            contentDescription = "Zerith signature",
+            colorFilter = ColorFilter.tint(palette.textSecondary),
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .width(132.dp)
+                .height(89.dp)
+        )
+    }
+}
+
+@Composable
+private fun AboutCreditCard(
+    modifier: Modifier = Modifier,
+    name: String,
+    role: String,
+    logoRes: Int,
+    onClick: () -> Unit
+) {
+    val palette = LocalVesperPalette.current
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .background(palette.bgSurface)
+            .border(1.dp, palette.borderSubtle, shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 6.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Image(
+            painter = painterResource(id = logoRes),
+            contentDescription = "$name logo",
+            colorFilter = ColorFilter.tint(palette.textPrimary),
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .width(26.dp)
+                .height(22.dp)
+        )
+        Text(
+            text = name,
+            fontSize = 11.5.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = palette.textPrimary,
+            maxLines = 1
+        )
+        Text(
+            text = role,
+            fontSize = 9.5.sp,
+            lineHeight = 11.5.sp,
+            color = palette.textMuted,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Composable
+private fun AboutPill(
+    label: String,
+    onClick: (() -> Unit)? = null
+) {
+    val palette = LocalVesperPalette.current
+    val shape = RoundedCornerShape(999.dp)
+    Box(
+        modifier = Modifier
+            .clip(shape)
+            .background(palette.bgSurface)
+            .border(1.dp, palette.borderSubtle, shape)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = 10.dp, vertical = 6.dp)
+    ) {
+        Text(
+            text = label,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 10.sp,
+            color = palette.textSecondary
         )
     }
 }

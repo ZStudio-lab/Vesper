@@ -604,6 +604,39 @@ a.showcase-visual:hover {
   }
 }
 
+/* Real app screenshots */
+.app-shot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 100%;
+  border: 1px solid #262c38;
+  background: #111318;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+.app-shot-wide {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.app-shot-android {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.quick-entry-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #262c38;
+  border-radius: 10px;
+  background: #0a0c10;
+}
+
 /* Desktop mock */
 
 .mock-window {

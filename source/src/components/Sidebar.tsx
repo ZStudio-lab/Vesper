@@ -54,7 +54,9 @@ interface SidebarProps {
   onRenameConversation: (id: string, title: string) => void;
   onDeleteConversation: (id: string) => void;
   onOpenSearch: () => void;
-  onOpenSettings: (tab?: 'account' | 'providers' | 'mcp' | 'memory' | 'appearance' | 'desktop') => void;
+  onOpenSettings: (
+    tab?: 'account' | 'providers' | 'mcp' | 'memory' | 'appearance' | 'desktop' | 'about'
+  ) => void;
   onOpenMenu: () => void;
   onOpenHelp: () => void;
   onOpenLanguageModal?: () => void;
@@ -665,7 +667,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <button
                     onClick={() => {
                       setProfileOpen(false);
-                      onOpenSettings('desktop');
+                      onOpenSettings('about');
                     }}
                     className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-primary)]"
                   >

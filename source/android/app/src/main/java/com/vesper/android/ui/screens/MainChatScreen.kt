@@ -8,6 +8,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -960,6 +962,7 @@ private fun AccountFooter(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ClaudeHomeView(
     userName: String,
@@ -1014,11 +1017,10 @@ private fun ClaudeHomeView(
         composer()
 
         Spacer(modifier = Modifier.height(16.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             chips.forEach { (label, prompt) ->
                 HomeSuggestionChip(label = label, onClick = { onQuickSuggestion(prompt) })
@@ -1041,12 +1043,12 @@ private fun HomeSuggestionChip(
     val shape = RoundedCornerShape(999.dp)
     Box(
         modifier = Modifier
-            .height(38.dp)
+            .height(36.dp)
             .clip(shape)
             .background(palette.bgElevated)
             .border(1.dp, palette.borderSubtle, shape)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 14.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(

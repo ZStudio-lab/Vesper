@@ -14,6 +14,7 @@ import {
   EyeOff,
   FolderOpen,
   Heart,
+  Info,
   LogIn,
   LogOut,
   Monitor,
@@ -44,6 +45,7 @@ import {
 } from '../../shared/types';
 import { LANGUAGE_MODE_OPTIONS, SUPPORTED_LANGUAGES } from '../utils/i18n';
 import { DotLoader } from './DotLoader';
+import { VesperAbout } from './VesperAbout';
 
 export type SettingsSection =
   | 'account'
@@ -56,7 +58,8 @@ export type SettingsSection =
   | 'wellbeing'
   | 'mcp'
   | 'code'
-  | 'desktop';
+  | 'desktop'
+  | 'about';
 
 interface SettingsModalProps {
   initialTab: SettingsSection;
@@ -184,6 +187,7 @@ const NAV_ITEMS: Array<{
   { id: 'mcp', label: 'Plugins', icon: Plug },
   { id: 'code', label: 'Code', icon: Code2, dividerAfter: true },
   { id: 'desktop', label: 'Desktop app', icon: Monitor },
+  { id: 'about', label: 'About', icon: Info },
 ];
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
@@ -2522,6 +2526,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
               </>
             )}
+
+            {section === 'about' && <VesperAbout appVersion={appVersion} />}
           </div>
         </main>
       </div>
