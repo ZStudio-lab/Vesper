@@ -15,7 +15,7 @@ Build offline with the built-in .NET Framework compiler instead:
 ```
 
 Output: `..\release\VesperInstaller.exe` (icon embedded, fallback URL pointing at the current
-`v1.2.4` release).
+`v1.2.5` release).
 
 Manual equivalent:
 

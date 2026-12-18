@@ -36,7 +36,7 @@ const electronPlugin = stubPlugin(
         }
         return os.tmpdir();
       },
-      getVersion() { return '1.2.0'; }
+      getVersion() { return '1.2.1'; }
     };
     export default { app };
   `
@@ -65,7 +65,7 @@ const result = await Bun.build({
       icon: iconPath,
       title: 'Vesper Code',
       publisher: 'Vesper',
-      version: '1.2.0.0',
+      version: '1.2.1.0',
       description: 'Vesper Code — Terminal AI coding agent powered by Vesper Cowork',
       copyright: 'Vesper',
     },

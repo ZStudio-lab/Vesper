@@ -8,8 +8,8 @@ Vesper is free software licensed under the **GNU General Public License v3.0 or 
 - **Download (Windows & Android):** https://zstudio-lab.github.io/Vesper/download.html
 - **Source code & build scripts:** [`source/`](source/)
 - **Open-source & build documentation:** https://zstudio-lab.github.io/Vesper-Support/#opensource
-- **Desktop v1.2.4:** https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.4
-- **Vesper Code CLI v1.2.0:** https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.2.0
+- **Desktop v1.2.5:** https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.5
+- **Vesper Code CLI v1.2.1:** https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.2.1
 - **Vesper Code CLI docs:** https://zstudio-lab.github.io/Vesper-Support/#cli-install
 
 ## Install Vesper Code CLI (Windows PowerShell)
@@ -18,7 +18,7 @@ Vesper is free software licensed under the **GNU General Public License v3.0 or 
 irm https://zstudio-lab.github.io/Vesper/install.ps1 | iex
 ```
 
-The installer downloads `vesper.exe` v1.2.0, verifies its SHA-256 checksum, installs it to
+The installer downloads `vesper.exe` v1.2.1, verifies its SHA-256 checksum, installs it to
 `%LOCALAPPDATA%\Programs\Vesper Code\vesper.exe`, and adds that folder to your user PATH so the
 app is available as the `vesper` command. Then run:
 
