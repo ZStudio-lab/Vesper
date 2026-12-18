@@ -4,7 +4,7 @@
 
 - **Website:** https://zstudio-lab.github.io/Vesper/
 - **Download (Windows & Android):** https://zstudio-lab.github.io/Vesper/download.html
-- **Desktop v1.2.3:** https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.3
+- **Desktop v1.2.4:** https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.4
 - **Vesper Code CLI v1.2.0:** https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.2.0
 - **Vesper Code CLI docs:** https://zstudio-lab.github.io/Vesper-Support/#cli-install
 
