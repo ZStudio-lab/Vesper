@@ -4,8 +4,8 @@
 
 - **Website:** https://zstudio-lab.github.io/Vesper/
 - **Download (Windows & Android):** https://zstudio-lab.github.io/Vesper/download.html
-- **Desktop v1.2.1:** https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.1
-- **Vesper Code CLI v1.1.1:** https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.1.1
+- **Desktop v1.2.2:** https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.2
+- **Vesper Code CLI v1.2.0:** https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.2.0
 - **Vesper Code CLI docs:** https://zstudio-lab.github.io/Vesper-Support/#cli-install
 
 ## Install Vesper Code CLI (Windows PowerShell)
@@ -14,7 +14,7 @@
 irm https://zstudio-lab.github.io/Vesper/install.ps1 | iex
 ```
 
-The installer downloads `vesper.exe` v1.1.1, verifies its SHA-256 checksum, installs it to
+The installer downloads `vesper.exe` v1.2.0, verifies its SHA-256 checksum, installs it to
 `%LOCALAPPDATA%\Programs\Vesper Code\vesper.exe`, and adds that folder to your user PATH so the
 app is available as the `vesper` command. Then run:
 
