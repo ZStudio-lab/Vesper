@@ -39,7 +39,7 @@
           <a href="#capabilities">Capabilities</a>
           <a href="#models">Models</a>
           <a href="#cli">CLI</a>
-          <a href="#opensource">Open Source</a>
+          <a href="#opensource" class="nav-oss-link">Open Source</a>
           <a href="https://zstudio-lab.github.io/Vesper-Support/">Support &amp; Docs</a>
           <a href="./download.html">Download</a>
         </nav>
@@ -69,6 +69,11 @@
       <!-- Claude Editorial Broadsheet Hero -->
       <section class="hero">
         <div class="container hero-inner">
+          <a class="oss-pill" href="#opensource">
+            <span class="oss-dot"></span>
+            Open source &middot; GNU GPL v3.0
+            <span aria-hidden="true">&rarr;</span>
+          </a>
           <p class="hero-kicker">Vesper for Windows &middot; Desktop v1.2.4 &middot; Code CLI v1.2.0</p>
           <h1 class="hero-title">
             Meet your thinking<br />
@@ -76,13 +81,15 @@
           </h1>
           <p class="hero-subtitle">
             Vesper is a quiet, native Windows workspace designed for deep writing, engineering, and
-            research. Connect your own Anthropic, OpenAI, Gemini, or local models directly—with zero
+            research. Connect your own Anthropic, OpenAI, Gemini, or local models directly-with zero
             wrapper fees and zero middleman servers. Take it to your terminal with
             <strong>Vesper Code CLI v1.2.0</strong>, installed with a single PowerShell command.
+            Free and open-source under the GNU GPL v3.0.
           </p>
           <div class="hero-cta">
             <a href="./download.html" class="btn btn-coral btn-lg">Download for Windows &amp; Android</a>
             <a href="#cli" class="btn btn-ink btn-lg">Get Vesper Code CLI v1.2.0</a>
+            <a href="https://github.com/ZStudio-lab/Vesper" class="btn btn-ghost-oss btn-lg">Source on GitHub</a>
             <a href="https://zstudio-lab.github.io/Vesper-Support/" class="btn btn-outline btn-lg">Setup &amp; Support Guide</a>
           </div>
         </div>
@@ -473,27 +480,112 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
       </section>
 
       <!-- Open Source & GPL License -->
-      <section id="opensource" class="download-band">
-        <div class="container download-wrap">
-          <span class="section-kicker">Open Source &middot; GNU GPL v3.0</span>
-          <h2 class="section-heading">Free software, <em>openly licensed</em></h2>
-          <p class="section-body">
-            Vesper Desktop, Vesper for Android, and Vesper Code CLI are <strong>free and open-source
-            software</strong> licensed under the GNU General Public License v3.0 or later
-            (GPL-3.0-or-later). You are free to inspect, study, modify, build, and redistribute the
-            software under the terms of the license.
-          </p>
-          <p class="section-body">
-            The open-source repository contains <strong>source code and build scripts only</strong>:
-            Electron desktop app, Android app, Vesper Code CLI, and installer scripts. Release binaries,
-            signing keys, keystores, OAuth client secrets, local build outputs, and private/internal
-            folders are intentionally excluded. Build instructions and details are available in
-            <code>source/README.md</code> and the support guide.
-          </p>
-          <div class="hero-cta" style="margin-top: 24px;">
-            <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source" class="btn btn-coral btn-lg">Browse Source Code</a>
+      <section id="opensource" class="oss-band">
+        <div class="container">
+          <div class="oss-head">
+            <span class="section-kicker oss-kicker">Open Source &middot; GNU GPL v3.0</span>
+            <h2 class="section-heading">Built in the open.<br /><em>Free as in freedom.</em></h2>
+            <p class="section-body">
+              Vesper Desktop, Vesper for Android, and Vesper Code CLI are <strong>free and open-source
+              software</strong> licensed under the GNU General Public License v3.0 or later
+              (GPL-3.0-or-later). Read every line, build it yourself, modify it freely, and share it
+              under the same license.
+            </p>
+            <div class="oss-badges">
+              <span class="oss-badge green">GPL-3.0-or-later</span>
+              <span class="oss-badge">Source + scripts only</span>
+              <span class="oss-badge">Windows &middot; Android &middot; CLI</span>
+              <span class="oss-badge">0 secrets committed</span>
+            </div>
+          </div>
+
+          <div class="oss-grid">
+            <div class="oss-features">
+              <article class="oss-feature">
+                <span class="oss-feature-icon" aria-hidden="true">01</span>
+                <div>
+                  <h3>Read the code</h3>
+                  <p>
+                    The entire application source lives in <code>source/</code>: Electron desktop,
+                    Android Compose app, Vesper Code CLI, and installer scripts. No obfuscation or
+                    hidden binaries in the tree.
+                  </p>
+                </div>
+              </article>
+              <article class="oss-feature">
+                <span class="oss-feature-icon" aria-hidden="true">02</span>
+                <div>
+                  <h3>Build it yourself</h3>
+                  <p>
+                    Reproducible build scripts for Windows desktop, CLI, Android, and the bootstrapper
+                    installer. Signing keys, keystores, OAuth secrets, and private folders stay out of
+                    the repository by design.
+                  </p>
+                </div>
+              </article>
+              <article class="oss-feature">
+                <span class="oss-feature-icon" aria-hidden="true">03</span>
+                <div>
+                  <h3>Fork, improve, share</h3>
+                  <p>
+                    Use it, study it, patch it, or ship your own GPL-compliant build. Full license and
+                    build instructions are documented in <code>source/README.md</code> and the support
+                    guide.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="oss-terminal" aria-label="Build Vesper from source">
+              <div class="oss-terminal-bar">
+                <span class="oss-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>~/vesper &mdash; build from source</span>
+              </div>
+              <pre class="oss-terminal-body"><span class="cm"># Clone the repository</span>
+<span class="pr">$</span> <span class="hl">git clone https://github.com/ZStudio-lab/Vesper.git</span>
+<span class="pr">$</span> cd Vesper/source
+
+<span class="cm"># Windows desktop</span>
+<span class="pr">$</span> <span class="hl">npm ci &amp;&amp; npm run build</span>
+
+<span class="cm"># Vesper Code CLI</span>
+<span class="pr">$</span> cd "Vesper Code"
+<span class="pr">$</span> <span class="hl">npm ci &amp;&amp; npm run build:exe</span>
+
+<span class="cm"># Android</span>
+<span class="pr">$</span> cd ../android
+<span class="pr">$</span> <span class="hl">./gradlew assembleRelease</span></pre>
+              <div class="oss-terminal-links">
+                <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Browse source tree</a>
+                <a href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md">Build guide</a>
+                <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">LICENSE</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="oss-stats">
+            <div class="oss-stat">
+              <strong>100%</strong>
+              <span>source code &amp; build scripts</span>
+            </div>
+            <div class="oss-stat">
+              <strong>GPL-3.0</strong>
+              <span>or later license</span>
+            </div>
+            <div class="oss-stat">
+              <strong>3</strong>
+              <span>clients built in the open</span>
+            </div>
+            <div class="oss-stat">
+              <strong>0</strong>
+              <span>signing keys or secrets committed</span>
+            </div>
+          </div>
+
+          <div class="hero-cta oss-cta">
+            <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source" class="btn btn-oss btn-lg">Browse Source Code</a>
             <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE" class="btn btn-ink btn-lg">Read GPL v3 License</a>
-            <a href="https://zstudio-lab.github.io/Vesper-Support/#opensource" class="btn btn-outline btn-lg">Open Source Docs</a>
+            <a href="https://zstudio-lab.github.io/Vesper-Support/#opensource" class="btn btn-ghost-oss btn-lg">Open Source Docs</a>
           </div>
         </div>
       </section>
@@ -607,6 +699,9 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
             free software licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
             Provided without warranty.
           </p>
+          <a class="footer-oss" href="https://github.com/ZStudio-lab/Vesper/tree/main/source">
+            <span class="oss-dot"></span> Open source on GitHub &middot; GPL-3.0-or-later
+          </a>
         </div>
 
         <div class="footer-links">
