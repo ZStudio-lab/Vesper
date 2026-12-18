@@ -24,6 +24,7 @@
           <img src="./vesper-icon.svg" alt="" width="24" height="24" />
           <span>Vesper</span>
           <span class="brand-badge">Support &amp; Docs</span>
+          <span class="brand-badge oss">GPLv3</span>
         </a>
 
         <div class="top-actions">
@@ -32,6 +33,7 @@
           </div>
           <button type="button" class="btn" id="themeBtn" title="Toggle theme">Theme</button>
           <a href="https://zstudio-lab.github.io/Vesper/" class="btn">Main Site</a>
+          <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source" class="btn btn-oss">Source</a>
           <a href="#cli-install" class="btn">CLI v1.2.0</a>
           <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.4" class="btn btn-primary">Download v1.2.4</a>
         </div>
@@ -75,6 +77,7 @@
 
       <main>
         <div class="hero">
+          <div class="oss-hero-badge"><span class="oss-dot"></span> Free &amp; open-source software &middot; GNU GPL v3.0 or later</div>
           <h1>Vesper Setup &amp; Support Guide</h1>
           <p>
             Everything you need to install, configure, and master <strong>Vesper</strong> on Windows 10/11
@@ -581,45 +584,70 @@
 
         <section class="doc-section" id="opensource">
           <h2>13. Open Source &amp; GPL License</h2>
-          <p>
-            Vesper Desktop (Windows), Vesper for Android, and Vesper Code CLI are <strong>free and
-            open-source software</strong> licensed under the <strong>GNU General Public License
-            v3.0 or later (GPL-3.0-or-later)</strong>. You are free to inspect, study, modify, build,
-            and redistribute the software under the terms of the license.
-          </p>
-
-          <div class="callout">
-            <strong>Source code:</strong> <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">github.com/ZStudio-lab/Vesper/tree/main/source</a><br />
-            <strong>License text:</strong> <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">github.com/ZStudio-lab/Vesper/blob/main/LICENSE</a><br />
-            <strong>Build guide:</strong> <a href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md">source/README.md</a><br />
-            <strong>Download releases:</strong> <a href="https://github.com/ZStudio-lab/Vesper/releases">github.com/ZStudio-lab/Vesper/releases</a>
+          <div class="oss-showcase">
+            <div>
+              <div class="oss-badge-row">
+                <span class="oss-chip green">GPL-3.0-or-later</span>
+                <span class="oss-chip">Source + scripts only</span>
+                <span class="oss-chip">Windows &middot; Android &middot; CLI</span>
+                <span class="oss-chip">No secrets committed</span>
+              </div>
+              <h3>Built in the open. Free as in freedom.</h3>
+              <p>
+                Vesper Desktop (Windows), Vesper for Android, and Vesper Code CLI are <strong>free and
+                open-source software</strong> licensed under the <strong>GNU General Public License
+                v3.0 or later (GPL-3.0-or-later)</strong>. You are free to inspect, study, modify, build,
+                and redistribute the software under the terms of the license.
+              </p>
+            </div>
+            <div class="oss-showcase-actions">
+              <a class="btn btn-oss" href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Browse source on GitHub</a>
+              <a class="btn" href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">Read GPL v3 license</a>
+              <a class="btn" href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md">Build-from-source guide</a>
+              <a class="btn" href="https://github.com/ZStudio-lab/Vesper/releases">Download releases</a>
+            </div>
           </div>
 
-          <h3>What is included</h3>
-          <ul>
-            <li><strong>Windows Desktop:</strong> Electron main process, AI providers, tools/MCP integration, sync services, React UI, styles, and build configuration.</li>
-            <li><strong>Android:</strong> Kotlin + Jetpack Compose app source, resources, Gradle build scripts, and wrapper scripts.</li>
-            <li><strong>Vesper Code CLI:</strong> TypeScript/Ink source, Bun build script, package metadata, and build configuration.</li>
-            <li><strong>Installer scripts:</strong> Windows web-bootstrap installer source and NSIS hook script.</li>
-            <li><strong>Documentation and assets:</strong> README, license, icons, and static assets needed to build.</li>
-          </ul>
-
-          <h3>What is not included</h3>
-          <p>
-            The open-source tree is intentionally limited to <strong>source code and scripts</strong>.
-            For security and repository hygiene the following are not committed:
-          </p>
-          <ul>
-            <li>Built binaries and release artifacts (<code>.exe</code>, <code>.apk</code>, <code>dist/</code>, <code>dist-electron/</code>, <code>release/</code>).</li>
-            <li>Installed dependencies (<code>node_modules/</code>, <code>.gradle/</code>, <code>app/build/</code>).</li>
-            <li>Signing keys and credentials: Android keystores (<code>*.jks</code>), signing passwords, certificate signing requests, and GitHub OAuth client secrets.</li>
-            <li>Local machine configuration such as <code>android/local.properties</code> and <code>.env</code> files.</li>
-            <li>The private <code>Something</code> folder and local <code>.backup</code> snapshots.</li>
-            <li>Personal chat data, API keys, and account caches created by the apps at runtime.</li>
-          </ul>
+          <div class="oss-two-col">
+            <div class="oss-list-card">
+              <h3>What is included</h3>
+              <ul>
+                <li><strong>Windows Desktop:</strong> Electron main process, AI providers, tools/MCP integration, sync services, React UI, styles, and build configuration.</li>
+                <li><strong>Android:</strong> Kotlin + Jetpack Compose app source, resources, Gradle build scripts, and wrapper scripts.</li>
+                <li><strong>Vesper Code CLI:</strong> TypeScript/Ink source, Bun build script, package metadata, and build configuration.</li>
+                <li><strong>Installer scripts:</strong> Windows web-bootstrap installer source and NSIS hook script.</li>
+                <li><strong>Documentation and assets:</strong> README, license, icons, and static assets needed to build.</li>
+              </ul>
+            </div>
+            <div class="oss-list-card">
+              <h3>What is not included</h3>
+              <p>
+                The open-source tree is intentionally limited to <strong>source code and scripts</strong>.
+                For security and repository hygiene the following are not committed:
+              </p>
+              <ul>
+                <li>Built binaries and release artifacts (<code>.exe</code>, <code>.apk</code>, <code>dist/</code>, <code>dist-electron/</code>, <code>release/</code>).</li>
+                <li>Installed dependencies (<code>node_modules/</code>, <code>.gradle/</code>, <code>app/build/</code>).</li>
+                <li>Signing keys and credentials: Android keystores (<code>*.jks</code>), signing passwords, certificate signing requests, and GitHub OAuth client secrets.</li>
+                <li>Local machine configuration such as <code>android/local.properties</code> and <code>.env</code> files.</li>
+                <li>The private <code>Something</code> folder and local <code>.backup</code> snapshots.</li>
+                <li>Personal chat data, API keys, and account caches created by the apps at runtime.</li>
+              </ul>
+            </div>
+          </div>
 
           <h3>Build from source (summary)</h3>
-          <pre><code># Windows desktop
+          <div class="oss-terminal">
+            <div class="oss-terminal-bar">
+              <span class="oss-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>~/vesper &mdash; build from source</span>
+              <button type="button" class="copy-btn" data-copy-target="ossBuildCmdSupport">Copy</button>
+            </div>
+            <pre><code id="ossBuildCmdSupport"># Clone the repository
+git clone https://github.com/ZStudio-lab/Vesper.git
+cd Vesper/source
+
+# Windows desktop
 npm ci
 npm run build
 npm run package:win
@@ -631,8 +659,9 @@ npm run build
 npm run build:exe
 
 # Android
-cd android
+cd ../android
 ./gradlew assembleRelease</code></pre>
+          </div>
           <p>
             Full prerequisites, OAuth environment variables, Android signing instructions, and
             installer build steps are documented in
@@ -652,6 +681,16 @@ cd android
         </section>
       </main>
     </div>
+
+    <footer class="oss-footer">
+      <div><strong>Vesper</strong> is free &amp; open-source software under GNU GPL v3.0 or later. Built in the open, provided without warranty.</div>
+      <div class="oss-footer-links">
+        <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Source Code</a>
+        <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">GPL v3 License</a>
+        <a href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md">Build Guide</a>
+        <a href="https://zstudio-lab.github.io/Vesper/">Main Site</a>
+      </div>
+    </footer>
 
     <script>
       const themeBtn = document.getElementById('themeBtn');
