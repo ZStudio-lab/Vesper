@@ -6,7 +6,7 @@
     <title>Vesper Support &amp; Setup Guide — Official Documentation</title>
     <meta
       name="description"
-      content="Complete setup guide for Vesper Desktop and Vesper Code CLI v1.0.0: PowerShell installation, BYOK provider configuration, account sync, model updates, Windows Screen Control, Whisper.cpp voice dictation, video uploads, and troubleshooting."
+      content="Complete setup guide for Vesper Desktop and Vesper Code CLI v1.1.1: PowerShell installation, BYOK provider configuration, account sync, model updates, Windows Screen Control, Whisper.cpp voice dictation, video uploads, and troubleshooting."
     />
     <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +32,7 @@
           </div>
           <button type="button" class="btn" id="themeBtn" title="Toggle theme">Theme</button>
           <a href="https://zstudio-lab.github.io/Vesper/" class="btn">Main Site</a>
-          <a href="#cli-install" class="btn">CLI v1.0.0</a>
+          <a href="#cli-install" class="btn">CLI v1.1.1</a>
           <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.1" class="btn btn-primary">Download v1.2.1</a>
         </div>
       </div>
@@ -57,7 +57,7 @@
           <a class="sb-link" href="#artifacts-library">Artifacts, Library &amp; Projects</a>
         </div>
         <div class="sb-group">
-          <div class="sb-title">Vesper Code CLI v1.0.0</div>
+          <div class="sb-title">Vesper Code CLI v1.1.1</div>
           <a class="sb-link" href="#cli-install">Install (PowerShell)</a>
           <a class="sb-link" href="#cli-account">Sign In &amp; Account Sync</a>
           <a class="sb-link" href="#cli-models">Providers, Models &amp; Updates</a>
@@ -77,7 +77,7 @@
           <h1>Vesper Setup &amp; Support Guide</h1>
           <p>
             Everything you need to install, configure, and master <strong>Vesper</strong> on Windows 10/11
-            and Android 6.0+, plus <strong>Vesper Code CLI v1.0.0</strong> for the terminal. Bring your own
+            and Android 6.0+, plus <strong>Vesper Code CLI v1.1.1</strong> for the terminal. Bring your own
             API keys, sync securely via GitHub, dictate with local Whisper.cpp, automate desktop tasks
             with Vesper's separate AI cursor, and run the <code>vesper</code> coding agent from PowerShell.
           </p>
@@ -99,7 +99,7 @@
               <p>Real-time Whisper.cpp dictation with device &amp; language picker.</p>
             </a>
             <a class="qcard" href="#cli-install">
-              <h3>5. Vesper Code CLI v1.0.0</h3>
+              <h3>5. Vesper Code CLI v1.1.1</h3>
               <p>Install with one PowerShell command and run <code>vesper</code> in the terminal.</p>
             </a>
           </div>
@@ -298,7 +298,7 @@
         </section>
 
         <section class="doc-section" id="cli-install">
-          <h2>12. Vesper Code CLI v1.0.0 — Installation (Windows)</h2>
+          <h2>12. Vesper Code CLI v1.1.1 — Installation (Windows)</h2>
           <p>
             <strong>Vesper Code CLI</strong> is a closed-source, proprietary terminal AI coding agent
             powered by Vesper Cowork. It ships as a single native executable and is used with the command
@@ -315,7 +315,7 @@
           </div>
           <p>The installer script performs these steps:</p>
           <ul>
-            <li>Downloads <code>vesper.exe</code> v1.0.0 from the official <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.0.0">Vesper Code CLI v1.0.0 release</a> on GitHub.</li>
+            <li>Downloads <code>vesper.exe</code> v1.1.1 from the official <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.1.1">Vesper Code CLI v1.1.1 release</a> on GitHub.</li>
             <li>Verifies the SHA-256 checksum of the downloaded executable.</li>
             <li>Installs it to <code>%LOCALAPPDATA%\Programs\Vesper Code\vesper.exe</code> &mdash; per-user, with no administrator rights required.</li>
             <li>Adds <code>%LOCALAPPDATA%\Programs\Vesper Code</code> to your user <code>PATH</code> environment variable and updates the current PowerShell session so <code>vesper</code> works right away. New terminals pick it up automatically.</li>
@@ -325,13 +325,13 @@
           <p>After installation, launch the CLI from any terminal:</p>
           <pre><code>vesper</code></pre>
           <p>
-            Check the installed version with <code>vesper --version</code> (prints <code>vesper-code 1.0.0</code>)
+            Check the installed version with <code>vesper --version</code> (prints <code>vesper-code 1.1.1</code>)
             and see all options with <code>vesper --help</code>.
           </p>
 
           <h3>Manual installation</h3>
           <ul>
-            <li>Download <code>vesper.exe</code> directly from the <a href="https://github.com/ZStudio-lab/Vesper/releases/download/cli-v1.0.0/vesper.exe">cli-v1.0.0 release asset</a> (~111 MB).</li>
+            <li>Download <code>vesper.exe</code> directly from the <a href="https://github.com/ZStudio-lab/Vesper/releases/download/cli-v1.1.1/vesper.exe">cli-v1.1.1 release asset</a> (~111 MB).</li>
             <li>Place it in a folder that is on your user <code>PATH</code> (for example <code>%LOCALAPPDATA%\Programs\Vesper Code</code>). If you choose a different folder, add it to your user <code>PATH</code> environment variable, then open a new terminal and run <code>vesper</code>.</li>
             <li>You can also re-run the PowerShell installer at any time to repair or update the installation; it replaces <code>vesper.exe</code> in place.</li>
           </ul>
@@ -444,7 +444,7 @@
               <tr><td><code>vesper --allowedTools &lt;tools&gt;</code> / <code>--disallowedTools &lt;tools&gt;</code></td><td>Comma-separated tool allow/deny lists.</td></tr>
               <tr><td><code>vesper -y</code></td><td>Auto-approve all tool calls (dangerously skip permissions).</td></tr>
               <tr><td><code>vesper login | logout | whoami</code></td><td>Manage the GitHub account session.</td></tr>
-              <tr><td><code>vesper --version</code> / <code>vesper --help</code></td><td>Show version (<code>vesper-code 1.0.0</code>) or full command help.</td></tr>
+              <tr><td><code>vesper --version</code> / <code>vesper --help</code></td><td>Show version (<code>vesper-code 1.1.1</code>) or full command help.</td></tr>
             </tbody>
           </table>
           <p>
