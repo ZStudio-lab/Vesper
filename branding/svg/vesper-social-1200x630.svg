@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a0c10"/><stop offset="100%" stop-color="#07080b"/></linearGradient>
+    <radialGradient id="glow1" cx="0.18" cy="0.1" r="0.65"><stop offset="0%" stop-color="#5b6cff" stop-opacity="0.20"/><stop offset="100%" stop-color="#5b6cff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow2" cx="0.9" cy="0.1" r="0.5"><stop offset="0%" stop-color="#d97757" stop-opacity="0.20"/><stop offset="100%" stop-color="#d97757" stop-opacity="0"/></radialGradient>
+    <linearGradient id="iconGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E48463"/><stop offset="100%" stop-color="#C86342"/></linearGradient>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M 52 0 L 0 0 0 52" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/></pattern>
+    <clipPath id="innerCutout"><path d="M 335 162 C 440 205, 520 250, 527 290 C 535 335, 445 415, 295 520 C 288 525, 282 522, 283 513 L 335 162 Z"/></clipPath>
+    <mask id="markRight" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="630">
+      <rect width="1200" height="630" fill="#000000"/>
+      <g transform="translate(975 315.0) scale(0.58) translate(-500 -500)">
+        <g transform="translate(-30 0)">
+          <path fill="#FFFFFF" d="M 294 98 C 430 155, 588 228, 602 288 C 618 355, 480 455, 336 565 C 318 580, 290 655, 238 800 L 798 792 C 848 792, 868 808, 855 828 C 840 852, 795 876, 755 894 L 193 855 L 294 98 Z"/>
+          <g clip-path="url(#innerCutout)">
+            <g transform="rotate(-14 400 350)" fill="#000000"><rect x="200" y="160" width="400" height="22" /><rect x="200" y="212" width="400" height="24" /><rect x="200" y="266" width="400" height="24" /><rect x="200" y="320" width="400" height="25" /><rect x="200" y="375" width="400" height="25" /><rect x="200" y="430" width="400" height="26" /><rect x="200" y="486" width="400" height="26" /></g>
+          </g>
+        </g>
+      </g>
+    </mask>
+    <mask id="markIcon" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="630">
+      <rect width="1200" height="630" fill="#000000"/>
+      <g transform="translate(144.0 215.0) scale(0.0829145728643216) translate(-500 -500)">
+        <g transform="translate(-30 0)">
+          <path fill="#FFFFFF" d="M 294 98 C 430 155, 588 228, 602 288 C 618 355, 480 455, 336 565 C 318 580, 290 655, 238 800 L 798 792 C 848 792, 868 808, 855 828 C 840 852, 795 876, 755 894 L 193 855 L 294 98 Z"/>
+          <g clip-path="url(#innerCutout)">
+            <g transform="rotate(-14 400 350)" fill="#000000"><rect x="200" y="160" width="400" height="22" /><rect x="200" y="212" width="400" height="24" /><rect x="200" y="266" width="400" height="24" /><rect x="200" y="320" width="400" height="25" /><rect x="200" y="375" width="400" height="25" /><rect x="200" y="430" width="400" height="26" /><rect x="200" y="486" width="400" height="26" /></g>
+          </g>
+        </g>
+      </g>
+    </mask>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <rect width="1200" height="630" fill="#D97757" mask="url(#markRight)" opacity="0.95"/>
+
+  <rect x="84" y="155.0" width="120" height="120" rx="26" fill="url(#iconGrad)"/>
+  <rect x="85.5" y="156.5" width="117" height="117" rx="24.5" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="3"/>
+  <rect width="1200" height="630" fill="#FAF9F5" mask="url(#markIcon)"/>
+
+  <text x="230" y="293.0" font-family="Newsreader, Georgia, serif" font-size="118" font-weight="500" letter-spacing="-3" fill="#f4f3ee">Vesper</text>
+  <text x="232" y="349.0" font-family="Inter, Segoe UI, sans-serif" font-size="27" font-weight="400" fill="#a9a7a0">The open-source AI workspace</text>
+
+  <g transform="translate(232 385.0)">
+    <rect x="0" y="0" width="192" height="36" rx="18" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="96" y="24" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="16" fill="#7ee28e">GPL-3.0-or-later</text>
+    <rect x="204" y="0" width="256" height="36" rx="18" fill="#ffffff" fill-opacity="0.04" stroke="#2e3645" stroke-width="1.5"/>
+    <text x="332" y="24" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="16" fill="#b6c0d2">Windows &#183; Android &#183; CLI</text>
+  </g>
+
+  <text x="84" y="568" font-family="JetBrains Mono, Consolas, monospace" font-size="20" fill="#7d8798">zstudio-lab.github.io/Vesper</text>
+</svg>

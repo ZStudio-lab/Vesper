@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E48463"/><stop offset="100%" stop-color="#C86342"/></linearGradient>
+    <clipPath id="innerCutout"><path d="M 335 162 C 440 205, 520 250, 527 290 C 535 335, 445 415, 295 520 C 288 525, 282 522, 283 513 L 335 162 Z"/></clipPath>
+    <mask id="markMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#000000"/>
+      <g transform="translate(512.0 512.0) scale(0.72) translate(-500 -500)">
+        <g transform="translate(-30 0)">
+          <path fill="#FFFFFF" d="M 294 98 C 430 155, 588 228, 602 288 C 618 355, 480 455, 336 565 C 318 580, 290 655, 238 800 L 798 792 C 848 792, 868 808, 855 828 C 840 852, 795 876, 755 894 L 193 855 L 294 98 Z"/>
+          <g clip-path="url(#innerCutout)">
+            <g transform="rotate(-14 400 350)" fill="#000000"><rect x="200" y="160" width="400" height="22" /><rect x="200" y="212" width="400" height="24" /><rect x="200" y="266" width="400" height="24" /><rect x="200" y="320" width="400" height="25" /><rect x="200" y="375" width="400" height="25" /><rect x="200" y="430" width="400" height="26" /><rect x="200" y="486" width="400" height="26" /></g>
+          </g>
+        </g>
+      </g>
+    </mask>
+  </defs>
+  <circle cx="512.0" cy="512.0" r="492.0" fill="url(#bgGrad)"/>
+  <rect width="1024" height="1024" fill="#FAF9F5" mask="url(#markMask)"/>
+</svg>
