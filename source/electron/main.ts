@@ -126,118 +126,35 @@ const pendingAskQuestions = new Map<
   { resolve: (answer: string) => void }
 >();
 
-function crc32(buf: Buffer): number {
-  let crc = 0xffffffff;
-  for (let i = 0; i < buf.length; i++) {
-    crc ^= buf[i];
-    for (let j = 0; j < 8; j++) {
-      crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
-    }
-  }
-  return (crc ^ 0xffffffff) >>> 0;
-}
-
-function pngChunk(type: string, data: Buffer): Buffer {
-  const len = Buffer.alloc(4);
-  len.writeUInt32BE(data.length, 0);
-  const typeBuf = Buffer.from(type, 'ascii');
-  const crcBuf = Buffer.alloc(4);
-  crcBuf.writeUInt32BE(crc32(Buffer.concat([typeBuf, data])), 0);
-  return Buffer.concat([len, typeBuf, data, crcBuf]);
-}
+let cachedVesperIcon: ReturnType<typeof nativeImage.createFromPath> | null = null;
 
 function createVesperIcon(size = 128) {
-  const raw = Buffer.alloc(size * (1 + size * 4));
-  const half = (size - 1) / 2;
-  const radius = size * 0.24;
-  const boxExtent = size * 0.46 - radius;
-  const ss = 3; // 3x3 supersampling per pixel for razor-sharp HiDPI anti-aliased edges
-
-  const samplePixel = (sx: number, sy: number): [number, number, number, number] => {
-    const dx = Math.max(0, Math.abs(sx - half) - boxExtent);
-    const dy = Math.max(0, Math.abs(sy - half) - boxExtent);
-    const edgeDist = Math.hypot(dx, dy) - radius;
-    if (edgeDist > 0.5) return [0, 0, 0, 0];
-
-    const rx = sx - half;
-    const ry = sy - half;
-    const r = Math.hypot(rx, ry);
-    const angle = Math.atan2(ry, rx);
-
-    // 10 crisp rounded-cap sunburst rays matching VesperMark
-    let onSunburst = r <= size * 0.082;
-    if (!onSunburst && r >= size * 0.095 && r <= size * 0.355) {
-      const sector = Math.round(((angle + Math.PI) / (2 * Math.PI)) * 10) % 10;
-      const rayAngle = (sector / 10) * 2 * Math.PI - Math.PI;
-      const perp = Math.abs(-Math.sin(rayAngle) * rx + Math.cos(rayAngle) * ry);
-      const along = Math.cos(rayAngle) * rx + Math.sin(rayAngle) * ry;
-      const halfStroke = size * 0.034;
-      const capStart = size * 0.105;
-      const capEnd = size * 0.325;
-      if (along >= capStart && along <= capEnd && perp <= halfStroke) {
-        onSunburst = true;
-      } else if (
-        Math.hypot(along - capStart, perp) <= halfStroke ||
-        Math.hypot(along - capEnd, perp) <= halfStroke
-      ) {
-        onSunburst = true;
-      }
-    }
-
-    if (onSunburst) {
-      return [250, 249, 245, 255];
-    }
-    // Subtle warm diagonal terracotta gradient
-    const t = Math.max(0, Math.min(1, (sx + sy) / (2 * size)));
-    const cr = Math.round(228 - t * 28);
-    const cg = Math.round(132 - t * 33);
-    const cb = Math.round(99 - t * 33);
-    return [cr, cg, cb, 255];
-  };
-
-  for (let y = 0; y < size; y++) {
-    const rowStart = y * (1 + size * 4);
-    raw[rowStart] = 0;
-    for (let x = 0; x < size; x++) {
-      const px = rowStart + 1 + x * 4;
-      let accR = 0;
-      let accG = 0;
-      let accB = 0;
-      let accA = 0;
-      for (let sy = 0; sy < ss; sy++) {
-        for (let sx = 0; sx < ss; sx++) {
-          const [sr, sg, sb, sa] = samplePixel(
-            x + (sx + 0.5) / ss - 0.5,
-            y + (sy + 0.5) / ss - 0.5
-          );
-          accR += sr * (sa / 255);
-          accG += sg * (sa / 255);
-          accB += sb * (sa / 255);
-          accA += sa;
+  if (!cachedVesperIcon) {
+    const candidates = [
+      path.join(__dirname, '..', '..', 'resources', 'icon.png'),
+      path.join(process.resourcesPath || '', 'icon.png'),
+      path.join(app.getAppPath(), 'resources', 'icon.png'),
+    ];
+    for (const iconPath of candidates) {
+      try {
+        if (iconPath && fs.existsSync(iconPath)) {
+          const image = nativeImage.createFromPath(iconPath);
+          if (!image.isEmpty()) {
+            cachedVesperIcon = image;
+            break;
+          }
         }
+      } catch {
+        // Try the next candidate path.
       }
-      const n = ss * ss;
-      const outA = Math.round(accA / n);
-      raw[px] = outA > 0 ? Math.min(255, Math.round((accR / n) * (255 / outA))) : 0;
-      raw[px + 1] = outA > 0 ? Math.min(255, Math.round((accG / n) * (255 / outA))) : 0;
-      raw[px + 2] = outA > 0 ? Math.min(255, Math.round((accB / n) * (255 / outA))) : 0;
-      raw[px + 3] = outA;
     }
   }
-
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(size, 0);
-  ihdr.writeUInt32BE(size, 4);
-  ihdr[8] = 8;
-  ihdr[9] = 6;
-  const idat = zlib.deflateSync(raw);
-  const png = Buffer.concat([
-    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-    pngChunk('IHDR', ihdr),
-    pngChunk('IDAT', idat),
-    pngChunk('IEND', Buffer.alloc(0)),
-  ]);
-  return nativeImage.createFromBuffer(png);
+  if (cachedVesperIcon) {
+    return size > 0
+      ? cachedVesperIcon.resize({ width: size, height: size, quality: 'best' })
+      : cachedVesperIcon;
+  }
+  return nativeImage.createEmpty();
 }
 
 /**

@@ -94,9 +94,9 @@ function setTerminalTitle(title: string) {
 }
 
 const VESPER_LOGO_FRAMES = [
-  ["  ▄▄▄    ", "  ▀▀█▄   ", "   ▄▀▀   ", "  ▀▀▀▀   "],
-  [" ▄███▄   ", "██▀ ██   ", "▀▀ ▀▀   ", "        "],
-  [" █████   ", "▀▀ ▀▀   ", "        ", "        "],
+  ["  ▄▄▄▄    ", "  ██▀██▄  ", "  ██       ", "▄█████▀▀   "],
+  ["  ███▄    ", "  ██▀██▄  ", "  ██ ▀█▄  ", "▄██████▀▀  "],
+  ["  ███▄    ", "  ██▀██▄  ", "  ██ ▄██▄ ", "▄█████▀▀▀ "],
 ];
 const VESPER_LOGO_FINAL_FRAME = VESPER_LOGO_FRAMES.length - 1;
 const VESPER_LOGO_ANIMATION_MS = 4000;

@@ -29,38 +29,8 @@ namespace VesperInstaller
 
         private static Icon CreateVesperIcon()
         {
-            var bmp = new Bitmap(64, 64);
-            using (var g = Graphics.FromImage(bmp))
-            {
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                g.Clear(Color.Transparent);
-                using (var bgBrush = new SolidBrush(Color.FromArgb(20, 20, 19)))
-                using (var path = new GraphicsPath())
-                {
-                    int r = 14;
-                    path.AddArc(2, 2, r * 2, r * 2, 180, 90);
-                    path.AddArc(62 - r * 2, 2, r * 2, r * 2, 270, 90);
-                    path.AddArc(62 - r * 2, 62 - r * 2, r * 2, r * 2, 0, 90);
-                    path.AddArc(2, 62 - r * 2, r * 2, r * 2, 90, 90);
-                    path.CloseFigure();
-                    g.FillPath(bgBrush, path);
-                }
-                g.TranslateTransform(32f, 32f);
-                using (var coralBrush = new SolidBrush(Color.FromArgb(217, 119, 87)))
-                using (var rayPen = new Pen(Color.FromArgb(217, 119, 87), 4.2f))
-                {
-                    rayPen.StartCap = LineCap.Round;
-                    rayPen.EndCap = LineCap.Round;
-                    for (int i = 0; i < 12; i++)
-                    {
-                        double theta = (Math.PI * 2.0 * i) / 12;
-                        float outerR = (i % 2 == 0) ? 19f : 15.5f;
-                        g.DrawLine(rayPen, 0f, 0f, (float)(Math.Cos(theta) * outerR), (float)(Math.Sin(theta) * outerR));
-                    }
-                    g.FillEllipse(coralBrush, -7f, -7f, 14f, 14f);
-                }
-            }
-            return Icon.FromHandle(bmp.GetHicon());
+            // Use the app icon embedded in the executable by build.ps1.
+            return Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? SystemIcons.Application;
         }
 
         public InstallerForm(bool previewMode)
@@ -241,31 +211,16 @@ namespace VesperInstaller
                 g.DrawRectangle(borderPen, 0, 0, ClientSize.Width - 1, ClientSize.Height - 1);
             }
 
-            // Centered rotating coral starburst + "Vesper" serif wordmark
+            // Centered Vesper wing mark + "Vesper" serif wordmark
             float cx = ClientSize.Width / 2f - 66f;
             float cy = ClientSize.Height / 2f - 18f;
 
-            var state = g.Save();
-            g.TranslateTransform(cx, cy);
-            g.RotateTransform(_angle);
-
-            using (var coralBrush = new SolidBrush(Color.FromArgb(217, 119, 87)))
-            using (var rayPen = new Pen(Color.FromArgb(217, 119, 87), 3.6f))
+            using (var appIcon = CreateVesperIcon())
+            using (var markBitmap = appIcon.ToBitmap())
             {
-                rayPen.StartCap = LineCap.Round;
-                rayPen.EndCap = LineCap.Round;
-                int rays = 12;
-                for (int i = 0; i < rays; i++)
-                {
-                    double theta = (Math.PI * 2.0 * i) / rays;
-                    float outerR = (i % 2 == 0) ? 18.5f : 15.5f;
-                    float x2 = (float)(Math.Cos(theta) * outerR);
-                    float y2 = (float)(Math.Sin(theta) * outerR);
-                    g.DrawLine(rayPen, 0f, 0f, x2, y2);
-                }
-                g.FillEllipse(coralBrush, -6.5f, -6.5f, 13f, 13f);
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.DrawImage(markBitmap, cx - 24f, cy - 24f, 48f, 48f);
             }
-            g.Restore(state);
 
             using (var wordFont = new Font("Georgia", 28f, FontStyle.Regular, GraphicsUnit.Point))
             using (var inkBrush = new SolidBrush(Color.FromArgb(20, 20, 19)))

@@ -6,19 +6,26 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.vesper.android.R
 import com.vesper.android.ui.theme.LocalVesperPalette
 
 @Composable
@@ -31,8 +38,7 @@ fun VesperMark(
 ) {
     val palette = LocalVesperPalette.current
 
-    // Only spin up infinite animations when the mark actually needs them.
-    val angle = if (spinning) {
+    val rotation = if (spinning) {
         val transition = rememberInfiniteTransition(label = "vesperMarkSpin")
         val value by transition.animateFloat(
             initialValue = 0f,
@@ -48,66 +54,59 @@ fun VesperMark(
         0f
     }
 
-    val pulse = if (thinking) {
+    val pulseAlpha = if (thinking) {
         val transition = rememberInfiniteTransition(label = "vesperMarkPulse")
         val value by transition.animateFloat(
-            initialValue = 0.05f,
-            targetValue = 0.22f,
+            initialValue = 1f,
+            targetValue = 0.5f,
             animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 1100, easing = LinearEasing),
+                animation = tween(durationMillis = 900, easing = LinearEasing),
                 repeatMode = RepeatMode.Reverse
             ),
             label = "pulse"
         )
         value
     } else {
-        0f
+        1f
     }
 
-    Canvas(modifier = modifier.size(size)) {
-        val w = this.size.width
-        val h = this.size.height
-        val center = Offset(w / 2f, h / 2f)
+    val motionModifier = Modifier.graphicsLayer {
+        rotationZ = rotation
+        alpha = pulseAlpha
+    }
 
-        if (boxed) {
-            drawRoundRect(
-                brush = Brush.linearGradient(
-                    colors = listOf(Color(0xFFE88768), Color(0xFFC65D3B)),
-                    start = Offset(0f, 0f),
-                    end = Offset(w, h)
-                ),
-                cornerRadius = CornerRadius(w * 0.26f, w * 0.26f)
-            )
-        } else if (thinking) {
-            drawCircle(
-                color = palette.accent.copy(alpha = pulse),
-                radius = w * 0.5f,
-                center = center
-            )
-        }
-
-        val strokeColor = if (boxed) Color(0xFFFFFBF7) else palette.accent
-        val innerR = w * 0.11f
-        val outerR = w * if (boxed) 0.33f else 0.39f
-        val strokeW = w * 0.072f
-
-        rotate(degrees = angle, pivot = center) {
-            for (i in 0 until 10) {
-                rotate(degrees = i * 36f, pivot = center) {
-                    drawLine(
-                        color = strokeColor,
-                        start = Offset(center.x, center.y - innerR),
-                        end = Offset(center.x, center.y - outerR),
-                        strokeWidth = strokeW,
-                        cap = StrokeCap.Round
+    if (boxed) {
+        val shape = RoundedCornerShape(size * 0.26f)
+        Box(
+            modifier = modifier
+                .size(size)
+                .then(motionModifier)
+                .clip(shape)
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(Color(0xFFE48463), Color(0xFFC86342))
                     )
-                }
-            }
-            drawCircle(
-                color = strokeColor,
-                radius = w * 0.068f,
-                center = center
+                )
+                .border(1.dp, Color.White.copy(alpha = 0.16f), shape),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_vesper_mark),
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(Color(0xFFFAF9F5)),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(size * 0.64f)
             )
         }
+    } else {
+        Image(
+            painter = painterResource(id = R.drawable.ic_vesper_mark),
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(palette.accent),
+            contentScale = ContentScale.Fit,
+            modifier = modifier
+                .size(size)
+                .then(motionModifier)
+        )
     }
 }
