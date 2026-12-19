@@ -69,10 +69,11 @@ dotnet tool install --global Vesper.Cli
 vesper
 ```
 
-## Notes
+## Published packages
 
-- Neither registry has credentials configured in this workspace, so the built packages are ready locally at:
-  - `release/vesper-code-cli-1.2.1.tgz`
-  - `release/Vesper.Cli.1.2.1.nupkg`
-- The NuGet package contains the full self-contained `vesper.exe` (~116 MB uncompressed, ~56 MB package) and is Windows x64 only. On macOS/Linux use the npm package (`https://www.npmjs.com/package/vesper-code-cli` once published).
-- Unscoped npm names `vesper`, `vesper-code`, and `vesper-cli` are already owned by unrelated projects; `vesper-code-cli` was available at build time. On NuGet, `Vesper.Cli` was available at build time.
+Both packages are published:
+
+- npm: https://www.npmjs.com/package/vesper-code-cli (`vesper-code-cli@1.2.1`)
+- NuGet: https://www.nuget.org/packages/Vesper.Cli (`Vesper.Cli@1.2.1`)
+
+The repository keeps the build definitions for future releases. Registry credentials are not stored here.

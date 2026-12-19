@@ -17,20 +17,15 @@
 
 ```powershell
 dotnet tool install --global Vesper.Cli
-```
-
-Then run:
-
-```powershell
 vesper
 ```
 
-This package is a lightweight .NET tool wrapper around the self-contained Windows x64
-`vesper.exe` executable. Requires Windows 10/11 x64 and the .NET 8 runtime (or newer).
+Package page: https://www.nuget.org/packages/Vesper.Cli — this is a lightweight .NET tool wrapper around the self-contained Windows x64 `vesper.exe` executable. Requires Windows 10/11 x64 and the .NET 8 runtime (or newer).
 
 For the direct PowerShell installer see
 [Vesper Code CLI install](https://zstudio-lab.github.io/Vesper-Support/#cli-install).
-For Node.js on other platforms use `npm install -g vesper-code-cli`.
+For Node.js on other platforms use `npm install -g vesper-code-cli`
+(https://www.npmjs.com/package/vesper-code-cli).
 
 ## Features
 

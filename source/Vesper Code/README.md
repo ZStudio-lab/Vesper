@@ -25,6 +25,10 @@ Then run:
 vesper
 ```
 
+Package page: https://www.npmjs.com/package/vesper-code-cli
+
+Also available as a .NET tool on Windows: `dotnet tool install --global Vesper.Cli`.
+
 Requires **Node.js 20+**. For the standalone Windows executable (no Node.js required), install from
 [GitHub Releases](https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.2.1) or use the
 [PowerShell installer](https://zstudio-lab.github.io/Vesper/install.ps1).

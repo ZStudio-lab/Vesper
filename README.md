@@ -39,7 +39,7 @@ Everything is free and open-source under the **GNU GPL v3.0 or later (GPL-3.0-or
 | --- | --- | --- |
 | **Windows Desktop** | [VesperInstaller.exe](https://github.com/ZStudio-lab/Vesper/releases/download/v1.2.5/VesperInstaller.exe) · [Vesper.Setup.1.2.5.exe](https://github.com/ZStudio-lab/Vesper/releases/download/v1.2.5/Vesper.Setup.1.2.5.exe) | Windows 10/11 x64 |
 | **Android** | [Vesper-1.2.5-android.apk](https://github.com/ZStudio-lab/Vesper/releases/download/v1.2.5/Vesper-1.2.5-android.apk) | Android 6.0+ |
-| **Vesper Code CLI** | PowerShell install below · [vesper.exe](https://github.com/ZStudio-lab/Vesper/releases/download/cli-v1.2.1/vesper.exe) | Windows 10/11 x64 |
+| **Vesper Code CLI** | PowerShell install below · [npm `vesper-code-cli`](https://www.npmjs.com/package/vesper-code-cli) · [NuGet `Vesper.Cli`](https://www.nuget.org/packages/Vesper.Cli) | Windows 10/11 x64 |
 
 ### Vesper Code CLI
 
@@ -49,6 +49,18 @@ vesper
 ```
 
 The installer downloads `vesper.exe` v1.2.1, verifies its SHA-256 checksum, installs it to `%LOCALAPPDATA%\Programs\Vesper Code\vesper.exe`, and adds that folder to your user PATH. No administrator rights required.
+
+Or install from a package registry:
+
+```bash
+npm install -g vesper-code-cli
+vesper
+```
+
+```powershell
+dotnet tool install --global Vesper.Cli
+vesper
+```
 
 ## Features
 
