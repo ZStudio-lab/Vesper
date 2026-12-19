@@ -12,7 +12,7 @@
     <link rel="icon" href="./favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="canonical" href="https://zstudio-lab.github.io/Vesper/support/" />
-    <meta name="theme-color" content="#08090b" />
+    <meta name="theme-color" content="#0c0c0c" />
     <meta property="og:title" content="Vesper Support &amp; Setup Guide — Official Documentation" />
     <meta property="og:description" content="Setup, configuration, CLI installation, and troubleshooting for Vesper Desktop, Vesper for Android, and Vesper Code CLI. Free and open source under GNU GPL v3.0 or later." />
     <meta property="og:image" content="https://zstudio-lab.github.io/Vesper/og-image.png" />
@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <header class="topbar">
       <div class="topbar-inner">
         <a href="#top" class="brand">
@@ -85,6 +86,43 @@
       </aside>
 
       <main>
+        <details class="toc-mobile">
+          <summary>On this page</summary>
+          <nav class="toc-mobile-panel" aria-label="Documentation sections">
+            <div class="sb-group">
+              <div class="sb-title"><span>[01]</span> Getting Started</div>
+              <a class="sb-link" href="#installation">Installation (Windows &amp; Android)</a>
+              <a class="sb-link" href="#providers">BYOK Providers &amp; API Keys</a>
+              <a class="sb-link" href="#github-sync">GitHub Cloud Sync</a>
+            </div>
+            <div class="sb-group">
+              <div class="sb-title"><span>[02]</span> Core Features</div>
+              <a class="sb-link" href="#screen-control">Windows Screen Control</a>
+              <a class="sb-link" href="#voice-whisper">Real-Time Voice (Whisper.cpp)</a>
+              <a class="sb-link" href="#media-uploads">Video Understanding &amp; Editing</a>
+              <a class="sb-link" href="#office-plugins">Microsoft Office &amp; Claude Plugins</a>
+              <a class="sb-link" href="#context-compaction">Context Compaction (/compact)</a>
+              <a class="sb-link" href="#cowork-code">Cowork &amp; Code Modes</a>
+              <a class="sb-link" href="#artifacts-library">Artifacts, Library &amp; Projects</a>
+            </div>
+            <div class="sb-group">
+              <div class="sb-title"><span>[03]</span> Vesper Code CLI v1.2.1</div>
+              <a class="sb-link" href="#cli-install">Install (PowerShell)</a>
+              <a class="sb-link" href="#cli-account">Sign In &amp; Account Sync</a>
+              <a class="sb-link" href="#cli-models">Providers, Models &amp; Updates</a>
+              <a class="sb-link" href="#cli-commands">Commands, Flags &amp; Data</a>
+              <a class="sb-link" href="#cli-troubleshooting">CLI Troubleshooting</a>
+            </div>
+            <div class="sb-group">
+              <div class="sb-title"><span>[04]</span> Reference</div>
+              <a class="sb-link" href="#shortcuts">Shortcuts &amp; System Tray</a>
+              <a class="sb-link" href="#storage">Data Locations &amp; Privacy</a>
+              <a class="sb-link" href="#troubleshooting">Troubleshooting &amp; FAQ</a>
+              <a class="sb-link" href="#opensource">Open Source &amp; GPL License</a>
+            </div>
+          </nav>
+        </details>
+
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html">Vesper</a>
           <span aria-hidden="true">/</span>
@@ -111,27 +149,27 @@
           </div>
           <div class="quick-cards">
             <a class="qcard" href="#installation">
-              <h3>1. Install Vesper</h3>
+              <h2>1. Install Vesper</h2>
               <p>Windows .exe installer &amp; Android APK setup steps.</p>
             </a>
             <a class="qcard" href="#providers">
-              <h3>2. Connect API Keys</h3>
+              <h2>2. Connect API Keys</h2>
               <p>Anthropic, OpenAI, Gemini, NVIDIA NIM, Ollama &amp; 16+ providers.</p>
             </a>
             <a class="qcard" href="#screen-control">
-              <h3>3. Screen Control</h3>
+              <h2>3. Screen Control</h2>
               <p>Non-hijacking AI cursor, 100px grid, Accessibility Tree &amp; Stop HUD.</p>
             </a>
             <a class="qcard" href="#voice-whisper">
-              <h3>4. Local Speech</h3>
+              <h2>4. Local Speech</h2>
               <p>Real-time Whisper.cpp dictation with device &amp; language picker.</p>
             </a>
             <a class="qcard" href="#cli-install">
-              <h3>5. Vesper Code CLI v1.2.1</h3>
+              <h2>5. Vesper Code CLI v1.2.1</h2>
               <p>Install with one PowerShell command and run <code>vesper</code> in the terminal.</p>
             </a>
             <a class="qcard" href="#opensource">
-              <h3>6. Open Source (GPLv3)</h3>
+              <h2>6. Open Source (GPLv3)</h2>
               <p>Source code, build scripts, license, and how to build Vesper yourself.</p>
             </a>
           </div>
@@ -141,7 +179,7 @@
           <h2>1. Installation (Windows &amp; Android)</h2>
           <div class="grid-2">
             <div class="card">
-              <h4>Windows 10 / 11 (x64)</h4>
+              <h3>Windows 10 / 11 (x64)</h3>
               <ul>
                 <li>Download <code>Vesper.Setup.1.2.5.exe</code> from the <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.5">v1.2.5 Release</a>.</li>
                 <li>If Windows SmartScreen appears (because Vesper is unsigned indie software), click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
@@ -149,7 +187,7 @@
               </ul>
             </div>
             <div class="card">
-              <h4>Android 6.0+ (APK)</h4>
+              <h3>Android 6.0+ (APK)</h3>
               <ul>
                 <li>Download <code>Vesper-1.2.5-android.apk</code> on your phone.</li>
                 <li>Allow <strong>Install unknown apps</strong> for your browser/file manager when prompted.</li>
@@ -311,19 +349,19 @@
           <h2>11. Troubleshooting &amp; FAQ</h2>
           <div class="grid-2">
             <div class="card">
-              <h4>Mic meter or dictation isn't picking up audio</h4>
+              <h3>Mic meter or dictation isn't picking up audio</h3>
               <p>Open the Mic dropdown (&darr;), check the live input meter bar, and select the correct hardware microphone. Ensure Windows Microphone Privacy settings allow desktop apps.</p>
             </div>
             <div class="card">
-              <h4>Screen Control missed a button</h4>
+              <h3>Screen Control missed a button</h3>
               <p>Ensure you are using a vision-capable model. Vesper automatically retries via UIA parent tree walking and returns an error if no target exists at those coordinates.</p>
             </div>
             <div class="card">
-              <h4>Resetting Whisper.cpp cache</h4>
+              <h3>Resetting Whisper.cpp cache</h3>
               <p>Delete <code>%APPDATA%\vesper-desktop\whisper\</code> and click the Mic button again to re-download a fresh binary and <code>ggml-tiny.bin</code> model.</p>
             </div>
             <div class="card">
-              <h4>Window opened off-screen</h4>
+              <h3>Window opened off-screen</h3>
               <p>Right-click the Vesper tray icon in the Windows taskbar and click <strong>Reset Window Position</strong>.</p>
             </div>
           </div>
@@ -546,7 +584,7 @@
           <h2>12e. Vesper Code CLI Troubleshooting</h2>
           <div class="grid-2">
             <div class="card">
-              <h4><code>vesper</code> is not recognized</h4>
+              <h3><code>vesper</code> is not recognized</h3>
               <p>
                 Close and reopen your terminal so it reloads your user <code>PATH</code>, then run
                 <code>vesper --version</code>. Verify that <code>%LOCALAPPDATA%\Programs\Vesper Code</code>
@@ -555,7 +593,7 @@
               </p>
             </div>
             <div class="card">
-              <h4>Installer says Vesper is running</h4>
+              <h3>Installer says Vesper is running</h3>
               <p>
                 Close every open <code>vesper</code> terminal session (and any background CLI process) and
                 run the install command again. The installer replaces <code>vesper.exe</code> in place and
@@ -563,7 +601,7 @@
               </p>
             </div>
             <div class="card">
-              <h4>SmartScreen or antivirus warning</h4>
+              <h3>SmartScreen or antivirus warning</h3>
               <p>
                 Vesper Code CLI is unsigned indie software: click <strong>More info</strong> &rarr;
                 <strong>Run anyway</strong> if Windows SmartScreen appears. The installer verifies the
@@ -571,7 +609,7 @@
               </p>
             </div>
             <div class="card">
-              <h4>Sign-in browser does not complete</h4>
+              <h3>Sign-in browser does not complete</h3>
               <p>
                 Run <code>vesper login</code> again and finish GitHub authorization in the browser window
                 that opens. The callback uses <code>127.0.0.1:42813</code>; make sure no other process is
@@ -580,7 +618,7 @@
               </p>
             </div>
             <div class="card">
-              <h4>No providers synced / empty provider list</h4>
+              <h3>No providers synced / empty provider list</h3>
               <p>
                 Confirm the CLI is signed in to the same GitHub account as Vesper Desktop
                 (<code>vesper whoami</code>). Open a Vesper app signed in to that account and enable GitHub
@@ -591,7 +629,7 @@
               </p>
             </div>
             <div class="card">
-              <h4>Models did not update after adding or removing one</h4>
+              <h3>Models did not update after adding or removing one</h3>
               <p>
                 Run <code>/models refresh</code> in the interactive CLI. Only enabled providers with a
                 usable key (or no key requirement) are polled; providers without a key are marked
@@ -601,7 +639,7 @@
               </p>
             </div>
             <div class="card">
-              <h4>Wrong provider or model selected</h4>
+              <h3>Wrong provider or model selected</h3>
               <p>
                 Use <code>/provider</code> and <code>/model</code> to list and switch. If the account
                 default is wrong, update it in Vesper Desktop; the CLI applies preference changes on the
@@ -610,7 +648,7 @@
               </p>
             </div>
             <div class="card">
-              <h4>Resetting CLI cache or config</h4>
+              <h3>Resetting CLI cache or config</h3>
               <p>
                 To clear synced data, run <code>vesper logout</code> (also clears account and model caches)
                 or delete <code>account-cache.json</code> and <code>models-cache.json</code> under
@@ -785,8 +823,26 @@ cd ../android
         });
       });
 
+      // Mobile table of contents
+      const mobileToc = document.querySelector('.toc-mobile');
+      if (mobileToc) {
+        mobileToc.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => mobileToc.removeAttribute('open'));
+        });
+        document.addEventListener('click', (event) => {
+          if (mobileToc.open && !mobileToc.contains(event.target)) {
+            mobileToc.removeAttribute('open');
+          }
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && mobileToc.open) {
+            mobileToc.removeAttribute('open');
+          }
+        });
+      }
+
       // Highlight the current section in the sidebar
-      const navLinks = Array.from(document.querySelectorAll('.sidebar .sb-link'));
+      const navLinks = Array.from(document.querySelectorAll('.sb-link'));
       const visibleSections = sections.map((sec) => ({
         id: sec.id,
         el: sec,

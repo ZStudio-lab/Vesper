@@ -14,11 +14,11 @@
       name="description"
       content="Meet Vesper: a calm, open-source Windows desktop AI workspace under GNU GPL v3.0, with Vesper Code CLI - a terminal AI coding agent you can install with one PowerShell command."
     />
-    <link rel="icon" type="image/svg+xml" href="./branding/svg/vesper-app-icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./branding/svg/vesper-app-icon-mono.svg" />
     <link rel="icon" href="./favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="canonical" href="https://zstudio-lab.github.io/Vesper/" />
-    <meta name="theme-color" content="#08090b" />
+    <meta name="theme-color" content="#0c0c0c" />
     <meta property="og:title" content="Vesper — The open source AI workspace" />
     <meta property="og:description" content="Vesper is a free and open-source AI workspace for Windows, Android, and the terminal. GNU GPL v3.0 or later." />
     <meta property="og:image" content="https://zstudio-lab.github.io/Vesper/og-image.png" />
@@ -37,9 +37,10 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
     <aside class="rail" aria-label="Site navigation">
       <a href="#top" class="rail-brand" aria-label="Vesper Home">
-        <img src="./branding/svg/vesper-app-icon.svg" alt="" width="28" height="28" />
+        <img src="./branding/svg/vesper-app-icon-mono.svg" alt="" width="28" height="28" />
         <span>vesper</span>
       </a>
 
@@ -69,6 +70,21 @@
         <a class="rail-gh" href="https://github.com/ZStudio-lab/Vesper" aria-label="Vesper on GitHub">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
         </a>
+        <details class="rail-menu">
+          <summary>Menu</summary>
+          <nav class="rail-menu-panel" aria-label="Mobile navigation">
+            <a href="#overview"><span>[1]</span> Overview</a>
+            <a href="#quick-entry"><span>[2]</span> Quick Entry</a>
+            <a href="#artifacts"><span>[3]</span> Artifacts</a>
+            <a href="#capabilities"><span>[4]</span> Features</a>
+            <a href="#models"><span>[5]</span> Models</a>
+            <a href="#cli"><span>[6]</span> CLI</a>
+            <a href="#opensource"><span>[7]</span> Open Source</a>
+            <a href="#security"><span>[8]</span> Security</a>
+            <a href="#download"><span>[9]</span> Download</a>
+            <a href="./support/"><span>[&#8599;]</span> Support docs</a>
+          </nav>
+        </details>
         <a class="btn btn-white btn-sm" href="./download.html">Download</a>
       </div>
     </aside>
@@ -107,7 +123,7 @@
 
           <div class="hero-cards">
             <article class="showcase-card">
-              <a class="showcase-visual" href="#overview" aria-label="Explore the Vesper desktop workspace">
+              <div class="showcase-visual">
                 <div class="mock-window">
                   <aside class="mw-side">
                     <div class="mw-side-top">
@@ -153,7 +169,7 @@
                     <div class="mw-banner">BYOK &middot; 8 providers &middot; <b>Manage keys</b></div>
                     <div class="mw-center">
                       <div class="mw-greeting">
-                        <img src="./vesper-mark.svg" alt="" class="mw-mark" />
+                        <img src="./branding/svg/vesper-mark-cream.svg" alt="" class="mw-mark" />
                         Evening thoughts, Zerith
                       </div>
                       <div class="mw-composer">
@@ -177,8 +193,8 @@
                     </div>
                   </div>
                 </div>
-              </a>
-              <h3 class="showcase-title"><a href="#overview">Desktop</a></h3>
+              </div>
+              <h2 class="showcase-title"><a href="#overview">Desktop</a></h2>
               <p class="showcase-desc">Sessions, artifacts, browser, and native screen control in one fast Windows workspace.</p>
               <div class="showcase-foot">
                 <a class="btn btn-white btn-sm" href="./download.html">Download</a>
@@ -187,7 +203,7 @@
             </article>
 
             <article class="showcase-card">
-              <a class="showcase-visual" href="#cli" aria-label="Explore Vesper Code CLI">
+              <div class="showcase-visual">
                 <div class="mock-term-win">
                   <div class="mtm-bar">
                     <div class="mtm-tab"><span class="mtm-tab-logo"></span> Vesper <span class="mtm-x">×</span></div>
@@ -223,8 +239,8 @@
                     <div class="mtm-status"><span class="mtm-mode">&gt;&gt; auto mode on (shift+tab to cycle)</span><span>thinking: on</span></div>
                   </div>
                 </div>
-              </a>
-              <h3 class="showcase-title"><a href="#cli">Terminal</a></h3>
+              </div>
+              <h2 class="showcase-title"><a href="#cli">Terminal</a></h2>
               <p class="showcase-desc">Vesper Code CLI &mdash; a fast terminal coding agent with sessions, tools, and synced providers.</p>
               <div class="showcase-foot">
                 <a class="btn btn-white btn-sm" href="#cli">Install CLI</a>
@@ -233,7 +249,7 @@
             </article>
 
             <article class="showcase-card">
-              <a class="showcase-visual" href="./download.html" aria-label="Download Vesper for Android">
+              <div class="showcase-visual">
                 <div class="mock-phone">
                   <div class="mp-status"><span>10:16</span><span>VoLTE &nbsp;78% ▰</span></div>
                   <div class="mp-top">
@@ -245,7 +261,7 @@
                     <span class="mp-edit">✎</span>
                   </div>
                   <div class="mp-hero">
-                    <img src="./vesper-mark.svg" alt="" class="mp-mark" />
+                    <img src="./branding/svg/vesper-mark-cream.svg" alt="" class="mp-mark" />
                     <div class="mp-greeting">Good evening, Zerith</div>
                     <div class="mp-sub">What can I help you with today?</div>
                   </div>
@@ -267,8 +283,8 @@
                   </div>
                   <div class="mp-choice"><i>✦</i> Vesper&rsquo;s choice</div>
                 </div>
-              </a>
-              <h3 class="showcase-title"><a href="./download.html">Mobile</a></h3>
+              </div>
+              <h2 class="showcase-title"><a href="./download.html">Mobile</a></h2>
               <p class="showcase-desc">Vesper for Android with a Quick Entry widget, voice dictation, and encrypted sync.</p>
               <div class="showcase-foot">
                 <a class="btn btn-white btn-sm" href="./download.html">Get APK</a>
@@ -277,7 +293,7 @@
             </article>
 
             <article class="showcase-card">
-              <a class="showcase-visual" href="https://github.com/ZStudio-lab/Vesper/tree/main/source" aria-label="Browse the Vesper source code">
+              <div class="showcase-visual">
                 <div class="mock-code">
 <pre><span class="c-kw">import</span> { Vesper } <span class="c-kw">from</span> <span class="c-str">"@vesper/core"</span>
 
@@ -288,8 +304,8 @@
 
 <span class="c-kw">await</span> app.<span class="c-fn">build</span>()<span class="term-cursor">&#9612;</span></pre>
                 </div>
-              </a>
-              <h3 class="showcase-title"><a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Source</a></h3>
+              </div>
+              <h2 class="showcase-title"><a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Source</a></h2>
               <p class="showcase-desc">Every client, script, and build config in the open. Read it, fork it, ship your own GPL build.</p>
               <div class="showcase-foot">
                 <a class="btn btn-white btn-sm" href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Browse source</a>
@@ -358,7 +374,7 @@
                     </div>
 
                     <div class="assistant-msg">
-                      <img src="./branding/svg/vesper-app-icon.svg" alt="" class="ai-avatar" width="22" height="22" />
+                      <img src="./branding/svg/vesper-app-icon-mono.svg" alt="" class="ai-avatar" width="22" height="22" />
                       <div class="ai-content">
                         <div class="thought-line">Thought for 2 seconds &rsaquo;</div>
                         <p class="ai-serif">
@@ -420,7 +436,7 @@
                   </div>
                   <div class="split-preview">
                     <div class="preview-pill">Interactive Artifact</div>
-                    <h4>Typography &amp; Spacing Rhythm</h4>
+                    <h3 class="split-preview-title">Typography &amp; Spacing Rhythm</h3>
                     <p>Newsreader headlines paired with Inter UI copy and warm parchment surfaces.</p>
                   </div>
                 </div>
@@ -446,7 +462,7 @@
           <div class="warm-canvas">
             <p class="canvas-caption">Quick Entry &middot; interactive preview &mdash; type and press Enter</p>
             <form id="demoQuickEntryForm" class="quick-capsule">
-              <img src="./vesper-mark.svg" alt="" class="capsule-mark" />
+              <img src="./branding/svg/vesper-mark-cream.svg" alt="" class="capsule-mark" />
               <input
                 id="demoQuickInput"
                 type="text"
@@ -473,7 +489,7 @@
                 </div>
               </div>
               <div id="artPreviewView" class="artifact-mock-body">
-                <h4>Executive Summary</h4>
+                <h3 class="artifact-doc-title">Executive Summary</h3>
                 <p>
                   Direct model connections reduce round-trip latency while keeping sensitive drafts
                   entirely on your own hardware.
@@ -889,7 +905,7 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
       <!-- Download Section -->
       <section id="download" class="download-band">
         <div class="container download-wrap">
-          <img src="./branding/svg/vesper-app-icon.svg" alt="" class="dl-logo" width="52" height="52" />
+          <img src="./branding/svg/vesper-app-icon-mono.svg" alt="" class="dl-logo" width="52" height="52" />
           <h2 class="section-heading">Get Vesper for Windows &amp; Android</h2>
           <p class="section-body">
             Native desktop performance for Windows 10/11 and mobile speed for Android 6.0+, with
@@ -943,7 +959,7 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
       <div class="container footer-grid">
         <div class="footer-brand">
           <div class="brand-lockup footer-lockup">
-            <img src="./branding/svg/vesper-app-icon.svg" alt="" class="brand-mark" width="24" height="24" />
+            <img src="./branding/svg/vesper-app-icon-mono.svg" alt="" class="brand-mark" width="24" height="24" />
             <span class="brand-name">Vesper</span>
           </div>
           <p class="footer-legal">
@@ -958,20 +974,20 @@ Direct model connections reduce round-trip latency while keeping sensitive draft
 
         <div class="footer-links">
           <div>
-            <h4>Product</h4>
+            <h3>Product</h3>
             <a href="#overview">Overview</a>
             <a href="#quick-entry">Quick Entry</a>
             <a href="#artifacts">Artifacts</a>
           </div>
           <div>
-            <h4>Capabilities</h4>
+            <h3>Capabilities</h3>
             <a href="#models">Supported Models</a>
             <a href="#capabilities">Screen Control &amp; Speech</a>
             <a href="#cli">Vesper Code CLI v1.2.1</a>
             <a href="#download">Download</a>
           </div>
           <div>
-            <h4>Support &amp; Trust</h4>
+            <h3>Support &amp; Trust</h3>
             <a href="./support/">Setup &amp; Support Guide</a>
             <a href="./support/#troubleshooting">Troubleshooting &amp; FAQ</a>
             <a href="./support/#opensource">Open Source &amp; GPL License</a>

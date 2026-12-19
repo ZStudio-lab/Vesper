@@ -200,4 +200,62 @@
       }
     });
   });
+
+  // Mobile navigation menu
+  const mobileMenu = document.querySelector('.rail-menu');
+  if (mobileMenu) {
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.removeAttribute('open'));
+    });
+    document.addEventListener('click', (event) => {
+      if (mobileMenu.open && !mobileMenu.contains(event.target)) {
+        mobileMenu.removeAttribute('open');
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileMenu.open) {
+        mobileMenu.removeAttribute('open');
+      }
+    });
+  }
+
+  // Highlight the section currently in view
+  const railLinks = Array.from(
+    document.querySelectorAll('.rail-nav a[href^="#"], .rail-menu-panel a[href^="#"]')
+  );
+  const tracked = [];
+  railLinks.forEach((link) => {
+    const id = link.getAttribute('href');
+    const section = id ? document.querySelector(id) : null;
+    if (section && !tracked.some((item) => item.section === section)) {
+      tracked.push({ section, links: [] });
+    }
+    const entry = tracked.find((item) => item.section === section);
+    if (entry) entry.links.push(link);
+  });
+
+  if (tracked.length) {
+    let frame = 0;
+    const updateActive = () => {
+      frame = 0;
+      let current = tracked[0];
+      for (const item of tracked) {
+        if (item.section.getBoundingClientRect().top <= 150) current = item;
+      }
+      tracked.forEach((item) => {
+        item.links.forEach((link) => {
+          const active = item === current;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    };
+    const requestUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(updateActive);
+    };
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    updateActive();
+  }
 })();
