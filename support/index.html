@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vesper Support &amp; Setup Guide — Official Documentation</title>
+    <meta
+      name="description"
+      content="Open-source (GNU GPL v3.0) setup guide for Vesper Desktop, Vesper for Android, and Vesper Code CLI v1.2.1: PowerShell installation, BYOK provider configuration, account sync, model updates, Windows Screen Control, Whisper.cpp voice dictation, video uploads, build-from-source instructions, and troubleshooting."
+    />
+    <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">
+          <img src="./vesper-icon.svg" alt="" width="24" height="24" />
+          <span>vesper</span>
+          <span class="brand-slash">/</span>
+          <span class="brand-sub">docs</span>
+          <span class="brand-badge oss">GPLv3</span>
+        </a>
+
+        <div class="top-actions">
+          <div class="search-box">
+            <input type="search" id="docSearch" placeholder="Search docs..." aria-label="Search docs" />
+          </div>
+          <a href="https://zstudio-lab.github.io/Vesper/" class="btn">Main site &rarr;</a>
+          <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source" class="btn btn-oss">Source</a>
+          <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.5" class="btn btn-primary">Download v1.2.5</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout" id="top">
+      <aside class="sidebar">
+        <div class="sb-group">
+          <div class="sb-title"><span>[01]</span> Getting Started</div>
+          <a class="sb-link" href="#installation">Installation (Windows &amp; Android)</a>
+          <a class="sb-link" href="#providers">BYOK Providers &amp; API Keys</a>
+          <a class="sb-link" href="#github-sync">GitHub Cloud Sync</a>
+        </div>
+        <div class="sb-group">
+          <div class="sb-title"><span>[02]</span> Core Features</div>
+          <a class="sb-link" href="#screen-control">Windows Screen Control</a>
+          <a class="sb-link" href="#voice-whisper">Real-Time Voice (Whisper.cpp)</a>
+          <a class="sb-link" href="#media-uploads">Video Understanding &amp; Editing</a>
+          <a class="sb-link" href="#office-plugins">Microsoft Office &amp; Claude Plugins</a>
+          <a class="sb-link" href="#context-compaction">Context Compaction (/compact)</a>
+          <a class="sb-link" href="#cowork-code">Cowork &amp; Code Modes</a>
+          <a class="sb-link" href="#artifacts-library">Artifacts, Library &amp; Projects</a>
+        </div>
+        <div class="sb-group">
+          <div class="sb-title"><span>[03]</span> Vesper Code CLI v1.2.1</div>
+          <a class="sb-link" href="#cli-install">Install (PowerShell)</a>
+          <a class="sb-link" href="#cli-account">Sign In &amp; Account Sync</a>
+          <a class="sb-link" href="#cli-models">Providers, Models &amp; Updates</a>
+          <a class="sb-link" href="#cli-commands">Commands, Flags &amp; Data</a>
+          <a class="sb-link" href="#cli-troubleshooting">CLI Troubleshooting</a>
+        </div>
+        <div class="sb-group">
+          <div class="sb-title"><span>[04]</span> Reference</div>
+          <a class="sb-link" href="#shortcuts">Shortcuts &amp; System Tray</a>
+          <a class="sb-link" href="#storage">Data Locations &amp; Privacy</a>
+          <a class="sb-link" href="#troubleshooting">Troubleshooting &amp; FAQ</a>
+          <a class="sb-link" href="#opensource">Open Source &amp; GPL License</a>
+        </div>
+      </aside>
+
+      <main>
+        <div class="hero">
+          <div class="oss-hero-badge"><span class="oss-dot"></span> Free &amp; open-source software &middot; GNU GPL v3.0 or later</div>
+          <h1>Vesper <span>docs</span></h1>
+          <p>
+            Everything you need to install, configure, and master <strong>Vesper</strong> on Windows 10/11
+            and Android 6.0+, plus <strong>Vesper Code CLI v1.2.1</strong> for the terminal. Bring your own
+            API keys, sync securely via GitHub, dictate with local Whisper.cpp, automate desktop tasks
+            with Vesper's separate AI cursor, and run the <code>vesper</code> coding agent from PowerShell.
+            Vesper is free and open-source software under the GNU GPL v3.0 or later &mdash;
+            <a href="#opensource">build it from source</a> or inspect the code anytime.
+          </p>
+          <div class="hero-meta">
+            <span>Desktop v1.2.5</span>
+            <span>CLI v1.2.1</span>
+            <span>GPL-3.0-or-later</span>
+            <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">github.com/ZStudio-lab/Vesper &rarr;</a>
+          </div>
+          <div class="quick-cards">
+            <a class="qcard" href="#installation">
+              <h3>1. Install Vesper</h3>
+              <p>Windows .exe installer &amp; Android APK setup steps.</p>
+            </a>
+            <a class="qcard" href="#providers">
+              <h3>2. Connect API Keys</h3>
+              <p>Anthropic, OpenAI, Gemini, NVIDIA NIM, Ollama &amp; 16+ providers.</p>
+            </a>
+            <a class="qcard" href="#screen-control">
+              <h3>3. Screen Control</h3>
+              <p>Non-hijacking AI cursor, 100px grid, Accessibility Tree &amp; Stop HUD.</p>
+            </a>
+            <a class="qcard" href="#voice-whisper">
+              <h3>4. Local Speech</h3>
+              <p>Real-time Whisper.cpp dictation with device &amp; language picker.</p>
+            </a>
+            <a class="qcard" href="#cli-install">
+              <h3>5. Vesper Code CLI v1.2.1</h3>
+              <p>Install with one PowerShell command and run <code>vesper</code> in the terminal.</p>
+            </a>
+            <a class="qcard" href="#opensource">
+              <h3>6. Open Source (GPLv3)</h3>
+              <p>Source code, build scripts, license, and how to build Vesper yourself.</p>
+            </a>
+          </div>
+        </div>
+
+        <section class="doc-section" id="installation">
+          <h2>1. Installation (Windows &amp; Android)</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Windows 10 / 11 (x64)</h4>
+              <ul>
+                <li>Download <code>Vesper.Setup.1.2.5.exe</code> from the <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.5">v1.2.5 Release</a>.</li>
+                <li>If Windows SmartScreen appears (because Vesper is unsigned indie software), click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</li>
+                <li>Vesper installs per-user, remembers your window size/position, and lives in the system tray.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>Android 6.0+ (APK)</h4>
+              <ul>
+                <li>Download <code>Vesper-1.2.5-android.apk</code> on your phone.</li>
+                <li>Allow <strong>Install unknown apps</strong> for your browser/file manager when prompted.</li>
+                <li>If Play Protect warns about an unknown developer, tap <strong>More details</strong> &rarr; <strong>Install anyway</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="providers">
+          <h2>2. BYOK Providers &amp; API Keys</h2>
+          <p>
+            Vesper connects directly from your device to your chosen AI provider with zero middleman servers.
+            Open <strong>Settings &rarr; Providers</strong> (or tap any provider button on Android) and paste your API key.
+          </p>
+          <table>
+            <thead>
+              <tr><th>Provider</th><th>Key Format / Auth</th><th>Highlights</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Anthropic</strong></td><td><code>sk-ant-...</code></td><td>Claude Opus, Sonnet &amp; Haiku, Extended Thinking, Vision</td></tr>
+              <tr><td><strong>OpenAI</strong></td><td><code>sk-...</code></td><td>GPT-5 / GPT-4o / o-series reasoning &amp; Vision</td></tr>
+              <tr><td><strong>Google Gemini</strong></td><td><code>AIza...</code></td><td>Native video &amp; audio understanding, 1M+ context</td></tr>
+              <tr><td><strong>NVIDIA NIM</strong></td><td><code>nvapi-...</code></td><td>Llama, Nemotron, Qwen, DeepSeek &amp; Vision models</td></tr>
+              <tr><td><strong>xAI, DeepSeek, Groq, Mistral, Perplexity, OpenRouter, Together, Fireworks, Cerebras</strong></td><td>Provider API Key</td><td>Full OpenAI-compatible streaming &amp; model refresh</td></tr>
+              <tr><td><strong>Ollama (Local / LAN)</strong></td><td>No key required</td><td>Point to <code>http://127.0.0.1:11434/v1</code> or LAN IP</td></tr>
+              <tr><td><strong>Custom Providers</strong></td><td>OpenAI or Anthropic format</td><td>Add multiple custom endpoints without overwriting</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" id="github-sync">
+          <h2>3. GitHub Cloud Sync (Desktop &amp; Android)</h2>
+          <p>
+            Sign in with <strong>Continue with GitHub</strong> (or continue offline with Local BYOK). When signed in,
+            Vesper stores an encrypted backup in a private GitHub Gist (<code>vesper-cloud-sync.json</code>):
+          </p>
+          <ul>
+            <li><strong>What syncs:</strong> Conversations, Projects, Memory items, Scheduled Tasks, Preferences, Provider configs, and encrypted API keys.</li>
+            <li><strong>Permanent Deletion:</strong> Deleted chats record a deletion tombstone ID so deleted conversations are never restored during sync.</li>
+            <li><strong>Key Encryption:</strong> API keys are encrypted before leaving your device and decrypted only inside your signed-in Vesper clients.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="screen-control">
+          <h2>4. Windows Screen Control (Computer Use)</h2>
+          <p>
+            Vesper can inspect your Windows desktop and interact with UI controls without hijacking your physical mouse cursor.
+          </p>
+          <ol>
+            <li>Click the <strong>+</strong> button in the composer and toggle <strong>Screen control</strong> on.</li>
+            <li>Use a vision-capable model (Claude, GPT-4o/5, Gemini, etc.).</li>
+            <li><strong>How it works:</strong>
+              <ul>
+                <li><code>screen_capture</code> overlays a <strong>100px coordinate grid</strong> and extracts the live <strong>Windows UI Automation Accessibility Tree</strong> (control names + exact <code>(x, y)</code> centers).</li>
+                <li>A separate coral <strong>Vesper AI Cursor</strong> overlay shows where the AI is acting, while Windows UIA (<code>InvokePattern</code>, <code>TogglePattern</code>, <code>ValuePattern</code>) and <code>PostMessage</code> trigger controls without moving your real mouse.</li>
+                <li>A floating top-center <strong>Stop HUD</strong> appears during Screen Control so you can abort immediately anytime. Stopping also hides the AI cursor instantly.</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="callout">
+            <strong>Tip:</strong> When Cowork or Code workspace tools are enabled alongside Screen Control, Vesper prefers fast CLI commands (like <code>winget</code> or PowerShell) for installing or launching apps instead of clicking through the Start menu.
+          </div>
+        </section>
+
+        <section class="doc-section" id="voice-whisper">
+          <h2>5. Real-Time Local Voice Dictation (Whisper.cpp)</h2>
+          <p>
+            On Windows Desktop, Vesper runs a local <strong>Whisper.cpp</strong> engine (<code>whisper-server.exe</code> + <code>ggml-tiny.bin</code>) kept warm in memory for near-instant, real-time streaming dictation:
+          </p>
+          <ul>
+            <li><strong>First use:</strong> Vesper automatically downloads the Windows Whisper.cpp binary and small <code>ggml-tiny.bin</code> model (~77 MB) into <code>%APPDATA%\vesper-desktop\whisper\</code>.</li>
+            <li><strong>Live waveform bar:</strong> Click the Mic icon to start dictating; words stream live into your prompt every ~850ms. Click <strong>&times;</strong> to cancel or <strong>&check;</strong> to finalize.</li>
+            <li><strong>Mic dropdown (&darr;):</strong> Test your microphone with the live input level meter, switch input devices, and choose your dictation language (<code>Auto</code>, English, Spanish, French, German, Hindi, Japanese, Chinese).</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="media-uploads">
+          <h2>6. Video Understanding &amp; FFmpeg Editing</h2>
+          <ul>
+            <li><strong>Images:</strong> Drag &amp; drop, paste (<code>Ctrl + V</code>), pick files, or capture a screenshot. Previews appear as rounded square tiles above your prompt.</li>
+            <li><strong>Native Video &amp; Contact Sheets:</strong> Google Gemini receives native video payloads (inline &le;16 MB, Gemini Files API up to 2 GB) and Qwen/NVIDIA Omni models receive <code>video_url</code>. Other vision models receive dynamically scaled <code>1&times;1</code>&ndash;<code>3&times;3</code> numbered (<code>#N M:SS</code>) contact sheets with automatic throttled segment batching for tight ITPM limits (such as Groq).</li>
+            <li><strong>Built-in FFmpeg Video Editor (<code>video_analyze</code>, <code>video_edit</code>):</strong> Auto-downloads <code>ffmpeg.exe</code> on first edit and uses GPU hardware encoding (NVENC/AMF/QSV) when available. Supports trims, jump-cuts, silence removal, <code>9:16</code>/<code>1:1</code>/<code>4:5</code>/<code>16:9</code> reframing (<code>crop</code> or <code>blur_pad</code>), speed, audio loudness normalization, color grading, WhisperCpp auto-captions, and MP4/WebM/GIF export &mdash; rendered directly as playable <strong>Video Artifacts</strong>.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="office-plugins">
+          <h2>6b. Microsoft Office &amp; Claude Plugins</h2>
+          <ul>
+            <li><strong>Microsoft Office (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>):</strong> Attach &amp; read Word, Excel, and PowerPoint files, or launch <strong>Docs</strong>, <strong>Slides</strong>, and <strong>Sheets</strong> from <em>Your library</em> to generate real Office files as clickable Artifacts with in-app previews and one-click <strong>Open in Word / Excel / PowerPoint</strong>. PowerPoint decks support 16:9 widescreen, themes, solid/gradient backgrounds, transitions, entrance animations, two-column layouts, tables, and speaker notes.</li>
+            <li><strong>Claude Plugins &amp; MCP Compatibility:</strong> Browse the <strong>Plugins</strong> page with live GitHub catalog discovery, install any GitHub or local Claude plugin folder, and auto-load <code>claude_desktop_config.json</code>, <code>.mcp.json</code> (with <code>${CLAUDE_PLUGIN_ROOT}</code>), <code>CLAUDE.md</code>, <code>skills/*/SKILL.md</code>, <code>/command</code> slash prompts, and <code>PreToolUse</code>/<code>PostToolUse</code> hooks.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="context-compaction">
+          <h2>6c. Context Compaction &amp; Cost Savings (<code>/compact</code>)</h2>
+          <p>
+            Long multi-turn conversations and heavy media attachments can quickly drive up API token costs. Vesper includes built-in automatic and on-demand context compaction:
+          </p>
+          <ul>
+            <li><strong>Automatic Context Compaction:</strong> Enabled by default (<em>Settings &rarr; Auto-compact context to save costs</em>). When a conversation grows large, Vesper automatically summarizes older turns into a compact prefix while preserving recent messages verbatim, and prunes old image/video payloads from earlier turns.</li>
+            <li><strong>Manual <code>/compact</code> Command:</strong> Type <code>/compact</code> in the composer at any time to immediately summarize and compress the active conversation history and view exact estimated token savings.</li>
+            <li><strong>Cached &amp; Resilient:</strong> Compaction caches the summarized prefix in memory for subsequent turns and falls back to extractive compaction if the model call times out.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="cowork-code">
+          <h2>7. Cowork &amp; Code Modes</h2>
+          <ul>
+            <li><strong>Phased Timeline:</strong> Each thinking + tool-call phase is grouped into one collapsible dropdown between assistant responses (<code>DropdownA &rarr; ResponseA &rarr; DropdownB &rarr; ResponseB</code>). Raw thoughts remain hidden behind <em>Thinking&hellip;</em> / <em>Thought for Xs</em>.</li>
+            <li><strong>Interactive Ask Cards (<code>ask_user</code>):</strong> When the assistant asks for clarification with multiple-choice options or custom input, selecting an answer collapses the prompt into a clean two-line summary card positioned directly above the assistant's follow-up response.</li>
+            <li><strong>Workspace Panel:</strong> Browse files, inspect Git diffs, and run approved commands inside your selected workspace folder.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="artifacts-library">
+          <h2>8. Artifacts, Your Library &amp; Projects</h2>
+          <ul>
+            <li><strong>Artifacts:</strong> Live side-by-side preview for HTML, React, SVG, Mermaid, Markdown, Code, Video, and Microsoft Office (<code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>) files.</li>
+            <li><strong>Your Library:</strong> Search (<code>Ctrl + F</code>), switch between unified <em>Recents</em>, <em>Artifacts</em> (with <em>Template</em> type filter), <em>Chats</em>, <em>Tasks</em>, and <em>Styles</em>, or click <strong>Docs / Slides / Sheets / Design</strong> to start a creation chat.</li>
+            <li><strong>Projects:</strong> Dedicated workspaces with custom system instructions, knowledge files, and grouped chats.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="shortcuts">
+          <h2>9. Shortcuts, Desktop Controls &amp; Wellbeing (v1.2.0)</h2>
+          <ul>
+            <li><strong>Desktop App Controls:</strong> Configure <em>Run on startup</em>, <em>Keep in system tray</em>, <em>Keep computer awake</em>, <em>Zoom level</em>, <em>Broadcast mode (Beta)</em>, and inspect/clear local disk usage under <em>Settings &rarr; Desktop app</em>.</li>
+            <li><strong>Appearance &amp; Accessibility:</strong> Customize <em>Interface font</em>, <em>Response font</em>, <em>Transcript width</em>, <em>Reduced motion</em>, <em>High contrast</em>, and <em>Scroll to bottom on send</em>.</li>
+            <li><strong>Wellbeing &amp; Notifications:</strong> Set periodic <em>Break reminders</em>, configure <em>Quiet hours</em> by day of week, view your usage <em>Reflect</em> report, and enable native OS push notifications for finished replies or waiting questions/approvals.</li>
+            <li><strong>Language Picker:</strong> Open <em>Language</em> from the profile menu for a searchable 3-column language selector.</li>
+          </ul>
+          <table>
+            <thead>
+              <tr><th>Action</th><th>Shortcut / Location</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Open Quick Entry</td><td><code>Alt + Space</code> (global, configurable)</td></tr>
+              <tr><td>New Chat</td><td><code>Ctrl + N</code></td></tr>
+              <tr><td>Search Library / Chats</td><td><code>Ctrl + Shift + K</code> / <code>Ctrl + K</code></td></tr>
+              <tr><td>Open Settings</td><td><code>Ctrl + ,</code></td></tr>
+              <tr><td>Keyboard Shortcuts &amp; Help</td><td><code>Ctrl + /</code></td></tr>
+              <tr><td>Start / Stop Dictation</td><td><code>Ctrl + D</code> (configurable)</td></tr>
+              <tr><td>System Tray Menu</td><td><strong>Show App</strong>, <strong>Reset Window Position</strong>, <strong>Open Quick Entry</strong>, <strong>BYOK plan</strong>, <strong>Restart Vesper</strong>, <strong>Exit</strong></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" id="storage">
+          <h2>10. Data Locations &amp; Privacy</h2>
+          <ul>
+            <li><strong>Windows App Data:</strong> <code>%APPDATA%\vesper-desktop\</code> (stores <code>vesper-data.json</code>, DPAPI-encrypted <code>vesper-secrets.json</code>, and <code>whisper\</code>).</li>
+            <li><strong>Persistence:</strong> Window position/size/maximized state, sidebar width, model selection, and composer toggles (Cowork, Web search, Screen control, Artifacts) persist across restarts.</li>
+            <li><strong>Session Naming:</strong> New chats are automatically named by your active model after the first reply.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="troubleshooting">
+          <h2>11. Troubleshooting &amp; FAQ</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Mic meter or dictation isn't picking up audio</h4>
+              <p>Open the Mic dropdown (&darr;), check the live input meter bar, and select the correct hardware microphone. Ensure Windows Microphone Privacy settings allow desktop apps.</p>
+            </div>
+            <div class="card">
+              <h4>Screen Control missed a button</h4>
+              <p>Ensure you are using a vision-capable model. Vesper automatically retries via UIA parent tree walking and returns an error if no target exists at those coordinates.</p>
+            </div>
+            <div class="card">
+              <h4>Resetting Whisper.cpp cache</h4>
+              <p>Delete <code>%APPDATA%\vesper-desktop\whisper\</code> and click the Mic button again to re-download a fresh binary and <code>ggml-tiny.bin</code> model.</p>
+            </div>
+            <div class="card">
+              <h4>Window opened off-screen</h4>
+              <p>Right-click the Vesper tray icon in the Windows taskbar and click <strong>Reset Window Position</strong>.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="cli-install">
+          <h2>12. Vesper Code CLI v1.2.1 — Installation (Windows)</h2>
+          <p>
+            <strong>Vesper Code CLI</strong> is a free and open-source terminal AI coding agent
+            licensed under the GNU GPL v3.0 or later, powered by Vesper Cowork. It ships as a single native executable and is used with the command
+            <code>vesper</code>. The CLI signs in with the same GitHub account as Vesper Desktop and loads
+            providers, models, preferences, and encrypted API keys from your account&mdash;not from the
+            desktop app's local files. It also checks providers for model list changes automatically.
+          </p>
+
+          <h3>Install with PowerShell (recommended)</h3>
+          <p>Open <strong>Windows PowerShell</strong> (or Windows Terminal) and run this one command:</p>
+          <div class="install-command">
+            <pre><code id="cliInstallSupport">irm https://zstudio-lab.github.io/Vesper/install.ps1 | iex</code></pre>
+            <button type="button" class="copy-btn" data-copy-target="cliInstallSupport">Copy</button>
+          </div>
+          <p>The installer script performs these steps:</p>
+          <ul>
+            <li>Downloads <code>vesper.exe</code> v1.2.1 from the official <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.2.1">Vesper Code CLI v1.2.1 release</a> on GitHub.</li>
+            <li>Verifies the SHA-256 checksum of the downloaded executable.</li>
+            <li>Installs it to <code>%LOCALAPPDATA%\Programs\Vesper Code\vesper.exe</code> &mdash; per-user, with no administrator rights required.</li>
+            <li>Adds <code>%LOCALAPPDATA%\Programs\Vesper Code</code> to your user <code>PATH</code> environment variable and updates the current PowerShell session so <code>vesper</code> works right away. New terminals pick it up automatically.</li>
+            <li>If a <code>vesper</code> process is already running, the script asks you to close it before replacing the executable.</li>
+          </ul>
+
+          <p>After installation, launch the CLI from any terminal:</p>
+          <pre><code>vesper</code></pre>
+          <p>
+            Check the installed version with <code>vesper --version</code> (prints <code>vesper-code 1.2.1</code>)
+            and see all options with <code>vesper --help</code>.
+          </p>
+
+          <h3>Package managers (npm / NuGet)</h3>
+          <p>
+            Vesper Code CLI is also published on npm as
+            <a href="https://www.npmjs.com/package/vesper-code-cli"><code>vesper-code-cli</code></a>
+            (Node.js 20+) and on NuGet as
+            <a href="https://www.nuget.org/packages/Vesper.Cli"><code>Vesper.Cli</code></a>
+            (.NET tool, Windows x64).
+          </p>
+          <div class="install-command">
+            <pre><code id="cliInstallNpmSupport">npm install -g vesper-code-cli</code></pre>
+            <button type="button" class="copy-btn" data-copy-target="cliInstallNpmSupport">Copy</button>
+          </div>
+          <div class="install-command">
+            <pre><code id="cliInstallNugetSupport">dotnet tool install --global Vesper.Cli</code></pre>
+            <button type="button" class="copy-btn" data-copy-target="cliInstallNugetSupport">Copy</button>
+          </div>
+
+          <h3>Manual installation</h3>
+          <ul>
+            <li>Download <code>vesper.exe</code> directly from the <a href="https://github.com/ZStudio-lab/Vesper/releases/download/cli-v1.2.1/vesper.exe">cli-v1.2.1 release asset</a> (~111 MB).</li>
+            <li>Place it in a folder that is on your user <code>PATH</code> (for example <code>%LOCALAPPDATA%\Programs\Vesper Code</code>). If you choose a different folder, add it to your user <code>PATH</code> environment variable, then open a new terminal and run <code>vesper</code>.</li>
+            <li>You can also re-run the PowerShell installer at any time to repair or update the installation; it replaces <code>vesper.exe</code> in place.</li>
+          </ul>
+
+          <div class="callout">
+            <strong>Requirements:</strong> 64-bit Windows 10 or Windows 11, PowerShell 5.1+ for the installer,
+            and an internet connection for GitHub sign-in, account sync, and model checks. Ollama
+            (<code>http://localhost:11434</code>) is optional and enables local models.
+          </div>
+          <div class="callout">
+            <strong>License notice:</strong> Vesper Code CLI is <strong>free and open-source
+            software</strong> licensed under the GNU General Public License v3.0 or later
+            (GPL-3.0-or-later). Copyright &copy; 2026 Vesper contributors. You may inspect, modify,
+            build, and redistribute it under the GPL terms. Source code and build scripts are in the
+            <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Vesper source tree</a>;
+            the full license text is in
+            <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">LICENSE</a>.
+            The software is provided <strong>WITHOUT ANY WARRANTY</strong>; see the license for details.
+          </div>
+        </section>
+
+        <section class="doc-section" id="cli-account">
+          <h2>12b. Sign In &amp; Account Sync (Vesper Code CLI)</h2>
+          <p>
+            Vesper Code CLI uses the same GitHub OAuth application as Vesper Desktop. On first launch, or
+            when you run <code>vesper login</code>, a browser window opens so you can authorize the CLI.
+            The OAuth callback is handled locally on <code>127.0.0.1:42813/callback</code> and the session
+            token is saved to <code>%USERPROFILE%\.vesper-code\auth.json</code>. The CLI requires a
+            signed-in account for both interactive and <code>-p</code> print mode.
+          </p>
+
+          <table>
+            <thead>
+              <tr><th>Command</th><th>What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>vesper login</code></td><td>Opens GitHub sign-in in your browser and saves the CLI session.</td></tr>
+              <tr><td><code>vesper whoami</code></td><td>Shows the signed-in GitHub account.</td></tr>
+              <tr><td><code>vesper logout</code></td><td>Signs out, removes the saved session, and clears cached account/model data.</td></tr>
+              <tr><td><code>/login</code>, <code>/logout</code></td><td>Sign in or out from inside the interactive CLI.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Providers and keys come from your account</h3>
+          <ul>
+            <li><strong>No GUI local files:</strong> The CLI does not read the desktop app's local <code>vesper-data.json</code> or <code>vesper-secrets.json</code>. Providers, preferences (<code>defaultProviderId</code>, <code>defaultModel</code>, <code>globalInstructions</code>), and encrypted API keys are fetched from your Vesper account's private GitHub Gist cloud sync (<code>vesper-cloud-sync.json</code>, description <code>Vesper Desktop Cloud Sync (Private)</code>).</li>
+            <li><strong>Encrypted API keys:</strong> The gist stores keys as an AES-256-GCM encrypted blob (<code>encryptedApiKeys</code>). The CLI derives the vault key from your GitHub account ID (<code>sha256("vesper-vault-v1:" + uid)</code>) and decrypts keys locally on your machine.</li>
+            <li><strong>Local overrides still win:</strong> Keys saved in <code>%USERPROFILE%\.vesper-code\keys.json</code> (via <code>/key &lt;provider&gt; &lt;key&gt;</code>) and provider environment variables (for example <code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>GEMINI_API_KEY</code>, <code>DEEPSEEK_API_KEY</code>, <code>NVIDIA_API_KEY</code>) take precedence over account keys.</li>
+            <li><strong>Sync cadence:</strong> The CLI syncs your account at startup and every 5 minutes, using conditional GitHub ETag requests to avoid unnecessary downloads. Live provider model checks run at startup, every 10 minutes, and on demand.</li>
+            <li><strong>Offline cache:</strong> The last synced account snapshot is cached in <code>%USERPROFILE%\.vesper-code\account-cache.json</code> (encrypted key blob only&mdash;no plaintext keys) and live model lists in <code>models-cache.json</code>. If the network or GitHub is unavailable, the CLI reports the error and continues with cached providers, or built-in defaults if no cache exists.</li>
+            <li><strong>No sync uploaded yet?</strong> If your account has no cloud-sync gist, the CLI reports <em>No provider sync found in your Vesper account yet</em> and uses cached/default providers. Sign in to a Vesper app with the same account and enable cloud sync to upload your providers.</li>
+          </ul>
+          <div class="callout">
+            <strong>Tip:</strong> Run <code>/status</code> in the CLI to see your provider source
+            (<code>Vesper account</code>, <code>Vesper account (cached)</code>, or <code>built-in defaults</code>)
+            and the last sync time.
+          </div>
+        </section>
+
+        <section class="doc-section" id="cli-models">
+          <h2>12c. Providers, Models &amp; Update Detection (Vesper Code CLI)</h2>
+          <p>
+            Vesper Code CLI combines the provider catalog from your Vesper account with live model lists
+            queried directly from provider APIs. On startup, every 10 minutes, and whenever you run
+            <code>/models refresh</code>, it checks each enabled provider that has a usable key (or does
+            not require a key, such as Ollama) and compares the result with the current catalog.
+          </p>
+          <ul>
+            <li><strong>Change notices:</strong> When models or providers are added or removed, the CLI posts a notice such as <em>Model updates detected</em> or <em>Providers updated from your Vesper account</em>, with per-provider added/removed lists.</li>
+            <li><strong>Account preference updates:</strong> Changes saved in Vesper Desktop (default provider/model, provider entries, added/removed models, custom providers) appear after the next account sync; key changes are decrypted automatically.</li>
+            <li><strong>Active selection reconciliation:</strong> If the active provider is removed, the CLI switches to your account default provider or the first usable provider. If the active model disappears, it switches to the account default model or the first available model, and tells you what changed.</li>
+            <li><strong>Live cache precedence:</strong> Live model lists fetched after the account snapshot's last update are kept; older live results never overwrite newer account edits.</li>
+          </ul>
+
+          <table>
+            <thead>
+              <tr><th>Command</th><th>What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/models</code></td><td>Lists providers and their model counts, flagging the active provider and providers without a key.</td></tr>
+              <tr><td><code>/models &lt;provider&gt;</code></td><td>Lists the models available for a specific provider (for example <code>/models ollama</code>).</td></tr>
+              <tr><td><code>/models refresh</code></td><td>Checks your Vesper account and all checkable provider APIs for provider and model changes right now.</td></tr>
+              <tr><td><code>/model</code></td><td>Opens the interactive model picker for the active provider.</td></tr>
+              <tr><td><code>/model list</code></td><td>Lists models in chat and reports any model changes found in the account's live list.</td></tr>
+              <tr><td><code>/model &lt;alias|name|id&gt;</code></td><td>Switches the active model, for example <code>/model sonnet</code> or a full model ID.</td></tr>
+              <tr><td><code>/provider</code></td><td>Lists account providers and shows which have keys configured.</td></tr>
+              <tr><td><code>/provider &lt;id&gt;</code></td><td>Switches the active provider, for example <code>/provider ollama</code> or a custom provider ID.</td></tr>
+              <tr><td><code>/key &lt;provider&gt; &lt;key&gt;</code></td><td>Saves a local API key override to <code>~/.vesper-code/keys.json</code>.</td></tr>
+              <tr><td><code>/status</code>, <code>/doctor</code></td><td>Shows account, sync source, active provider/model, and diagnostics.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            <strong>Why a provider was skipped:</strong> Providers without a key are listed as
+            <code>[no-key]</code> and are not polled. Perplexity is excluded from live model listing.
+            If a provider API check fails, the refresh summary reports how many providers could not be checked.
+          </div>
+        </section>
+
+        <section class="doc-section" id="cli-commands">
+          <h2>12d. Commands, Flags &amp; Terminal Usage (Vesper Code CLI)</h2>
+          <h3>Starting the CLI</h3>
+          <table>
+            <thead>
+              <tr><th>Command</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>vesper</code></td><td>Start the interactive terminal coding agent in the current folder.</td></tr>
+              <tr><td><code>vesper "prompt"</code> or <code>vesper -p "prompt"</code></td><td>Run a single prompt non-interactively and exit.</td></tr>
+              <tr><td><code>vesper -c</code></td><td>Continue the most recent session in this directory.</td></tr>
+              <tr><td><code>vesper -r [idOrName]</code></td><td>Resume a specific session by ID/name, or the latest session.</td></tr>
+              <tr><td><code>vesper --provider &lt;id&gt;</code></td><td>Override the provider (any provider synced to your Vesper account, including custom providers).</td></tr>
+              <tr><td><code>vesper --model &lt;aliasOrId&gt;</code></td><td>Override the model (<code>sonnet</code>, <code>opus</code>, <code>haiku</code>, or a full model ID).</td></tr>
+              <tr><td><code>vesper --permission-mode &lt;mode&gt;</code></td><td>Set tool approval mode: <code>ask</code>, <code>auto-edits</code>, <code>plan</code>, or <code>full-auto</code>.</td></tr>
+              <tr><td><code>vesper --output-format &lt;fmt&gt;</code></td><td>Print-mode output: <code>text</code>, <code>json</code>, or <code>stream-json</code>.</td></tr>
+              <tr><td><code>vesper --allowedTools &lt;tools&gt;</code> / <code>--disallowedTools &lt;tools&gt;</code></td><td>Comma-separated tool allow/deny lists.</td></tr>
+              <tr><td><code>vesper -y</code></td><td>Auto-approve all tool calls (dangerously skip permissions).</td></tr>
+              <tr><td><code>vesper login | logout | whoami</code></td><td>Manage the GitHub account session.</td></tr>
+              <tr><td><code>vesper --version</code> / <code>vesper --help</code></td><td>Show version (<code>vesper-code 1.2.1</code>) or full command help.</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Additional print-mode options include <code>--system-prompt</code>,
+            <code>--append-system-prompt</code>, and <code>-y</code> / <code>--dangerously-skip-permissions</code>.
+          </p>
+
+          <h3>Interactive slash commands</h3>
+          <p>
+            Type <code>/</code> to open command autocomplete. Available commands include:
+          </p>
+          <table>
+            <thead>
+              <tr><th>Area</th><th>Commands</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Account &amp; help</td><td><code>/login</code>, <code>/logout</code>, <code>/help</code>, <code>/status</code>, <code>/doctor</code>, <code>/debug</code></td></tr>
+              <tr><td>Models &amp; providers</td><td><code>/model</code>, <code>/models</code>, <code>/provider</code>, <code>/key</code>, <code>/effort</code>, <code>/plan</code></td></tr>
+              <tr><td>Session &amp; history</td><td><code>/resume</code>, <code>/branch</code>, <code>/fork</code>, <code>/rewind</code>, <code>/rename</code>, <code>/export</code>, <code>/compact</code>, <code>/clear</code>, <code>/exit</code></td></tr>
+              <tr><td>Code review &amp; tools</td><td><code>/diff</code>, <code>/review</code>, <code>/security-review</code>, <code>/init</code>, <code>/memory</code>, <code>/permissions</code>, <code>/mcp</code>, <code>/plugin</code>, <code>/reload-plugins</code></td></tr>
+              <tr><td>Usage &amp; context</td><td><code>/context</code>, <code>/cost</code>, <code>/stats</code>, <code>/btw</code></td></tr>
+              <tr><td>Background work</td><td><code>/background</code>, <code>/tasks</code>, <code>/batch</code>, <code>/loop</code></td></tr>
+            </tbody>
+          </table>
+
+          <h3>Terminal behavior &amp; data locations</h3>
+          <ul>
+            <li><strong>Main-screen UI:</strong> The CLI renders inline in your terminal's main screen buffer (no alternate screen), preserving scrollback. Output widths are clamped to the terminal width so frames do not wrap or create horizontal scrollbars.</li>
+            <li><strong>Mouse support:</strong> The mouse wheel scrolls only the chat viewport while the header, input, footer, and overlays stay fixed. Click or drag to select and copy text; a footer toast confirms the copy. SGR 1006 mouse reporting is enabled while the CLI runs and restored on exit.</li>
+            <li><strong>Data folder:</strong> Everything lives under <code>%USERPROFILE%\.vesper-code\</code>:
+              <ul>
+                <li><code>auth.json</code> &mdash; GitHub CLI session token.</li>
+                <li><code>config.json</code> &mdash; local CLI config (provider/model, permission mode, effort, trusted folders, tool lists, thinking settings).</li>
+                <li><code>keys.json</code> &mdash; local API key overrides saved with <code>/key</code>.</li>
+                <li><code>account-cache.json</code> &mdash; last synced account providers/preferences (encrypted key blob only).</li>
+                <li><code>models-cache.json</code> &mdash; latest live provider model lists.</li>
+                <li><code>sessions\</code> &mdash; saved CLI conversation history; <code>MEMORY.md</code> &mdash; user memory.</li>
+              </ul>
+            </li>
+            <li><strong>Desktop data is separate:</strong> Desktop app data remains in <code>%APPDATA%\vesper-desktop\</code>; CLI never reads those files.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="cli-troubleshooting">
+          <h2>12e. Vesper Code CLI Troubleshooting</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4><code>vesper</code> is not recognized</h4>
+              <p>
+                Close and reopen your terminal so it reloads your user <code>PATH</code>, then run
+                <code>vesper --version</code>. Verify that <code>%LOCALAPPDATA%\Programs\Vesper Code</code>
+                is listed in your user PATH and contains <code>vesper.exe</code>. Re-running the PowerShell
+                installer repairs the PATH entry and the executable.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Installer says Vesper is running</h4>
+              <p>
+                Close every open <code>vesper</code> terminal session (and any background CLI process) and
+                run the install command again. The installer replaces <code>vesper.exe</code> in place and
+                will not terminate your sessions.
+              </p>
+            </div>
+            <div class="card">
+              <h4>SmartScreen or antivirus warning</h4>
+              <p>
+                Vesper Code CLI is unsigned indie software: click <strong>More info</strong> &rarr;
+                <strong>Run anyway</strong> if Windows SmartScreen appears. The installer verifies the
+                release's SHA-256 checksum before installing so corrupted or tampered downloads are rejected.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Sign-in browser does not complete</h4>
+              <p>
+                Run <code>vesper login</code> again and finish GitHub authorization in the browser window
+                that opens. The callback uses <code>127.0.0.1:42813</code>; make sure no other process is
+                blocking that local port and that your browser can reach localhost. Use
+                <code>vesper whoami</code> to confirm the signed-in account.
+              </p>
+            </div>
+            <div class="card">
+              <h4>No providers synced / empty provider list</h4>
+              <p>
+                Confirm the CLI is signed in to the same GitHub account as Vesper Desktop
+                (<code>vesper whoami</code>). Open a Vesper app signed in to that account and enable GitHub
+                cloud sync so your providers upload to <code>vesper-cloud-sync.json</code>. Then run
+                <code>/models refresh</code>. If you are offline, the CLI falls back to
+                <code>account-cache.json</code> or built-in defaults; <code>/status</code> shows which
+                source is active.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Models did not update after adding or removing one</h4>
+              <p>
+                Run <code>/models refresh</code> in the interactive CLI. Only enabled providers with a
+                usable key (or no key requirement) are polled; providers without a key are marked
+                <code>[no-key]</code>. For Ollama, make sure the server is running at
+                <code>http://localhost:11434</code>. The summary reports providers that could not be
+                checked.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Wrong provider or model selected</h4>
+              <p>
+                Use <code>/provider</code> and <code>/model</code> to list and switch. If the account
+                default is wrong, update it in Vesper Desktop; the CLI applies preference changes on the
+                next account sync (within 5 minutes) or after <code>/models refresh</code>. A model that
+                disappears from your account or provider is replaced automatically with a notice.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Resetting CLI cache or config</h4>
+              <p>
+                To clear synced data, run <code>vesper logout</code> (also clears account and model caches)
+                or delete <code>account-cache.json</code> and <code>models-cache.json</code> under
+                <code>%USERPROFILE%\.vesper-code\</code>. Delete <code>keys.json</code> to remove local key
+                overrides. To update the CLI, re-run the PowerShell install command.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section" id="opensource">
+          <h2>13. Open Source &amp; GPL License</h2>
+          <div class="oss-showcase">
+            <div>
+              <div class="oss-badge-row">
+                <span class="oss-chip green">GPL-3.0-or-later</span>
+                <span class="oss-chip">Source + scripts only</span>
+                <span class="oss-chip">Windows &middot; Android &middot; CLI</span>
+                <span class="oss-chip">No secrets committed</span>
+              </div>
+              <h3>Built in the open. Free as in freedom.</h3>
+              <p>
+                Vesper Desktop (Windows), Vesper for Android, and Vesper Code CLI are <strong>free and
+                open-source software</strong> licensed under the <strong>GNU General Public License
+                v3.0 or later (GPL-3.0-or-later)</strong>. You are free to inspect, study, modify, build,
+                and redistribute the software under the terms of the license.
+              </p>
+            </div>
+            <div class="oss-showcase-actions">
+              <a class="btn btn-oss" href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Browse source on GitHub</a>
+              <a class="btn" href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">Read GPL v3 license</a>
+              <a class="btn" href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md">Build-from-source guide</a>
+              <a class="btn" href="https://github.com/ZStudio-lab/Vesper/releases">Download releases</a>
+            </div>
+          </div>
+
+          <div class="oss-two-col">
+            <div class="oss-list-card">
+              <h3>What is included</h3>
+              <ul>
+                <li><strong>Windows Desktop:</strong> Electron main process, AI providers, tools/MCP integration, sync services, React UI, styles, and build configuration.</li>
+                <li><strong>Android:</strong> Kotlin + Jetpack Compose app source, resources, Gradle build scripts, and wrapper scripts.</li>
+                <li><strong>Vesper Code CLI:</strong> TypeScript/Ink source, Bun build script, package metadata, and build configuration.</li>
+                <li><strong>Installer scripts:</strong> Windows web-bootstrap installer source and NSIS hook script.</li>
+                <li><strong>Documentation and assets:</strong> README, license, icons, and static assets needed to build.</li>
+              </ul>
+            </div>
+            <div class="oss-list-card">
+              <h3>What is not included</h3>
+              <p>
+                The open-source tree is intentionally limited to <strong>source code and scripts</strong>.
+                For security and repository hygiene the following are not committed:
+              </p>
+              <ul>
+                <li>Built binaries and release artifacts (<code>.exe</code>, <code>.apk</code>, <code>dist/</code>, <code>dist-electron/</code>, <code>release/</code>).</li>
+                <li>Installed dependencies (<code>node_modules/</code>, <code>.gradle/</code>, <code>app/build/</code>).</li>
+                <li>Signing keys and credentials: Android keystores (<code>*.jks</code>), signing passwords, certificate signing requests, and GitHub OAuth client secrets.</li>
+                <li>Local machine configuration such as <code>android/local.properties</code> and <code>.env</code> files.</li>
+                <li>The private <code>Something</code> folder and local <code>.backup</code> snapshots.</li>
+                <li>Personal chat data, API keys, and account caches created by the apps at runtime.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Build from source (summary)</h3>
+          <div class="oss-terminal">
+            <div class="oss-terminal-bar">
+              <span class="oss-terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>~/vesper &mdash; build from source</span>
+              <button type="button" class="copy-btn" data-copy-target="ossBuildCmdSupport">Copy</button>
+            </div>
+            <pre><code id="ossBuildCmdSupport"># Clone the repository
+git clone https://github.com/ZStudio-lab/Vesper.git
+cd Vesper/source
+
+# Windows desktop
+npm ci
+npm run build
+npm run package:win
+
+# Vesper Code CLI
+cd "Vesper Code"
+npm ci
+npm run build
+npm run build:exe
+
+# Android
+cd ../android
+./gradlew assembleRelease</code></pre>
+          </div>
+          <p>
+            Full prerequisites, OAuth environment variables, Android signing instructions, and
+            installer build steps are documented in
+            <a href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md"><code>source/README.md</code></a>.
+          </p>
+
+          <h3>License summary</h3>
+          <p>
+            This program is free software: you can redistribute it and/or modify it under the terms of
+            the GNU General Public License as published by the Free Software Foundation, either version
+            3 of the License, or (at your option) any later version. This program is distributed in the
+            hope that it will be useful, but <strong>WITHOUT ANY WARRANTY</strong>; without even the
+            implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+            <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">GNU General Public License</a>
+            for the full terms. Third-party dependencies remain under their own respective licenses.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="oss-footer">
+      <div><strong>Vesper</strong> is free &amp; open-source software under GNU GPL v3.0 or later. Built in the open, provided without warranty.</div>
+      <div class="oss-footer-links">
+        <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Source Code</a>
+        <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">GPL v3 License</a>
+        <a href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md">Build Guide</a>
+        <a href="https://zstudio-lab.github.io/Vesper/">Main Site</a>
+      </div>
+    </footer>
+
+    <script>
+      const searchInput = document.getElementById('docSearch');
+      const sections = Array.from(document.querySelectorAll('section.doc-section'));
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        sections.forEach((sec) => {
+          sec.style.display = !q || sec.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      };
+
+      document.querySelectorAll('[data-copy-target]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const target = document.getElementById(button.getAttribute('data-copy-target') || '');
+          if (!target) return;
+          const text = (target.textContent || '').trim();
+          if (!text) return;
+          const original = button.textContent;
+          try {
+            await copyText(text);
+            button.textContent = 'Copied!';
+            button.classList.add('copied');
+            setTimeout(() => {
+              button.textContent = original;
+              button.classList.remove('copied');
+            }, 1800);
+          } catch {
+            button.textContent = 'Copy failed';
+            setTimeout(() => {
+              button.textContent = original;
+            }, 1800);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
