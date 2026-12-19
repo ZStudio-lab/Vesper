@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Vesper.Cli</AssemblyName>
+    <RootNamespace>Vesper.Cli</RootNamespace>
+    <RollForward>Major</RollForward>
+
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>vesper</ToolCommandName>
+    <PackageId>Vesper.Cli</PackageId>
+    <Version>1.2.1</Version>
+    <Authors>Zerith Studio Lab</Authors>
+    <Company>ZStudio-lab</Company>
+    <Description>Vesper Code CLI - terminal AI coding agent powered by Vesper Cowork. Windows x64 self-contained Vesper executable wrapper.</Description>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <PackageProjectUrl>https://zstudio-lab.github.io/Vesper/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ZStudio-lab/Vesper.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>vesper;vesper-code;ai;coding-agent;terminal;cli</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="icon.png" Pack="true" PackagePath="\" />
+    <None Include="$(VesperExePath)" Pack="true" PackagePath="tools/net8.0/any/vesper.exe" Condition="'$(VesperExePath)' != ''" />
+  </ItemGroup>
+
+</Project>

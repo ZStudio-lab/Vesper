@@ -1,8 +1,8 @@
 {
-  "name": "vesper-code",
+  "name": "vesper-code-cli",
   "version": "1.2.1",
   "license": "GPL-3.0-or-later",
-  "description": "Vesper Code - Terminal AI coding agent powered by Vesper Cowork",
+  "description": "Vesper Code - terminal AI coding agent powered by Vesper Cowork",
   "main": "dist/vesper.mjs",
   "bin": {
     "vesper": "dist/vesper.mjs"
@@ -11,17 +11,49 @@
     "build": "tsc --noEmit && node build.mjs",
     "build:exe": "bun build-exe.mjs",
     "dev": "tsx src/cli.tsx",
-    "start": "node dist/vesper.mjs"
+    "start": "node dist/vesper.mjs",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "chalk": "^5.4.1",
     "ink": "^5.1.0",
-    "react": "^18.3.1"
+    "react": "^18.3.1",
+    "uuid": "^11.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.3",
     "@types/react": "^18.3.18",
     "tsx": "^4.19.3",
     "typescript": "^5.8.3"
+  },
+  "homepage": "https://zstudio-lab.github.io/Vesper/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZStudio-lab/Vesper.git",
+    "directory": "source/Vesper Code"
+  },
+  "bugs": {
+    "url": "https://github.com/ZStudio-lab/Vesper/issues"
+  },
+  "keywords": [
+    "vesper",
+    "vesper-code",
+    "ai",
+    "coding-agent",
+    "terminal",
+    "cli",
+    "ink",
+    "cowork"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist/vesper.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
