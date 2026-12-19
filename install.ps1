@@ -156,7 +156,7 @@ public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, UIntPtr wP
     Write-Host "  Done! Type 'vesper' to start." -ForegroundColor Green
     Write-Host '  On first launch, sign in with GitHub to sync providers, models, and keys'
     Write-Host '  from your Vesper account.'
-    Write-Host '  Docs: https://zstudio-lab.github.io/Vesper-Support/#cli-install'
+    Write-Host '  Docs: https://zstudio-lab.github.io/Vesper/support/#cli-install'
     Write-Host ''
 } catch {
     Write-Host ''

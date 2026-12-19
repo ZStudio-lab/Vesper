@@ -677,7 +677,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <button
                     onClick={() => {
                       setProfileOpen(false);
-                      void window.vesper.openExternal('https://zstudio-lab.github.io/Vesper-Support/');
+                      void window.vesper.openExternal('https://zstudio-lab.github.io/Vesper/support/');
                     }}
                     className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-primary)]"
                   >

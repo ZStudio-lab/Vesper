@@ -23,7 +23,7 @@ vesper
 Package page: https://www.nuget.org/packages/Vesper.Cli — this is a lightweight .NET tool wrapper around the self-contained Windows x64 `vesper.exe` executable. Requires Windows 10/11 x64 and the .NET 8 runtime (or newer).
 
 For the direct PowerShell installer see
-[Vesper Code CLI install](https://zstudio-lab.github.io/Vesper-Support/#cli-install).
+[Vesper Code CLI install](https://zstudio-lab.github.io/Vesper/support/#cli-install).
 For Node.js on other platforms use `npm install -g vesper-code-cli`
 (https://www.npmjs.com/package/vesper-code-cli).
 
@@ -38,7 +38,7 @@ For Node.js on other platforms use `npm install -g vesper-code-cli`
 ## Links
 
 - [Website](https://zstudio-lab.github.io/Vesper/)
-- [Documentation](https://zstudio-lab.github.io/Vesper-Support/#cli-install)
+- [Documentation](https://zstudio-lab.github.io/Vesper/support/#cli-install)
 - [Source code](https://github.com/ZStudio-lab/Vesper/tree/main/source/Vesper%20Code)
 - [Releases](https://github.com/ZStudio-lab/Vesper/releases)
 

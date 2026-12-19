@@ -11,6 +11,14 @@
     <link rel="icon" type="image/svg+xml" href="./vesper-icon.svg" />
     <link rel="icon" href="./favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="canonical" href="https://zstudio-lab.github.io/Vesper/support/" />
+    <meta name="theme-color" content="#08090b" />
+    <meta property="og:title" content="Vesper Support &amp; Setup Guide — Official Documentation" />
+    <meta property="og:description" content="Setup, configuration, CLI installation, and troubleshooting for Vesper Desktop, Vesper for Android, and Vesper Code CLI. Free and open source under GNU GPL v3.0 or later." />
+    <meta property="og:image" content="https://zstudio-lab.github.io/Vesper/og-image.png" />
+    <meta property="og:url" content="https://zstudio-lab.github.io/Vesper/support/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,7 +42,7 @@
           <div class="search-box">
             <input type="search" id="docSearch" placeholder="Search docs..." aria-label="Search docs" />
           </div>
-          <a href="https://zstudio-lab.github.io/Vesper/" class="btn">Main site &rarr;</a>
+          <a href="../index.html" class="btn">Main site &rarr;</a>
           <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source" class="btn btn-oss">Source</a>
           <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.5" class="btn btn-primary">Download v1.2.5</a>
         </div>
@@ -77,6 +85,13 @@
       </aside>
 
       <main>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Vesper</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Documentation</span>
+          <span class="breadcrumb-ver">v1.2.5</span>
+        </nav>
+
         <div class="hero">
           <div class="oss-hero-badge"><span class="oss-dot"></span> Free &amp; open-source software &middot; GNU GPL v3.0 or later</div>
           <h1>Vesper <span>docs</span></h1>
@@ -712,9 +727,13 @@ cd ../android
         <a href="https://github.com/ZStudio-lab/Vesper/tree/main/source">Source Code</a>
         <a href="https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE">GPL v3 License</a>
         <a href="https://github.com/ZStudio-lab/Vesper/blob/main/source/README.md">Build Guide</a>
-        <a href="https://zstudio-lab.github.io/Vesper/">Main Site</a>
+        <a href="../index.html">Main Site</a>
       </div>
     </footer>
+
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+      <span aria-hidden="true">&uarr;</span>
+    </button>
 
     <script>
       const searchInput = document.getElementById('docSearch');
@@ -764,6 +783,51 @@ cd ../android
             }, 1800);
           }
         });
+      });
+
+      // Highlight the current section in the sidebar
+      const navLinks = Array.from(document.querySelectorAll('.sidebar .sb-link'));
+      const visibleSections = sections.map((sec) => ({
+        id: sec.id,
+        el: sec,
+      }));
+      const markActive = () => {
+        let currentId = visibleSections[0]?.id || '';
+        for (const item of visibleSections) {
+          const rect = item.el.getBoundingClientRect();
+          if (rect.top <= 140) currentId = item.id;
+        }
+        navLinks.forEach((link) => {
+          const isActive = link.getAttribute('href') === `#${currentId}`;
+          link.classList.toggle('active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      let ticking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            markActive();
+            ticking = false;
+          });
+        },
+        { passive: true }
+      );
+      markActive();
+
+      // Back to top
+      const backToTop = document.getElementById('backToTop');
+      const toggleBackToTop = () => {
+        backToTop.classList.toggle('visible', window.scrollY > 600);
+      };
+      window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      toggleBackToTop();
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     </script>
   </body>

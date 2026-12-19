@@ -22,7 +22,7 @@
 <p align="center">
   <a href="https://zstudio-lab.github.io/Vesper/"><strong>Website</strong></a> &nbsp;·&nbsp;
   <a href="https://zstudio-lab.github.io/Vesper/download.html"><strong>Download</strong></a> &nbsp;·&nbsp;
-  <a href="https://zstudio-lab.github.io/Vesper-Support/"><strong>Support &amp; Docs</strong></a> &nbsp;·&nbsp;
+  <a href="https://zstudio-lab.github.io/Vesper/support/"><strong>Support &amp; Docs</strong></a> &nbsp;·&nbsp;
   <a href="source/"><strong>Source</strong></a> &nbsp;·&nbsp;
   <a href="branding/README.md"><strong>Brand assets</strong></a>
 </p>
@@ -115,6 +115,8 @@ The repository contains the website plus the complete open-source tree under [`s
 | [`source/installer-dotnet/`](source/installer-dotnet/) | Windows web-bootstrap installer (C# WinForms) |
 | [`branding/`](branding/) | Official Vesper wing logo, app icons, and social preview |
 | [`install.ps1`](install.ps1) | Vesper Code CLI PowerShell installer |
+| [`index.html`](index.html) · [`download.html`](download.html) | Official website and download pages (GitHub Pages) |
+| [`support/`](support/) | Setup guide and documentation (formerly Vesper-Support) |
 
 The open-source tree contains **source code and build scripts only**. Release binaries, signing keys/keystores, OAuth client secrets, local build outputs, and private folders are intentionally excluded.
 

@@ -44,7 +44,7 @@ Requires **Node.js 20+**. For the standalone Windows executable (no Node.js requ
 ## Links
 
 - [Website](https://zstudio-lab.github.io/Vesper/)
-- [Documentation](https://zstudio-lab.github.io/Vesper-Support/#cli-install)
+- [Documentation](https://zstudio-lab.github.io/Vesper/support/#cli-install)
 - [Source code](https://github.com/ZStudio-lab/Vesper/tree/main/source/Vesper%20Code)
 - [Releases](https://github.com/ZStudio-lab/Vesper/releases)
 

@@ -96,7 +96,7 @@ const CREDITS: Array<{
 const CREDITS_NOTE: Array<{ label: string; url: string }> = [
   { label: 'GitHub', url: 'https://github.com/ZStudio-lab/Vesper' },
   { label: 'Source code', url: 'https://github.com/ZStudio-lab/Vesper/tree/main/source' },
-  { label: 'Documentation', url: 'https://zstudio-lab.github.io/Vesper-Support/' },
+  { label: 'Documentation', url: 'https://zstudio-lab.github.io/Vesper/support/' },
 ];
 
 export const VesperAbout: React.FC<VesperAboutProps> = ({ appVersion }) => {
