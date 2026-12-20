@@ -45,8 +45,7 @@ export const ArtifactsGallery: React.FC<ArtifactsGalleryProps> = ({
     <div className="h-full overflow-y-auto px-8 py-8 max-w-5xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <div className="v-eyebrow mb-2">Workspace</div>
-          <h1 className="font-display text-[28px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
+          <h1 className="font-display text-[26px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
             Artifacts
           </h1>
           <p className="text-[13px] text-[var(--text-secondary)] mt-2">

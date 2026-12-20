@@ -1919,8 +1919,7 @@ export const App: React.FC = () => {
             {activeNav === 'chat' ? (
               activeConversation ? (
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="v-eyebrow hidden md:inline shrink-0">Thread</span>
-                  <span className="text-[13.5px] font-medium text-[var(--text-primary)] truncate max-w-[300px]">
+                  <span className="text-[13px] font-medium text-[var(--text-primary)] truncate max-w-[320px]">
                     {activeConversation.title}
                   </span>
                   {!incognitoMode && (
@@ -1945,15 +1944,13 @@ export const App: React.FC = () => {
                 </div>
               ) : (
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="v-eyebrow">New thread</span>
+                  <span className="text-[13px] font-medium text-[var(--text-secondary)]">New chat</span>
                   {incognitoMode && <span className="v-chip">Incognito</span>}
                 </div>
               )
             ) : (
               <div className="flex items-center gap-2 min-w-0">
-                <span className="v-eyebrow truncate">
-                  Workspace
-                  <span className="mx-1.5 text-[var(--text-faint)]">/</span>
+                <span className="text-[13px] font-medium text-[var(--text-secondary)] truncate">
                   {activeNav === 'projects'
                     ? ui.projects
                     : activeNav === 'library'
@@ -2139,47 +2136,39 @@ export const App: React.FC = () => {
           />
         ) : activeNav === 'explore' ? (
           <div className="h-full overflow-y-auto">
-            <div className="relative px-8 py-10 max-w-4xl mx-auto">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-56 v-grid-bg opacity-70" />
-              <div className="relative">
-                <div className="flex items-center justify-between gap-3 mb-2">
-                  <span className="v-eyebrow">Explore</span>
-                  <span className="v-chip">Beta</span>
-                </div>
-                <h1 className="font-display text-[30px] font-semibold text-[var(--text-primary)] mb-2">
-                  Start from a workflow
-                </h1>
-                <p className="text-[13.5px] text-[var(--text-secondary)] mb-8 max-w-xl">
-                  Jump-start chats with curated prompts built for Artifacts, Cowork, and rich Markdown.
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {EXPLORE_TEMPLATES.map((tpl, idx) => (
-                    <button
-                      key={tpl.title}
-                      onClick={() => {
-                        if (tpl.title.includes('Cowork')) setCoworkMode(true);
-                        navigateTo('chat', null);
-                        setDraftOverride(tpl.prompt);
-                      }}
-                      className="group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] p-5 transition-colors"
-                    >
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="font-mono text-[10.5px] tracking-[0.1em] text-[var(--text-faint)]">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center text-[var(--text-muted)] group-hover:text-[var(--accent)] group-hover:border-[var(--accent)]/40 transition-colors">
-                          <Sparkles className="w-3.5 h-3.5" />
-                        </span>
+            <div className="px-8 py-8 max-w-4xl mx-auto">
+              <h1 className="font-display text-[26px] font-semibold text-[var(--text-primary)] mb-1.5">
+                Start from a workflow
+              </h1>
+              <p className="text-[13px] text-[var(--text-secondary)] mb-7 max-w-xl">
+                Jump-start chats with curated prompts built for Artifacts, Cowork, and rich Markdown.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {EXPLORE_TEMPLATES.map((tpl) => (
+                  <button
+                    key={tpl.title}
+                    onClick={() => {
+                      if (tpl.title.includes('Cowork')) setCoworkMode(true);
+                      navigateTo('chat', null);
+                      setDraftOverride(tpl.prompt);
+                    }}
+                    className="group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]/40 p-4 transition-colors"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--accent-soft)] flex items-center justify-center text-[var(--accent)] shrink-0">
+                        <Sparkles className="w-3.5 h-3.5" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-[14px] font-semibold text-[var(--text-primary)] mb-1">
+                          {tpl.title}
+                        </div>
+                        <div className="text-[12.5px] leading-relaxed text-[var(--text-secondary)]">
+                          {tpl.desc}
+                        </div>
                       </div>
-                      <div className="text-[15px] font-semibold text-[var(--text-primary)] mb-1.5">
-                        {tpl.title}
-                      </div>
-                      <div className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                        {tpl.desc}
-                      </div>
-                    </button>
-                  ))}
-                </div>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
@@ -2190,13 +2179,12 @@ export const App: React.FC = () => {
                 {!activeConversation ? (
                   <div className="relative flex-1 flex flex-col items-center overflow-y-auto">
                     <div className="pointer-events-none absolute inset-0 v-home-glow" />
-                    <div className="pointer-events-none absolute inset-0 v-grid-bg" />
                     <div className="relative w-full flex-1 flex flex-col items-center px-6 pb-12">
                       {/* Status strip */}
-                      <div className="w-full max-w-[820px] flex items-center justify-between gap-3 pt-4 pb-1">
+                      <div className="w-full max-w-[820px] flex items-center justify-end gap-4 pt-4 pb-1 text-[11.5px] text-[var(--text-muted)]">
                         <button
                           onClick={() => setSettingsTab('providers')}
-                          className="v-chip !py-1 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
+                          className="flex items-center gap-1.5 hover:text-[var(--text-primary)] transition-colors"
                           title="Manage BYOK provider keys"
                         >
                           <span
@@ -2204,14 +2192,16 @@ export const App: React.FC = () => {
                               readyProvidersCount > 0 ? 'bg-[var(--success)]' : 'bg-[var(--warning)]'
                             }`}
                           />
-                          <span>BYOK · {readyProvidersCount} ready</span>
-                          <span className="text-[var(--text-faint)]">/</span>
+                          <span>
+                            {readyProvidersCount} provider{readyProvidersCount === 1 ? '' : 's'} ready
+                          </span>
+                          <span className="text-[var(--text-faint)]">·</span>
                           <span className="text-[var(--accent)]">Manage keys</span>
                         </button>
                         {mcpStates.some((s) => s.status === 'connected') && (
                           <button
                             onClick={() => setSettingsTab('mcp')}
-                            className="v-chip !py-1 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
+                            className="flex items-center gap-1.5 hover:text-[var(--text-primary)] transition-colors"
                             title="Connected MCP plugins"
                           >
                             <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
@@ -2224,20 +2214,18 @@ export const App: React.FC = () => {
 
                       <div className="flex-1 w-full flex flex-col items-center justify-center pb-14 pt-4">
                         {/* Hero */}
-                        <div className="mb-7 flex flex-col items-center text-center">
-                          <div className="mb-4 w-14 h-14 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-elevated)] shadow-[var(--shadow-panel)] flex items-center justify-center">
-                            <VesperMark size={30} />
-                          </div>
-                          <div className="v-eyebrow mb-3">
-                            {incognitoMode
-                              ? 'Incognito session'
-                              : workspaceMode === 'code'
-                                ? 'Code workspace'
-                                : coworkMode
-                                  ? 'Cowork workspace'
-                                  : 'Vesper console'}
-                          </div>
-                          <h1 className="font-display text-[30px] sm:text-[34px] leading-[1.1] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+                        <div className="mb-6 flex flex-col items-center text-center">
+                          <VesperMark size={40} className="mb-4" />
+                          {(incognitoMode || workspaceMode === 'code' || coworkMode) && (
+                            <div className="v-eyebrow mb-2.5">
+                              {incognitoMode
+                                ? 'Incognito session'
+                                : workspaceMode === 'code'
+                                  ? 'Code workspace'
+                                  : 'Cowork workspace'}
+                            </div>
+                          )}
+                          <h1 className="font-display text-[28px] sm:text-[32px] leading-[1.12] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
                             {incognitoMode
                               ? 'Incognito thoughts'
                               : workspaceMode === 'code'
@@ -2322,7 +2310,7 @@ export const App: React.FC = () => {
                       {/* Quick actions / starters */}
                       {workspaceMode === 'code' ? (
                         <div className="mt-6 w-full max-w-[680px] flex flex-col items-center gap-2.5">
-                          <span className="v-eyebrow v-eyebrow-xs">Code actions</span>
+                          <span className="text-[12px] text-[var(--text-muted)]">Code actions</span>
                           <div className="flex flex-wrap items-center justify-center gap-2">
                             {[
                               {
@@ -2357,11 +2345,9 @@ export const App: React.FC = () => {
                                 <button
                                   key={item.label}
                                   onClick={item.action}
-                                  className="group flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 hover:bg-[var(--bg-hover)] hover:border-[var(--border-default)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                                 >
-                                  <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center shrink-0">
-                                    <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
-                                  </span>
+                                  <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
                                   <span>{item.label}</span>
                                 </button>
                               );
@@ -2370,7 +2356,7 @@ export const App: React.FC = () => {
                         </div>
                       ) : coworkMode ? (
                         <div className="mt-6 w-full max-w-[680px] flex flex-col items-center gap-2.5">
-                          <span className="v-eyebrow v-eyebrow-xs">Cowork actions</span>
+                          <span className="text-[12px] text-[var(--text-muted)]">Cowork actions</span>
                           <div className="flex flex-wrap items-center justify-center gap-2">
                             {[
                               {
@@ -2399,11 +2385,9 @@ export const App: React.FC = () => {
                                 <button
                                   key={item.label}
                                   onClick={item.action}
-                                  className="group flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 hover:bg-[var(--bg-hover)] hover:border-[var(--border-default)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                                 >
-                                  <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center shrink-0">
-                                    <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
-                                  </span>
+                                  <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
                                   <span>{item.label}</span>
                                 </button>
                               );
@@ -2412,7 +2396,6 @@ export const App: React.FC = () => {
                         </div>
                       ) : !openChipId ? (
                         <div className="mt-6 w-full max-w-[680px] flex flex-col items-center gap-2.5">
-                          <span className="v-eyebrow v-eyebrow-xs">Quick start</span>
                           <div className="flex flex-wrap items-center justify-center gap-2">
                             {HOME_CHIPS.map((chip) => {
                               const Icon = chip.icon;
@@ -2430,11 +2413,9 @@ export const App: React.FC = () => {
                                 <button
                                   key={chip.id}
                                   onClick={() => setOpenChipId(chip.id)}
-                                  className="group flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 hover:bg-[var(--bg-hover)] hover:border-[var(--border-default)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
                                 >
-                                  <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center shrink-0">
-                                    <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
-                                  </span>
+                                  <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
                                   <span>{label}</span>
                                 </button>
                               );
@@ -2448,12 +2429,10 @@ export const App: React.FC = () => {
                           const ChipIcon = activeChip.icon;
                           return (
                             <div className="mt-5 w-full max-w-[660px] v-panel overflow-hidden">
-                              <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-subtle)]">
-                                <span className="flex items-center gap-2.5">
-                                  <span className="w-6 h-6 rounded-md bg-[var(--accent-soft)] flex items-center justify-center">
-                                    <ChipIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
-                                  </span>
-                                  <span className="v-eyebrow text-[var(--text-secondary)]">
+                              <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border-subtle)]">
+                                <span className="flex items-center gap-2">
+                                  <ChipIcon className="w-4 h-4 text-[var(--accent)]" />
+                                  <span className="text-[13px] font-medium text-[var(--text-primary)]">
                                     {activeChip.label} prompts
                                   </span>
                                 </span>
@@ -2466,18 +2445,15 @@ export const App: React.FC = () => {
                                 </button>
                               </div>
                               <div className="p-1.5">
-                                {activeChip.suggestions.map((suggestion, idx) => (
+                                {activeChip.suggestions.map((suggestion) => (
                                   <button
                                     key={suggestion}
                                     onClick={() => {
                                       setDraftOverride(suggestion);
                                       setOpenChipId(null);
                                     }}
-                                    className="group w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left hover:bg-[var(--bg-hover)] transition-colors"
+                                    className="group w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left hover:bg-[var(--bg-hover)] transition-colors"
                                   >
-                                    <span className="font-mono text-[10px] text-[var(--text-faint)] w-5 shrink-0">
-                                      {String(idx + 1).padStart(2, '0')}
-                                    </span>
                                     <span className="flex-1 text-[13px] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
                                       {suggestion}
                                     </span>

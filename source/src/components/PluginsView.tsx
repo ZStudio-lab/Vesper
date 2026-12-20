@@ -353,13 +353,10 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
 
   return (
     <div className="w-full h-full flex flex-col overflow-y-auto px-8 py-8 max-w-5xl mx-auto">
-      <div className="flex items-end justify-between mb-6 shrink-0">
-        <div>
-          <div className="v-eyebrow mb-2">Extensions</div>
-          <h1 className="font-display text-[28px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
-            Plugins
-          </h1>
-        </div>
+      <div className="flex items-center justify-between mb-5 shrink-0">
+        <h1 className="font-display text-[26px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
+          Plugins
+        </h1>
       </div>
 
       {/* Search + Filter + Add */}

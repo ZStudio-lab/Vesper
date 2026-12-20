@@ -536,22 +536,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
               >
                 <Menu className="w-4 h-4" />
               </button>
-              <button
-                onClick={onGoBack}
-                disabled={!canGoBack}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors"
-                title="Back"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={onGoForward}
-                disabled={!canGoForward}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors"
-                title="Forward"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+              {(canGoBack || canGoForward) && (
+                <>
+                  <button
+                    onClick={onGoBack}
+                    disabled={!canGoBack}
+                    className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors"
+                    title="Back"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={onGoForward}
+                    disabled={!canGoForward}
+                    className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors"
+                    title="Forward"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
               <button
                 onClick={onToggleCollapse}
                 className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
@@ -585,8 +589,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   chatsExpanded ? '' : '-rotate-90'
                 }`}
               />
-              <span className="v-eyebrow text-[var(--text-secondary)]">{ui.chatsAndTasks}</span>
-              <span className="font-mono text-[10px] text-[var(--text-faint)]">
+              <span className="text-[12px] font-medium text-[var(--text-secondary)]">
+                {ui.chatsAndTasks}
+              </span>
+              <span className="text-[11px] text-[var(--text-faint)] tabular-nums">
                 {visibleChats.length}
               </span>
             </button>
@@ -626,7 +632,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     {visibleChats.length > 12 && (
                       <button
                         onClick={() => setShowAllChats((v) => !v)}
-                        className="w-full text-left px-2.5 py-2 text-[11.5px] font-mono uppercase tracking-[0.08em] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+                        className="w-full text-left px-2.5 py-2 text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
                       >
                         {showAllChats ? ui.showLess : `${ui.viewAll} (${visibleChats.length})`}
                       </button>
@@ -638,10 +644,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Status footer */}
-          <div className="px-3 py-2.5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+          <div className="px-3 py-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
             <button
               onClick={() => onOpenSettings('providers')}
-              className="flex items-center gap-1.5 rounded-md px-1 py-0.5 hover:bg-[var(--bg-hover)] transition-colors min-w-0"
+              className="flex items-center gap-1.5 rounded-md px-1 py-0.5 hover:text-[var(--text-primary)] transition-colors min-w-0"
               title="Manage BYOK providers"
             >
               <span
@@ -649,16 +655,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   configuredCount > 0 ? 'bg-[var(--success)]' : 'bg-[var(--text-faint)]'
                 }`}
               />
-              <span className="v-eyebrow v-eyebrow-xs truncate">BYOK {configuredCount}</span>
+              <span className="truncate">
+                {configuredCount} key{configuredCount === 1 ? '' : 's'} active
+              </span>
             </button>
-            <button
-              onClick={() => onOpenSettings('mcp')}
-              className="flex items-center gap-1.5 rounded-md px-1 py-0.5 hover:bg-[var(--bg-hover)] transition-colors shrink-0"
-              title={`${connectedMcpCount} active MCP server${connectedMcpCount === 1 ? '' : 's'}`}
-            >
-              <Monitor className="w-3 h-3 text-[var(--text-muted)]" />
-              <span className="v-eyebrow v-eyebrow-xs">MCP {connectedMcpCount}</span>
-            </button>
+            {connectedMcpCount > 0 && (
+              <button
+                onClick={() => onOpenSettings('mcp')}
+                className="flex items-center gap-1.5 rounded-md px-1 py-0.5 hover:text-[var(--text-primary)] transition-colors shrink-0"
+                title={`${connectedMcpCount} active MCP server${connectedMcpCount === 1 ? '' : 's'}`}
+              >
+                <Monitor className="w-3 h-3" />
+                <span>MCP {connectedMcpCount}</span>
+              </button>
+            )}
           </div>
         </aside>
       )}

@@ -1000,17 +1000,8 @@ private fun VesperHomeView(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            VesperMark(size = 42.dp, boxed = true)
+            VesperMark(size = 40.dp, boxed = false)
             Spacer(modifier = Modifier.height(14.dp))
-            Text(
-                text = "VESPER CONSOLE",
-                fontFamily = FontFamily.Monospace,
-                fontSize = 10.sp,
-                letterSpacing = 1.8.sp,
-                fontWeight = FontWeight.Medium,
-                color = palette.textMuted
-            )
-            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = if (name != null) "$greeting, $name" else greeting,
                 fontFamily = FontFamily.SansSerif,
@@ -1037,26 +1028,6 @@ private fun VesperHomeView(
         composer()
 
         Spacer(modifier = Modifier.height(24.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "QUICK START",
-                fontFamily = FontFamily.Monospace,
-                fontSize = 10.5.sp,
-                letterSpacing = 1.4.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = palette.textMuted
-            )
-            Text(
-                text = "Tap to fill",
-                fontSize = 11.sp,
-                color = palette.textMuted
-            )
-        }
-        Spacer(modifier = Modifier.height(10.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)

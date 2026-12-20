@@ -477,12 +477,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         <div className="h-13 px-5 flex items-center justify-between border-b border-[var(--border-subtle)] shrink-0">
           <div className="flex items-center gap-2.5">
             <VesperMark size={20} boxed />
-            <div className="flex items-center gap-2">
-              <h1 className="font-display text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
-                Settings
-              </h1>
-              <span className="v-chip !py-0 !text-[9.5px]">Preferences</span>
-            </div>
+            <h1 className="font-display text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
+              Settings
+            </h1>
           </div>
           <button
             onClick={onClose}
@@ -540,13 +537,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               </nav>
             </div>
 
-            <button
-              onClick={() => setSection('providers')}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[12.5px] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              <span>API keys</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
-            </button>
           </aside>
 
           {/* Right Content Area */}

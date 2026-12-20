@@ -176,12 +176,9 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   return (
     <div className="h-full overflow-y-auto px-8 py-8 max-w-5xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-        <div>
-          <div className="v-eyebrow mb-2">Workspace</div>
-          <h1 className="font-display text-[28px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
-            Your library
-          </h1>
-        </div>
+        <h1 className="font-display text-[26px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
+          Library
+        </h1>
 
         <div className="relative w-full sm:w-64">
           <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -303,14 +300,6 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               <ArrowUpDown className="w-3.5 h-3.5" />
             </button>
 
-            <button
-              type="button"
-              onClick={() => setTab('tasks')}
-              className="flex items-center gap-1 px-3 py-1 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] font-medium hover:bg-[var(--accent-hover)] transition-colors"
-            >
-              <span>New</span>
-              <ChevronDown className="w-3.5 h-3.5" />
-            </button>
           </div>
         )}
       </div>
@@ -370,32 +359,28 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         <>
           {/* Make something new */}
           <div className="mb-7">
-            <div className="v-eyebrow v-eyebrow-xs mb-3">Make something new</div>
-            <div className="flex flex-wrap gap-3.5">
+            <div className="text-[12px] text-[var(--text-muted)] mb-2.5">Create</div>
+            <div className="flex flex-wrap gap-2.5">
               {[
-                { mode: 'docs' as const, label: 'Docs', bg: 'bg-gradient-to-br from-[#3b5cf6] to-[#2438a8]', Icon: FileText, beta: false },
-                { mode: 'slides' as const, label: 'Slides', bg: 'bg-gradient-to-br from-[#f97316] to-[#b8450c]', Icon: Presentation, beta: false },
-                { mode: 'sheets' as const, label: 'Sheets', bg: 'bg-gradient-to-br from-[#10b981] to-[#047857]', Icon: Table2, beta: true },
-                { mode: 'design' as const, label: 'Design', bg: 'bg-gradient-to-br from-[#8b5cf6] to-[#5b21b6]', Icon: Palette, beta: false },
-              ].map(({ mode, label, bg, Icon, beta }) => (
+                { mode: 'docs' as const, label: 'Docs', Icon: FileText, beta: false },
+                { mode: 'slides' as const, label: 'Slides', Icon: Presentation, beta: false },
+                { mode: 'sheets' as const, label: 'Sheets', Icon: Table2, beta: true },
+                { mode: 'design' as const, label: 'Design', Icon: Palette, beta: false },
+              ].map(({ mode, label, Icon, beta }) => (
                 <button
                   key={label}
                   type="button"
                   onClick={() => onCreateWithMode?.(mode)}
-                  className="flex flex-col gap-1.5 text-left group cursor-pointer"
+                  className="relative flex items-center gap-2 h-11 pl-3 pr-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] transition-colors cursor-pointer"
+                  title={`Create ${label} in a new chat`}
                 >
-                  <div
-                    className={`relative w-28 h-[76px] rounded-xl ${bg} border border-white/10 flex items-center justify-center shadow-xs group-hover:brightness-110 transition-all`}
-                    title={`Create ${label} in a new chat`}
-                  >
-                    {beta && (
-                      <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/35 text-[9.5px] font-medium text-white/90">
-                        Beta
-                      </span>
-                    )}
-                    <Icon className="w-7 h-7 text-white/90 stroke-[1.6]" />
-                  </div>
-                  <span className="text-[12px] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">{label}</span>
+                  <Icon className="w-4 h-4 text-[var(--accent)] stroke-[1.8]" />
+                  <span className="text-[12.5px] font-medium text-[var(--text-secondary)]">{label}</span>
+                  {beta && (
+                    <span className="ml-0.5 px-1.5 py-px rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[9px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                      Beta
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
