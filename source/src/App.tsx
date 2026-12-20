@@ -2178,7 +2178,6 @@ export const App: React.FC = () => {
               <div className="flex-1 min-w-0 flex flex-col h-full relative">
                 {!activeConversation ? (
                   <div className="relative flex-1 flex flex-col items-center overflow-y-auto">
-                    <div className="pointer-events-none absolute inset-0 v-home-glow" />
                     <div className="relative w-full flex-1 flex flex-col items-center px-6 pb-12">
                       {/* Status strip */}
                       <div className="w-full max-w-[820px] flex items-center justify-end gap-4 pt-4 pb-1 text-[11.5px] text-[var(--text-muted)]">
@@ -2345,9 +2344,9 @@ export const App: React.FC = () => {
                                 <button
                                   key={item.label}
                                   onClick={item.action}
-                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 hover:bg-[var(--bg-hover)] hover:border-[var(--border-default)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                                  className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12.5px] text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
                                 >
-                                  <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                                  <Icon className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors" />
                                   <span>{item.label}</span>
                                 </button>
                               );
@@ -2385,9 +2384,9 @@ export const App: React.FC = () => {
                                 <button
                                   key={item.label}
                                   onClick={item.action}
-                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 hover:bg-[var(--bg-hover)] hover:border-[var(--border-default)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                                  className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12.5px] text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
                                 >
-                                  <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                                  <Icon className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors" />
                                   <span>{item.label}</span>
                                 </button>
                               );
@@ -2413,9 +2412,9 @@ export const App: React.FC = () => {
                                 <button
                                   key={chip.id}
                                   onClick={() => setOpenChipId(chip.id)}
-                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 hover:bg-[var(--bg-hover)] hover:border-[var(--border-default)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                                  className="group flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12.5px] text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
                                 >
-                                  <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                                  <Icon className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors" />
                                   <span>{label}</span>
                                 </button>
                               );

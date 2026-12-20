@@ -219,10 +219,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     return (
       <div
         key={c.id}
-        className={`group relative flex items-center gap-2 rounded-lg pl-2.5 pr-1.5 py-2 text-[13px] cursor-pointer transition-colors border ${
+        className={`group relative flex items-center gap-2 rounded-lg pl-2.5 pr-1.5 py-2 text-[13px] cursor-pointer transition-colors ${
           active
-            ? 'bg-[var(--bg-active)] border-[var(--border-subtle)] text-[var(--text-primary)] font-medium'
-            : 'border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+            ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium'
+            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]/60 hover:text-[var(--text-primary)]'
         }`}
         onClick={() => {
           if (!isEditing) {
@@ -236,16 +236,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           setMenuOpenId(c.id);
         }}
       >
-        <span
-          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-            isStreaming
-              ? 'bg-[var(--accent)] animate-pulse'
-              : active
-                ? 'bg-[var(--accent)]'
-                : 'bg-[var(--border-strong)] group-hover:bg-[var(--text-muted)]'
-          }`}
-          title={isStreaming ? 'Generating response…' : undefined}
-        />
+        {isStreaming && (
+          <span
+            className="w-1.5 h-1.5 rounded-full shrink-0 bg-[var(--accent)] animate-pulse"
+            title="Generating response…"
+          />
+        )}
         {isEditing ? (
           <input
             autoFocus
@@ -369,7 +365,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* ------------------------------------------------ */}
       {/* Icon rail (always visible)                       */}
       {/* ------------------------------------------------ */}
-      <aside className="w-[52px] h-full shrink-0 flex flex-col items-center bg-[var(--bg-rail)] border-r border-[var(--border-subtle)]">
+      <aside className="w-[52px] h-full shrink-0 flex flex-col items-center bg-[var(--bg-canvas)] border-r border-[var(--border-subtle)]">
         <div className="h-12 w-full flex items-center justify-center drag-region shrink-0">
           <button
             onClick={onNewChat}
@@ -510,7 +506,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {!collapsed && (
         <aside
           style={{ width: `${sidebarWidth}px` }}
-          className="relative h-full shrink-0 flex flex-col bg-[var(--bg-sidebar)] border-r border-[var(--border-subtle)]"
+          className="relative h-full shrink-0 flex flex-col bg-[var(--bg-canvas)] border-r border-[var(--border-subtle)]"
         >
           {/* Drag-to-resize handle on right edge */}
           <div
@@ -570,7 +566,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="px-2.5 pt-0.5 pb-2">
             <button
               onClick={onOpenSearch}
-              className="w-full flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-[12.5px] text-[var(--text-muted)] hover:border-[var(--border-default)] hover:text-[var(--text-secondary)] transition-colors"
+              className="w-full flex items-center gap-2 rounded-lg bg-[var(--bg-surface)] px-2.5 py-1.5 text-[12.5px] text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-secondary)] transition-colors"
             >
               <Search className="w-3.5 h-3.5 shrink-0" />
               <span className="flex-1 text-left truncate">{ui.search}</span>
@@ -579,7 +575,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Threads header */}
-          <div className="flex items-center justify-between px-3.5 pt-1.5 pb-1.5">
+          <div className="group flex items-center justify-between px-3.5 pt-1.5 pb-1.5">
             <button
               onClick={() => setChatsExpanded((v) => !v)}
               className="flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
@@ -598,10 +594,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </button>
             <button
               onClick={() => setStarredOnly((v) => !v)}
-              className={`p-1.5 rounded-md transition-colors ${
+              className={`p-1.5 rounded-md transition-all ${
                 starredOnly
                   ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+                  : 'text-[var(--text-muted)] opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
               }`}
               title={starredOnly ? 'Showing starred only (click for all)' : 'Filter starred chats'}
             >

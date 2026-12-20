@@ -172,18 +172,8 @@ private fun WelcomeStep(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        VesperMark(size = 62.dp, boxed = true)
+        VesperMark(size = 44.dp, boxed = false)
         Spacer(modifier = Modifier.height(20.dp))
-        Text(
-            text = "OPEN-SOURCE AI WORKSPACE",
-            fontFamily = FontFamily.Monospace,
-            fontWeight = FontWeight.Medium,
-            fontSize = 10.sp,
-            letterSpacing = 1.6.sp,
-            color = palette.textMuted,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = "Vesper for Android",
             fontFamily = FontFamily.SansSerif,

@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-3fb950?style=for-the-badge&labelColor=141413" alt="License: GPL-3.0-or-later"></a>
-  <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.2.5"><img src="https://img.shields.io/badge/release-v1.2.5-7aa2ff?style=for-the-badge&labelColor=141413&logo=github&logoColor=white" alt="Latest release v1.2.5"></a>
+  <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/release-v1.3.0-7aa2ff?style=for-the-badge&labelColor=141413&logo=github&logoColor=white" alt="Latest release v1.3.0"></a>
   <a href="https://github.com/ZStudio-lab/Vesper/releases/tag/cli-v1.2.1"><img src="https://img.shields.io/badge/CLI-v1.2.1-d97757?style=for-the-badge&labelColor=141413&logo=windows-terminal&logoColor=white" alt="Vesper Code CLI v1.2.1"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Android-d97757?style=for-the-badge&labelColor=141413&logo=windows&logoColor=white" alt="Platforms: Windows and Android">
   <a href="https://github.com/ZStudio-lab/Vesper/stargazers"><img src="https://img.shields.io/github/stars/ZStudio-lab/Vesper?style=for-the-badge&labelColor=141413&color=7aa2ff&logo=github&logoColor=white" alt="GitHub stars"></a>
@@ -37,8 +37,8 @@ Everything is free and open-source under the **GNU GPL v3.0 or later (GPL-3.0-or
 
 | Platform | Download | Requirements |
 | --- | --- | --- |
-| **Windows Desktop** | [VesperInstaller.exe](https://github.com/ZStudio-lab/Vesper/releases/download/v1.2.5/VesperInstaller.exe) · [Vesper.Setup.1.2.5.exe](https://github.com/ZStudio-lab/Vesper/releases/download/v1.2.5/Vesper.Setup.1.2.5.exe) | Windows 10/11 x64 |
-| **Android** | [Vesper-1.2.5-android.apk](https://github.com/ZStudio-lab/Vesper/releases/download/v1.2.5/Vesper-1.2.5-android.apk) | Android 6.0+ |
+| **Windows Desktop** | [VesperInstaller.exe](https://github.com/ZStudio-lab/Vesper/releases/download/v1.3.0/VesperInstaller.exe) · [Vesper.Setup.1.3.0.exe](https://github.com/ZStudio-lab/Vesper/releases/download/v1.3.0/Vesper.Setup.1.3.0.exe) | Windows 10/11 x64 |
+| **Android** | [Vesper-1.3.0-android.apk](https://github.com/ZStudio-lab/Vesper/releases/download/v1.3.0/Vesper-1.3.0-android.apk) | Android 6.0+ |
 | **Vesper Code CLI** | PowerShell install below · [npm `vesper-code-cli`](https://www.npmjs.com/package/vesper-code-cli) · [NuGet `Vesper.Cli`](https://www.nuget.org/packages/Vesper.Cli) | Windows 10/11 x64 |
 
 ### Vesper Code CLI

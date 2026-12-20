@@ -81,18 +81,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onSignedIn, onContinueOfflin
 
       {/* Main content */}
       <div className="relative flex-1 flex flex-col items-center justify-center px-6 pb-8">
-        <div className="pointer-events-none absolute inset-0 v-home-glow" />
-        <div className="pointer-events-none absolute inset-0 v-grid-bg" />
-
         {step === 'welcome' ? (
           <div className="relative w-full max-w-[400px] flex flex-col items-center text-center">
-            <div className="mb-7 w-16 h-16 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-elevated)] shadow-[var(--shadow-panel)] flex items-center justify-center">
-              <VesperMark size={34} />
-            </div>
+            <VesperMark size={42} className="mb-6" />
 
-            <div className="v-eyebrow mb-3">Open-source AI workspace</div>
-
-            <h1 className="font-display text-[34px] leading-[1.08] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+            <h1 className="font-display text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
               Vesper for Windows
             </h1>
 

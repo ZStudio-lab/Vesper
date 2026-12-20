@@ -1081,10 +1081,10 @@ export const Composer: React.FC<ComposerProps> = ({
           setEmojiOpen(false);
           setMicMenuOpen(false);
         }}
-        className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+        className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
           plusOpen
-            ? 'bg-[var(--bg-hover)] border-[var(--border-default)] text-[var(--text-primary)]'
-            : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
+            ? 'bg-[var(--bg-hover)] text-[var(--text-primary)]'
+            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
         }`}
         title="Add content, project, design system, plugins & web search"
       >
@@ -1438,7 +1438,7 @@ export const Composer: React.FC<ComposerProps> = ({
         className={
           compactFooter
             ? 'flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors'
-            : 'flex items-center gap-1.5 pl-2.5 pr-2 py-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-default)] hover:bg-[var(--bg-hover)] text-[12px] transition-colors'
+            : 'flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-[var(--bg-hover)] text-[12px] transition-colors'
         }
       >
         <span className="font-medium text-[var(--text-primary)] truncate max-w-[150px]">
@@ -2035,10 +2035,10 @@ export const Composer: React.FC<ComposerProps> = ({
       {centered ? (
         /* HOME COMPOSER */
         <div
-          className={`w-full rounded-2xl border bg-[var(--bg-elevated)] shadow-[var(--shadow-composer)] transition-all ${
+          className={`w-full rounded-xl border bg-[var(--bg-elevated)] transition-colors ${
             dragOver
-              ? 'border-[var(--accent)] ring-2 ring-[var(--accent-soft)]'
-              : 'border-[var(--border-default)] focus-within:border-[var(--accent)]/60 focus-within:ring-2 focus-within:ring-[var(--accent-soft)]'
+              ? 'border-[var(--accent)]'
+              : 'border-[var(--border-subtle)] focus-within:border-[var(--border-strong)]'
           }`}
         >
           {renderTopExtras()}
@@ -2064,7 +2064,7 @@ export const Composer: React.FC<ComposerProps> = ({
                       ? 'What should this design show?'
                       : placeholder
             }
-            className="w-full px-4 pt-4 pb-2 bg-transparent outline-none resize-none text-[14.5px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] select-text"
+            className="w-full px-4 pt-3.5 pb-1.5 bg-transparent outline-none resize-none text-[14.5px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] select-text"
           />
 
           <div className="flex items-center justify-between px-3 pb-3 pt-1 gap-2">
@@ -2072,12 +2072,12 @@ export const Composer: React.FC<ComposerProps> = ({
               {renderPlusMenu()}
 
               {/* [ Chat | Cowork ] */}
-              <div className="flex items-center rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-0.5 text-[12px]">
+              <div className="flex items-center gap-0.5 text-[12px]">
                 <button
                   onClick={() => onChangeCoworkMode(false)}
                   className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                     !coworkMode && workspaceMode !== 'code'
-                      ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-tile)]'
+                      ? 'bg-[var(--bg-hover)] text-[var(--text-primary)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -2087,7 +2087,7 @@ export const Composer: React.FC<ComposerProps> = ({
                   onClick={() => onChangeCoworkMode(!coworkMode)}
                   className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                     coworkMode
-                      ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-tile)]'
+                      ? 'bg-[var(--bg-hover)] text-[var(--text-primary)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                   title="Toggle Cowork mode: workspace tools, web search & reasoning"
@@ -2118,7 +2118,7 @@ export const Composer: React.FC<ComposerProps> = ({
                   type="button"
                   onClick={() => void toggleVoiceInput(false)}
                   disabled={transcribing}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
                     listening
                       ? 'bg-[var(--danger-soft)] text-[var(--danger)] animate-pulse'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
@@ -2149,12 +2149,12 @@ export const Composer: React.FC<ComposerProps> = ({
 
               <button
                 onClick={handleSubmit}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
                   isStreaming
                     ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
                     : hasSendable
                       ? 'bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)]'
-                      : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-secondary)]'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-secondary)]'
                 }`}
                 title={isStreaming ? 'Stop generating' : 'Send message (Enter)'}
               >
@@ -2361,10 +2361,10 @@ export const Composer: React.FC<ComposerProps> = ({
         /* ACTIVE CHAT COMPOSER */
         <>
           <div
-            className={`rounded-2xl border bg-[var(--bg-elevated)] shadow-[var(--shadow-composer)] transition-all overflow-visible ${
+            className={`rounded-xl border bg-[var(--bg-elevated)] transition-colors overflow-visible ${
               dragOver
-                ? 'border-[var(--accent)] ring-2 ring-[var(--accent-soft)]'
-                : 'border-[var(--border-default)] focus-within:border-[var(--accent)]/60 focus-within:ring-2 focus-within:ring-[var(--accent-soft)]'
+                ? 'border-[var(--accent)]'
+                : 'border-[var(--border-subtle)] focus-within:border-[var(--border-strong)]'
             }`}
           >
             {renderTopExtras()}
@@ -2403,7 +2403,7 @@ export const Composer: React.FC<ComposerProps> = ({
                     type="button"
                     disabled={transcribing}
                     onClick={() => void toggleVoiceInput(false)}
-                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
                       listening
                         ? 'bg-[var(--danger-soft)] text-[var(--danger)] animate-pulse'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
@@ -2539,12 +2539,12 @@ export const Composer: React.FC<ComposerProps> = ({
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
                     isStreaming
                       ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
                       : hasSendable
                         ? 'bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)]'
-                        : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+                        : 'text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                   }`}
                   title={isStreaming ? 'Stop generating' : hasSendable ? 'Send message (Enter)' : 'Voice mode'}
                 >
