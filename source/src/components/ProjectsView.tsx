@@ -154,7 +154,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
   };
 
   const errorBanner = errorMsg ? (
-    <div className="mb-5 px-3.5 py-2 rounded-xl border border-red-500/30 bg-red-500/10 text-[12.5px] text-red-400 flex items-center justify-between gap-3">
+    <div className="mb-5 px-3.5 py-2 rounded-xl border border-[var(--danger)]/30 bg-[var(--danger-soft)] text-[12.5px] text-[var(--danger)] flex items-center justify-between gap-3">
       <span className="min-w-0 break-words">{errorMsg}</span>
       <button
         type="button"
@@ -183,7 +183,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={() => onNewChatInProject(selectedProject.id)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--accent)] text-white text-[13px] font-medium hover:bg-[var(--accent-hover)] transition-colors"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] text-[13px] font-medium hover:bg-[var(--accent-hover)] transition-colors"
             >
               <MessageSquarePlus className="w-4 h-4" />
               New Chat in Project
@@ -191,7 +191,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
             <button
               onClick={() => void handleDeleteProject(selectedProject.id)}
               disabled={busyAction !== null}
-              className="p-2 rounded-xl border border-[var(--border-subtle)] text-red-500 hover:bg-red-500/10 disabled:opacity-40"
+              className="p-2 rounded-xl border border-[var(--border-subtle)] text-[var(--danger)] hover:bg-[var(--danger-soft)] disabled:opacity-40"
               title="Delete project"
             >
               <Trash2 className="w-4 h-4" />
@@ -207,7 +207,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               <input
                 value={draftName}
                 onChange={(e) => setDraftName(e.target.value)}
-                className="w-full font-serif-claude text-2xl font-semibold bg-transparent outline-none text-[var(--text-primary)] select-text"
+                className="w-full font-display text-2xl font-semibold bg-transparent outline-none text-[var(--text-primary)] select-text"
                 placeholder="Project name"
               />
               <input
@@ -322,7 +322,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                     <button
                       onClick={() => void handleRemoveKnowledge(f.id)}
                       disabled={busyAction !== null}
-                      className="p-1 rounded hover:bg-[var(--bg-hover)] text-[var(--text-muted)] hover:text-red-500 disabled:opacity-40"
+                      className="p-1 rounded hover:bg-[var(--bg-hover)] text-[var(--text-muted)] hover:text-[var(--danger)] disabled:opacity-40"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -342,10 +342,13 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
 
   return (
     <div className="w-full h-full flex flex-col overflow-y-auto px-8 py-8 max-w-5xl mx-auto">
-      <div className="flex items-center justify-between gap-6 mb-6 shrink-0">
-        <h1 className="font-serif-claude text-[28px] font-normal text-[var(--text-primary)] tracking-tight">
-          Projects
-        </h1>
+      <div className="flex items-end justify-between gap-6 mb-6 shrink-0">
+        <div>
+          <div className="v-eyebrow mb-2">Workspace</div>
+          <h1 className="font-display text-[28px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
+            Projects
+          </h1>
+        </div>
         <div className="flex items-center gap-2">
           {searchOpen && (
             <input
@@ -374,7 +377,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           </button>
           <button
             onClick={() => setCreating(true)}
-            className="px-3.5 py-1.5 rounded-lg bg-[var(--text-primary)] text-[var(--bg-canvas)] text-[13px] font-medium hover:opacity-90 transition-opacity"
+            className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[13px] font-semibold hover:bg-[var(--accent-hover)] transition-colors"
           >
             New project
           </button>
@@ -409,7 +412,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
             <button
               onClick={() => void handleCreate()}
               disabled={!newName.trim() || busyAction !== null}
-              className="px-4 py-1.5 rounded-lg bg-[var(--accent)] text-white text-[13px] font-medium hover:bg-[var(--accent-hover)] disabled:opacity-40"
+              className="px-4 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[13px] font-medium hover:bg-[var(--accent-hover)] disabled:opacity-40"
             >
               {busyAction === 'create' ? 'Creating…' : 'Create'}
             </button>

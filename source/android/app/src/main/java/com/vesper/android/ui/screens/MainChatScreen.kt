@@ -268,7 +268,7 @@ fun MainChatScreen(
             ModalDrawerSheet(
                 drawerContainerColor = palette.bgSidebar,
                 drawerContentColor = palette.textPrimary,
-                drawerShape = RoundedCornerShape(topEnd = 26.dp, bottomEnd = 26.dp),
+                drawerShape = RoundedCornerShape(topEnd = 16.dp, bottomEnd = 16.dp),
                 windowInsets = WindowInsets(0, 0, 0, 0),
                 modifier = Modifier.width(312.dp)
             ) {
@@ -293,9 +293,9 @@ fun MainChatScreen(
                             VesperMark(size = 28.dp, boxed = false)
                             Text(
                                 text = "Vesper",
-                                fontFamily = FontFamily.Serif,
-                                fontSize = 21.sp,
-                                fontWeight = FontWeight.Normal,
+                                fontFamily = FontFamily.SansSerif,
+                                fontSize = 19.sp,
+                                fontWeight = FontWeight.SemiBold,
                                 color = palette.textPrimary
                             )
                         }
@@ -320,26 +320,26 @@ fun MainChatScreen(
                         Row(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(44.dp)
-                                .clip(RoundedCornerShape(999.dp))
-                                .background(palette.textPrimary)
+                                .height(42.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(palette.accent)
                                 .clickable(role = Role.Button) {
                                     onNewChat(false)
                                     closeDrawer()
                                 }
-                                .padding(horizontal = 16.dp),
+                                .padding(horizontal = 14.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
                                 Icons.Rounded.Add,
                                 contentDescription = null,
-                                tint = palette.bgCanvas,
+                                tint = palette.onAccent,
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
                                 text = "New chat",
-                                color = palette.bgCanvas,
+                                color = palette.onAccent,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 14.sp
                             )
@@ -351,7 +351,7 @@ fun MainChatScreen(
                                 onNewChat(true)
                                 closeDrawer()
                             },
-                            size = 44.dp,
+                            size = 42.dp,
                             active = ui.incognitoMode,
                             background = if (ui.incognitoMode) palette.accentSoft else palette.bgSurface,
                             borderColor = if (ui.incognitoMode) palette.accent.copy(alpha = 0.4f) else palette.borderSubtle
@@ -517,6 +517,7 @@ fun MainChatScreen(
                             borderColor = Color.Transparent
                         )
                     }
+                    HorizontalDivider(color = palette.borderSubtle)
                     AnimatedVisibility(visible = ui.incognitoMode) {
                         Row(
                             modifier = Modifier
@@ -556,7 +557,7 @@ fun MainChatScreen(
                     .padding(innerPadding)
             ) {
                 if (activeMessages.isEmpty()) {
-                    ClaudeHomeView(
+                    VesperHomeView(
                         userName = ui.cloudUser?.displayName?.substringBefore(' ')
                             ?: ui.snapshot.settings.userName,
                         composer = { composerBar(true) },
@@ -766,7 +767,7 @@ private fun ConversationRow(
     onDelete: () -> Unit
 ) {
     val palette = LocalVesperPalette.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(10.dp)
     val preview = remember(conversation.messages) {
         conversation.messages.lastOrNull { it.content.isNotBlank() }?.content
             ?.replace('\n', ' ')
@@ -969,7 +970,7 @@ private fun AccountFooter(
 }
 
 @Composable
-private fun ClaudeHomeView(
+private fun VesperHomeView(
     userName: String,
     composer: @Composable () -> Unit,
     onQuickSuggestion: (String) -> Unit
@@ -999,15 +1000,24 @@ private fun ClaudeHomeView(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            VesperMark(size = 36.dp, boxed = false)
-            Spacer(modifier = Modifier.height(12.dp))
+            VesperMark(size = 42.dp, boxed = true)
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = "VESPER CONSOLE",
+                fontFamily = FontFamily.Monospace,
+                fontSize = 10.sp,
+                letterSpacing = 1.8.sp,
+                fontWeight = FontWeight.Medium,
+                color = palette.textMuted
+            )
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = if (name != null) "$greeting, $name" else greeting,
-                fontFamily = FontFamily.Serif,
-                fontSize = 28.sp,
-                lineHeight = 34.sp,
-                letterSpacing = (-0.3).sp,
-                fontWeight = FontWeight.Normal,
+                fontFamily = FontFamily.SansSerif,
+                fontSize = 26.sp,
+                lineHeight = 32.sp,
+                letterSpacing = (-0.5).sp,
+                fontWeight = FontWeight.SemiBold,
                 color = palette.textPrimary,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
@@ -1101,7 +1111,7 @@ private fun HomeActionCard(
     onClick: () -> Unit
 ) {
     val palette = LocalVesperPalette.current
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = modifier
             .clip(shape)
@@ -1114,8 +1124,8 @@ private fun HomeActionCard(
     ) {
         Box(
             modifier = Modifier
-                .size(34.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .size(32.dp)
+                .clip(RoundedCornerShape(8.dp))
                 .background(palette.accentSoft),
             contentAlignment = Alignment.Center
         ) {
@@ -1149,7 +1159,7 @@ private fun HomeActionCard(
 @Composable
 private fun HomeChoiceCard(onClick: () -> Unit) {
     val palette = LocalVesperPalette.current
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1228,7 +1238,7 @@ private fun ComposerBar(
     val palette = LocalVesperPalette.current
     val hasProcessing = attachments.any { it.processingStatus != null }
     val canSend = (prompt.isNotBlank() || attachments.isNotEmpty()) && !hasProcessing
-    val cardShape = RoundedCornerShape(26.dp)
+    val cardShape = RoundedCornerShape(14.dp)
     val cardElevation = if (embedded) 3.dp else 0.dp
 
     Column(
@@ -1243,7 +1253,7 @@ private fun ComposerBar(
         }
     ) {
         if (!embedded) {
-            HorizontalDivider(color = palette.borderSubtle.copy(alpha = 0.6f))
+            HorizontalDivider(color = palette.borderSubtle)
         }
         Column(
             modifier = Modifier
@@ -1266,9 +1276,9 @@ private fun ComposerBar(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = 8.dp)
-                            .clip(RoundedCornerShape(18.dp))
+                            .clip(RoundedCornerShape(12.dp))
                             .background(palette.bgElevated)
-                            .border(1.dp, palette.borderSubtle, RoundedCornerShape(18.dp))
+                            .border(1.dp, palette.borderSubtle, RoundedCornerShape(12.dp))
                             .padding(vertical = 6.dp)
                     ) {
                         Text(

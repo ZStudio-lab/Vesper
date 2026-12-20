@@ -199,7 +199,7 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
               ) : (
                 <ChevronRight className="w-3.5 h-3.5 shrink-0 text-[var(--text-muted)]" />
               )}
-              <Folder className="w-3.5 h-3.5 shrink-0 text-[#d97757]/85" />
+              <Folder className="w-3.5 h-3.5 shrink-0 text-[var(--accent)]" />
               <span className="truncate">{node.name}</span>
             </button>
             {isOpen && node.children && node.children.length > 0 && renderTree(node.children, depth + 1)}
@@ -271,14 +271,14 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
       </div>
 
       {errorMsg && (
-        <div className="mx-2 mt-2 px-2.5 py-1.5 rounded-lg border border-red-500/30 bg-red-500/10 text-[11.5px] text-red-400 flex items-center justify-between gap-2 shrink-0">
+        <div className="mx-2 mt-2 px-2.5 py-1.5 rounded-lg border border-[var(--danger)]/30 bg-[var(--danger-soft)] text-[11.5px] text-[var(--danger)] flex items-center justify-between gap-2 shrink-0">
           <span className="truncate" title={errorMsg}>
             {errorMsg}
           </span>
           <button
             type="button"
             onClick={() => setErrorMsg(null)}
-            className="p-0.5 rounded hover:bg-red-500/15 shrink-0"
+            className="p-0.5 rounded hover:bg-[var(--danger-soft)] shrink-0"
             title="Dismiss"
           >
             <X className="w-3 h-3" />
@@ -288,18 +288,18 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
 
       {!workspaceFolder ? (
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] flex items-center justify-center mb-3">
+          <div className="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] flex items-center justify-center mb-3">
             <FolderOpen className="w-6 h-6 text-[var(--accent)]" />
           </div>
           <h3 className="text-[14.5px] font-semibold text-[var(--text-primary)]">
-            {mode === 'code' ? 'Claude Code Workspace' : 'Claude Cowork Workspace'}
+            {mode === 'code' ? 'Code Workspace' : 'Cowork Workspace'}
           </h3>
           <p className="text-[12.5px] text-[var(--text-muted)] mt-1.5 max-w-[270px] leading-relaxed">
             Choose a local folder so Vesper can read files, make targeted edits, inspect Git diffs, and run commands.
           </p>
           <button
             onClick={onPickFolder}
-            className="mt-4 px-4 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[13px] font-medium transition-colors"
+            className="mt-4 px-4 py-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] text-[13px] font-medium transition-colors"
           >
             Select working folder
           </button>
@@ -365,7 +365,7 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
               {selectedFile && (
                 <div className="flex-1 min-h-0 flex flex-col bg-[var(--code-bg)]">
                   <div className="px-3 py-1.5 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 bg-[var(--bg-elevated)] shrink-0">
-                    <span className="text-[11.5px] font-mono-claude text-[var(--text-primary)] truncate">
+                    <span className="text-[11.5px] font-mono text-[var(--text-primary)] truncate">
                       {selectedFile}
                     </span>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -379,7 +379,7 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
                         title="Copy relative path"
                       >
                         {copiedPath ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-500" />
+                          <Check className="w-3.5 h-3.5 text-[var(--success)]" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
@@ -398,7 +398,7 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
                       </button>
                     </div>
                   </div>
-                  <div className="flex-1 overflow-auto p-3 font-mono-claude text-[11.5px] leading-relaxed select-text">
+                  <div className="flex-1 overflow-auto p-3 font-mono text-[11.5px] leading-relaxed select-text">
                     {fileLoading ? (
                       <div className="flex items-center gap-2 text-[var(--text-muted)]">
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -434,14 +434,14 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
                           : 'hover:bg-[var(--bg-hover)]/60 text-[var(--text-secondary)]'
                       }`}
                     >
-                      <span className="truncate font-mono-claude">{f.path}</span>
+                      <span className="truncate font-mono">{f.path}</span>
                       <span
-                        className={`px-1.5 py-0.2 rounded text-[10.5px] font-mono-claude shrink-0 ${
+                        className={`px-1.5 py-0.2 rounded text-[10.5px] font-mono shrink-0 ${
                           f.status.includes('?') || f.status.includes('A')
-                            ? 'bg-emerald-500/15 text-emerald-400'
+                            ? 'bg-[var(--success-soft)] text-[var(--success)]'
                             : f.status.includes('D')
-                              ? 'bg-red-500/15 text-red-400'
-                              : 'bg-amber-500/15 text-amber-400'
+                              ? 'bg-[var(--danger-soft)] text-[var(--danger)]'
+                              : 'bg-[var(--warning-soft)] text-[var(--warning)]'
                         }`}
                       >
                         {f.status}
@@ -453,7 +453,7 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
 
               <div className="flex-1 min-h-0 flex flex-col bg-[var(--code-bg)]">
                 <div className="px-3 py-1.5 border-b border-[var(--border-subtle)] flex items-center justify-between bg-[var(--bg-elevated)] shrink-0">
-                  <span className="text-[11.5px] font-mono-claude text-[var(--text-secondary)] truncate">
+                  <span className="text-[11.5px] font-mono text-[var(--text-secondary)] truncate">
                     {selectedDiffPath || 'Git Diff'}
                   </span>
                   {dirtyFiles.length > 0 && (
@@ -465,7 +465,7 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
                     </button>
                   )}
                 </div>
-                <div className="flex-1 overflow-auto p-3 font-mono-claude text-[11.5px] leading-relaxed select-text">
+                <div className="flex-1 overflow-auto p-3 font-mono text-[11.5px] leading-relaxed select-text">
                   {diffLoading ? (
                     <div className="flex items-center gap-2 text-[var(--text-muted)]">
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -476,9 +476,9 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
                       {(diffText || 'Select a changed file to inspect diff.').split('\n').map((line, i) => {
                         const cls =
                           line.startsWith('+') && !line.startsWith('+++')
-                            ? 'bg-emerald-500/12 text-emerald-300'
+                            ? 'bg-[var(--success-soft)] text-[var(--success)]'
                             : line.startsWith('-') && !line.startsWith('---')
-                              ? 'bg-red-500/12 text-red-300'
+                              ? 'bg-[var(--danger-soft)] text-[var(--danger)]'
                               : line.startsWith('@@')
                                 ? 'text-sky-400'
                                 : 'text-[var(--text-secondary)]';
@@ -503,14 +503,14 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
                     key={preset}
                     onClick={() => void handleRunCommand(preset)}
                     disabled={cmdRunning}
-                    className="px-2 py-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] text-[11px] font-mono-claude text-[var(--text-secondary)]"
+                    className="px-2 py-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] text-[11px] font-mono text-[var(--text-secondary)]"
                   >
                     {preset}
                   </button>
                 ))}
               </div>
 
-              <div className="flex-1 overflow-y-auto p-3 space-y-3 font-mono-claude text-[11.5px] select-text">
+              <div className="flex-1 overflow-y-auto p-3 space-y-3 font-mono text-[11.5px] select-text">
                 {terminalLog.length === 0 ? (
                   <div className="text-[var(--text-muted)]">
                     Run commands directly in <span className="text-[var(--text-primary)]">{folderName}</span>.
@@ -525,8 +525,8 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
                         <span
                           className={`px-1.5 py-0.2 rounded text-[10px] ${
                             entry.result.exitCode === 0
-                              ? 'bg-emerald-500/15 text-emerald-400'
-                              : 'bg-red-500/15 text-red-400'
+                              ? 'bg-[var(--success-soft)] text-[var(--success)]'
+                              : 'bg-[var(--danger-soft)] text-[var(--danger)]'
                           }`}
                         >
                           exit {entry.result.exitCode} · {entry.result.durationMs}ms
@@ -538,7 +538,7 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
                         </pre>
                       )}
                       {entry.result.stderr && (
-                        <pre className="whitespace-pre-wrap text-red-400">
+                        <pre className="whitespace-pre-wrap text-[var(--danger)]">
                           {entry.result.stderr}
                         </pre>
                       )}
@@ -558,12 +558,12 @@ export const WorkspacePanel: React.FC<WorkspacePanelProps> = ({
                   value={cmdInput}
                   onChange={(e) => setCmdInput(e.target.value)}
                   placeholder="Run command (e.g. git log -n 5)..."
-                  className="flex-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-[12px] font-mono-claude outline-none focus:border-[var(--border-strong)]"
+                  className="flex-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-[12px] font-mono outline-none focus:border-[var(--border-strong)]"
                 />
                 <button
                   type="submit"
                   disabled={cmdRunning || !cmdInput.trim()}
-                  className="px-2.5 py-1.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[12px] flex items-center gap-1 disabled:opacity-50"
+                  className="px-2.5 py-1.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] text-[12px] flex items-center gap-1 disabled:opacity-50"
                 >
                   {cmdRunning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
                 </button>

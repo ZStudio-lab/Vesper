@@ -122,7 +122,7 @@ const PluginLogo: React.FC<{ id: string; category: 'connector' | 'skill' }> = ({
     case 'canva':
       return (
         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00C4CC] to-[#7D2AE8] border border-white/10 flex items-center justify-center shrink-0">
-          <span className="font-serif-claude italic font-bold text-[15px] text-white">C</span>
+          <span className="font-display font-bold text-[16px] text-white tracking-[-0.04em]">C</span>
         </div>
       );
     case 'slack':
@@ -353,10 +353,13 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
 
   return (
     <div className="w-full h-full flex flex-col overflow-y-auto px-8 py-8 max-w-5xl mx-auto">
-      <div className="flex items-center justify-between mb-6 shrink-0">
-        <h1 className="font-serif-claude text-[28px] font-normal text-[var(--text-primary)] tracking-tight">
-          Plugins
-        </h1>
+      <div className="flex items-end justify-between mb-6 shrink-0">
+        <div>
+          <div className="v-eyebrow mb-2">Extensions</div>
+          <h1 className="font-display text-[28px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
+            Plugins
+          </h1>
+        </div>
       </div>
 
       {/* Search + Filter + Add */}
@@ -385,7 +388,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
               onClick={() => setFilter(id)}
               className={`px-3 py-1 rounded-lg transition-colors ${
                 filter === id
-                  ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium'
+                  ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)] font-medium shadow-[var(--shadow-tile)]'
                   : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -398,21 +401,21 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
           <button
             type="button"
             onClick={() => setAddMenuOpen((v) => !v)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-canvas)] text-[13px] font-medium hover:opacity-90 transition-opacity"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[13px] font-semibold hover:bg-[var(--accent-hover)] transition-colors"
           >
             <span>Add</span>
             <ChevronDown className="w-3.5 h-3.5" />
           </button>
 
           {addMenuOpen && (
-            <div className="absolute right-0 top-full mt-1.5 z-50 w-60 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-1.5 text-[13px]">
+            <div className="v-popover absolute right-0 top-full mt-1.5 z-50 w-60 p-1.5 text-[13px]">
               <button
                 type="button"
                 onClick={() => {
                   setAddMenuOpen(false);
                   setGithubPromptOpen(true);
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[var(--bg-hover)] text-left text-[var(--text-primary)]"
+                className="v-menu-item"
               >
                 <Github className="w-4 h-4 text-[var(--text-secondary)]" />
                 <span>Install from GitHub…</span>
@@ -420,7 +423,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
               <button
                 type="button"
                 onClick={() => void handleInstallFolder()}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[var(--bg-hover)] text-left text-[var(--text-primary)]"
+                className="v-menu-item"
               >
                 <FolderOpen className="w-4 h-4 text-[var(--text-secondary)]" />
                 <span>Install Local Plugin Folder…</span>
@@ -431,7 +434,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
                   setAddMenuOpen(false);
                   onOpenMcpSettings();
                 }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-[var(--bg-hover)] text-left text-[var(--text-primary)]"
+                className="v-menu-item"
               >
                 <Plus className="w-4 h-4 text-[var(--text-secondary)]" />
                 <span>Add Custom MCP Server…</span>
@@ -442,7 +445,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
       </div>
 
       {githubPromptOpen && (
-        <div className="mb-6 p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center gap-2.5">
+        <div className="mb-6 p-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] flex items-center gap-2.5">
           <Github className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
           <input
             autoFocus
@@ -452,14 +455,14 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
               if (e.key === 'Enter') void handleInstallGithubRepo();
               if (e.key === 'Escape') setGithubPromptOpen(false);
             }}
-            placeholder="owner/repo or https://github.com/owner/claude-plugin"
+            placeholder="owner/repo or https://github.com/owner/plugin"
             className="flex-1 bg-transparent text-[13px] text-[var(--text-primary)] outline-none"
           />
           <button
             type="button"
             onClick={() => void handleInstallGithubRepo()}
             disabled={!githubRepoInput.trim() || installingId === 'github-custom'}
-            className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-[12.5px] font-medium disabled:opacity-40"
+            className="px-3 py-1 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[12.5px] font-medium disabled:opacity-40"
           >
             {installingId === 'github-custom' ? 'Installing…' : 'Install'}
           </button>
@@ -496,7 +499,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
           <div className="space-y-2">
             {pendingTokenSetup.envVars.map((varName) => (
               <div key={varName} className="flex items-center gap-2">
-                <label className="w-52 text-[12px] font-mono-claude text-[var(--text-secondary)] truncate">
+                <label className="w-52 text-[12px] font-mono text-[var(--text-secondary)] truncate">
                   {varName}
                 </label>
                 <input
@@ -518,7 +521,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
               type="button"
               onClick={() => void handleSaveTokenSetup()}
               disabled={savingToken}
-              className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] text-white text-[12.5px] font-medium hover:bg-[var(--accent-hover)] disabled:opacity-40"
+              className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[12.5px] font-medium hover:bg-[var(--accent-hover)] disabled:opacity-40"
             >
               {savingToken ? 'Saving…' : 'Save & Connect'}
             </button>
@@ -546,7 +549,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
             ? `Included: ${[...installed.map((p) => p.name), ...mcpStates.map((m) => m.name)]
                 .slice(0, 4)
                 .join(', ')}${installed.length + mcpStates.length > 4 ? ` and ${installed.length + mcpStates.length - 4} more` : ''}`
-            : 'No Claude plugins installed yet. Install from below or click Add.'}
+            : 'No plugins installed yet. Install from below or click Add.'}
         </p>
 
         {showAllInstalled && (
@@ -567,7 +570,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
                 <button
                   type="button"
                   onClick={() => void handleRemove(p.rootDir, p.name)}
-                  className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-red-400 hover:bg-[var(--bg-hover)]"
+                  className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--bg-hover)]"
                   title="Remove plugin"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -633,7 +636,7 @@ export const PluginsView: React.FC<PluginsViewProps> = ({ mcpStates, onOpenMcpSe
                   onClick={() => void handleInstallCatalogItem(item)}
                   className={`shrink-0 px-2.5 py-1 rounded-lg text-[12px] font-medium transition-colors ${
                     isInstalled
-                      ? 'bg-emerald-500/15 text-emerald-400 cursor-default inline-flex items-center gap-1'
+                      ? 'bg-[var(--success-soft)] text-[var(--success)] cursor-default inline-flex items-center gap-1'
                       : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] opacity-85 group-hover:opacity-100'
                   }`}
                 >

@@ -59,7 +59,7 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun VesperCard(
     modifier: Modifier = Modifier,
-    shape: RoundedCornerShape = RoundedCornerShape(16.dp),
+    shape: RoundedCornerShape = RoundedCornerShape(12.dp),
     background: Color? = null,
     borderColor: Color? = null,
     contentPadding: PaddingValues = PaddingValues(14.dp),
@@ -94,8 +94,8 @@ fun PrimaryButton(
         enabled = enabled && !loading,
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = palette.textPrimary,
-            contentColor = palette.bgCanvas,
+            containerColor = palette.accent,
+            contentColor = palette.onAccent,
             disabledContainerColor = palette.bgHover,
             disabledContentColor = palette.textMuted
         ),
@@ -186,12 +186,13 @@ fun VesperIconButton(
     val bg = background ?: if (active) palette.accentSoft else palette.bgSurface
     val fg = tint ?: if (active) palette.accent else palette.textSecondary
     val border = borderColor ?: if (active) palette.accent.copy(alpha = 0.35f) else palette.borderSubtle
+    val shape = RoundedCornerShape(size * 0.28f)
     Box(
         modifier = modifier
             .size(size)
-            .clip(CircleShape)
+            .clip(shape)
             .background(if (enabled) bg else palette.bgSurface.copy(alpha = 0.5f))
-            .border(1.dp, if (enabled) border else palette.borderSubtle.copy(alpha = 0.5f), CircleShape)
+            .border(1.dp, if (enabled) border else palette.borderSubtle.copy(alpha = 0.5f), shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -237,7 +238,7 @@ fun VesperTextField(
         visualTransformation = visualTransformation,
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(10.dp),
         textStyle = androidx.compose.ui.text.TextStyle(fontSize = 14.sp, lineHeight = 20.sp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedTextColor = palette.textPrimary,

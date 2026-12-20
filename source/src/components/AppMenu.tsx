@@ -46,7 +46,7 @@ export const AppMenu: React.FC<AppMenuProps> = ({
   };
 
   const rowCls =
-    'w-full flex items-center justify-between gap-6 px-3 py-1.5 rounded-lg text-[13px] text-[var(--text-primary)] hover:bg-[var(--bg-hover)] text-left transition-colors';
+    'v-menu-item justify-between gap-6';
 
   return (
     <div
@@ -58,7 +58,7 @@ export const AppMenu: React.FC<AppMenuProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Root Menu (File, Edit, View, Go, Help) */}
-        <div className="w-36 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-1">
+        <div className="v-popover w-36 p-1">
           {(
             [
               { key: 'file', label: 'File' },
@@ -72,10 +72,10 @@ export const AppMenu: React.FC<AppMenuProps> = ({
               key={item.key}
               onMouseEnter={() => setActiveSub(item.key)}
               onClick={() => setActiveSub(item.key)}
-              className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] transition-colors ${
+              className={`v-menu-item justify-between ${
                 activeSub === item.key
-                  ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium'
-                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+                  ? '!bg-[var(--bg-active)] !text-[var(--text-primary)] font-medium'
+                  : '!text-[var(--text-secondary)]'
               }`}
             >
               <span>{item.label}</span>
@@ -84,41 +84,41 @@ export const AppMenu: React.FC<AppMenuProps> = ({
           ))}
         </div>
 
-        {/* Cascading Submenu matching Image 2 */}
-        <div className="w-60 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-1">
+        {/* Cascading submenu */}
+        <div className="v-popover w-60 p-1">
           {activeSub === 'file' && (
             <>
               <button onClick={() => exec(onNewChat)} className={rowCls}>
                 <span>New Chat</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+N</span>
+                <span className="v-kbd">Ctrl+N</span>
               </button>
               <button onClick={() => exec(onNewProject)} className={rowCls}>
                 <span>New Project...</span>
               </button>
-              <div className="my-1 border-t border-[var(--border-subtle)]" />
+              <div className="my-1 mx-1 border-t border-[var(--border-subtle)]" />
               <button onClick={() => exec(onOpenFile)} className={rowCls}>
                 <span>Open File...</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Alt+Ctrl+Shift+O</span>
+                <span className="v-kbd">Alt+Ctrl+Shift+O</span>
               </button>
               <button onClick={() => exec(onOpenFolder)} className={rowCls}>
                 <span>Open Folder...</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+Shift+O</span>
+                <span className="v-kbd">Ctrl+Shift+O</span>
               </button>
-              <div className="my-1 border-t border-[var(--border-subtle)]" />
+              <div className="my-1 mx-1 border-t border-[var(--border-subtle)]" />
               <button onClick={() => exec(onOpenSettings)} className={rowCls}>
                 <span>Settings</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+Comma</span>
+                <span className="v-kbd">Ctrl+Comma</span>
               </button>
-              <div className="my-1 border-t border-[var(--border-subtle)]" />
+              <div className="my-1 mx-1 border-t border-[var(--border-subtle)]" />
               <button onClick={() => exec(onCloseChat)} className={rowCls}>
                 <span>Close Chat</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+W</span>
+                <span className="v-kbd">Ctrl+W</span>
               </button>
               <button onClick={() => exec(onCloseWindow)} className={rowCls}>
                 <span>Close Window</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+Shift+W</span>
+                <span className="v-kbd">Ctrl+Shift+W</span>
               </button>
-              <div className="my-1 border-t border-[var(--border-subtle)]" />
+              <div className="my-1 mx-1 border-t border-[var(--border-subtle)]" />
               <button onClick={() => exec(onExit)} className={rowCls}>
                 <span>Exit</span>
               </button>
@@ -129,28 +129,28 @@ export const AppMenu: React.FC<AppMenuProps> = ({
             <>
               <button onClick={() => exec(() => document.execCommand('undo'))} className={rowCls}>
                 <span>Undo</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+Z</span>
+                <span className="v-kbd">Ctrl+Z</span>
               </button>
               <button onClick={() => exec(() => document.execCommand('redo'))} className={rowCls}>
                 <span>Redo</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+Y</span>
+                <span className="v-kbd">Ctrl+Y</span>
               </button>
-              <div className="my-1 border-t border-[var(--border-subtle)]" />
+              <div className="my-1 mx-1 border-t border-[var(--border-subtle)]" />
               <button onClick={() => exec(() => document.execCommand('cut'))} className={rowCls}>
                 <span>Cut</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+X</span>
+                <span className="v-kbd">Ctrl+X</span>
               </button>
               <button onClick={() => exec(() => document.execCommand('copy'))} className={rowCls}>
                 <span>Copy</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+C</span>
+                <span className="v-kbd">Ctrl+C</span>
               </button>
               <button onClick={() => exec(() => document.execCommand('paste'))} className={rowCls}>
                 <span>Paste</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+V</span>
+                <span className="v-kbd">Ctrl+V</span>
               </button>
               <button onClick={() => exec(() => document.execCommand('selectAll'))} className={rowCls}>
                 <span>Select All</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+A</span>
+                <span className="v-kbd">Ctrl+A</span>
               </button>
             </>
           )}
@@ -159,13 +159,13 @@ export const AppMenu: React.FC<AppMenuProps> = ({
             <>
               <button onClick={() => exec(onToggleSidebar)} className={rowCls}>
                 <span>Toggle Sidebar</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+Shift+B</span>
+                <span className="v-kbd">Ctrl+Shift+B</span>
               </button>
               <button onClick={() => exec(onOpenSearch)} className={rowCls}>
                 <span>Command Palette</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+K</span>
+                <span className="v-kbd">Ctrl+K</span>
               </button>
-              <div className="my-1 border-t border-[var(--border-subtle)]" />
+              <div className="my-1 mx-1 border-t border-[var(--border-subtle)]" />
               <button
                 onClick={() =>
                   exec(() => {
@@ -176,7 +176,7 @@ export const AppMenu: React.FC<AppMenuProps> = ({
                 className={rowCls}
               >
                 <span>Toggle Full Screen</span>
-                <span className="text-[11.5px] text-[var(--text-muted)]">F11</span>
+                <span className="v-kbd">F11</span>
               </button>
             </>
           )}
@@ -189,7 +189,7 @@ export const AppMenu: React.FC<AppMenuProps> = ({
               <button onClick={() => exec(onGoForward)} className={rowCls}>
                 <span>Forward</span>
               </button>
-              <div className="my-1 border-t border-[var(--border-subtle)]" />
+              <div className="my-1 mx-1 border-t border-[var(--border-subtle)]" />
               <button onClick={() => exec(() => onNavigate('chat'))} className={rowCls}>
                 <span>Chats</span>
               </button>
@@ -213,7 +213,7 @@ export const AppMenu: React.FC<AppMenuProps> = ({
               <button onClick={() => exec(onOpenSettings)} className={rowCls}>
                 <span>Configure BYOK Providers</span>
               </button>
-              <div className="my-1 border-t border-[var(--border-subtle)]" />
+              <div className="my-1 mx-1 border-t border-[var(--border-subtle)]" />
               <button
                 onClick={() =>
                   exec(() => void window.vesper.openExternal('https://modelcontextprotocol.io'))

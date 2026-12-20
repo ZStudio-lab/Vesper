@@ -144,8 +144,9 @@ fun ModelPickerSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = palette.bgElevated,
+        containerColor = palette.bgCanvas,
         contentColor = palette.textPrimary,
+        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ) {
         Column(
@@ -161,9 +162,9 @@ fun ModelPickerSheet(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Choose a model",
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 23.sp,
+                        fontFamily = FontFamily.SansSerif,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 21.sp,
                         color = palette.textPrimary
                     )
                     Text(
@@ -521,8 +522,9 @@ fun SettingsSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = palette.bgElevated,
+        containerColor = palette.bgCanvas,
         contentColor = palette.textPrimary,
+        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ) {
         Column(
@@ -539,9 +541,9 @@ fun SettingsSheet(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Settings",
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 24.sp,
+                        fontFamily = FontFamily.SansSerif,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 22.sp,
                         color = palette.textPrimary
                     )
                     Text(
@@ -664,7 +666,7 @@ fun SettingsSheet(
             containerColor = palette.bgElevated,
             titleContentColor = palette.textPrimary,
             textContentColor = palette.textSecondary,
-            shape = RoundedCornerShape(20.dp),
+            shape = RoundedCornerShape(14.dp),
             title = {
                 Text("Delete all local data?", fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
             },
@@ -771,10 +773,10 @@ private fun AboutTab(currentAppVersion: String) {
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = "Vesper",
-            fontFamily = FontFamily.Serif,
-            fontWeight = FontWeight.Medium,
-            fontSize = 32.sp,
-            lineHeight = 36.sp,
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 28.sp,
+            lineHeight = 34.sp,
             color = palette.textPrimary
         )
         Spacer(modifier = Modifier.height(4.dp))
@@ -838,7 +840,7 @@ private fun AboutTab(currentAppVersion: String) {
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = "Typeset in Inter, JetBrains Mono, and Newsreader.",
+            text = "Typeset in system sans-serif and monospace.",
             fontSize = 11.sp,
             color = palette.textMuted,
             textAlign = TextAlign.Center
@@ -893,8 +895,8 @@ private fun AboutTab(currentAppVersion: String) {
         Spacer(modifier = Modifier.height(18.dp))
         Text(
             text = "Software is better when it's built in the open.",
-            fontFamily = FontFamily.Serif,
-            fontSize = 14.sp,
+            fontFamily = FontFamily.SansSerif,
+            fontSize = 13.5.sp,
             lineHeight = 20.sp,
             color = palette.textSecondary,
             textAlign = TextAlign.Center
@@ -2143,8 +2145,9 @@ fun ArtifactViewerSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        containerColor = palette.bgElevated,
+        containerColor = palette.bgCanvas,
         contentColor = palette.textPrimary,
+        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ) {
         Column(
@@ -2161,9 +2164,9 @@ fun ArtifactViewerSheet(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = artifact.title,
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 19.sp,
+                        fontFamily = FontFamily.SansSerif,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 17.sp,
                         color = palette.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

@@ -26,6 +26,6 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:text="@string/widget_prompt_hint"
-        android:textColor="#AEACA4"
+        android:textColor="#AEAEAE"
         android:textSize="14sp" />
 </LinearLayout>

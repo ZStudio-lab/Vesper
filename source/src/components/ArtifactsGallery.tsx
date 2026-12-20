@@ -43,12 +43,13 @@ export const ArtifactsGallery: React.FC<ArtifactsGalleryProps> = ({
 
   return (
     <div className="h-full overflow-y-auto px-8 py-8 max-w-5xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <h1 className="font-serif-claude text-3xl font-medium text-[var(--text-primary)]">
+          <div className="v-eyebrow mb-2">Workspace</div>
+          <h1 className="font-display text-[28px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
             Artifacts
           </h1>
-          <p className="text-[13.5px] text-[var(--text-secondary)] mt-1">
+          <p className="text-[13px] text-[var(--text-secondary)] mt-2">
             All interactive apps, diagrams, SVGs, and code generated across your chats.
           </p>
         </div>
@@ -65,7 +66,7 @@ export const ArtifactsGallery: React.FC<ArtifactsGalleryProps> = ({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] py-16 text-center">
+        <div className="rounded-xl border border-dashed border-[var(--border-default)] py-16 text-center">
           <Layers className="w-10 h-10 text-[var(--text-muted)] mx-auto mb-3" />
           <p className="text-[14.5px] font-medium text-[var(--text-primary)]">No artifacts yet</p>
           <p className="text-[13px] text-[var(--text-muted)] mt-1">
@@ -78,13 +79,13 @@ export const ArtifactsGallery: React.FC<ArtifactsGalleryProps> = ({
             <button
               key={a.id}
               onClick={() => onOpenArtifactInChat(a.conversationId, a)}
-              className="text-left rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] p-4 transition-all space-y-3"
+              className="text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] p-4 transition-colors space-y-3"
             >
               <div className="flex items-center justify-between">
                 <div className="w-8 h-8 rounded-lg bg-[var(--bg-surface)] flex items-center justify-center">
                   {iconFor(a.type)}
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[11px] uppercase text-[var(--text-muted)]">
+                <span className="px-1.5 py-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
                   {a.type} · v{a.version}
                 </span>
               </div>

@@ -132,9 +132,9 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
     if (t === 'react') return <Sparkles className="w-4 h-4 text-[var(--accent)]" />;
     if (t === 'svg') return <ImageIcon className="w-4 h-4 text-[var(--accent)]" />;
     if (t === 'mermaid') return <Layers className="w-4 h-4 text-[var(--accent)]" />;
-    if (t === 'markdown' || t === 'docx') return <FileText className="w-4 h-4 text-[#4B9CFF]" />;
-    if (t === 'xlsx') return <Table2 className="w-4 h-4 text-[#34D399]" />;
-    if (t === 'pptx') return <Presentation className="w-4 h-4 text-[#F97316]" />;
+    if (t === 'markdown' || t === 'docx') return <FileText className="w-4 h-4 text-[var(--accent)]" />;
+    if (t === 'xlsx') return <Table2 className="w-4 h-4 text-[var(--success)]" />;
+    if (t === 'pptx') return <Presentation className="w-4 h-4 text-[var(--warning)]" />;
     if (t === 'video') return <Play className="w-4 h-4 text-[var(--accent)]" />;
     return <Code2 className="w-4 h-4 text-[var(--accent)]" />;
   };
@@ -175,11 +175,13 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
   return (
     <div className="h-full overflow-y-auto px-8 py-8 max-w-5xl mx-auto">
-      {/* Top Header: Serif Title + Search Pill */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-        <h1 className="font-serif-claude text-[28px] font-normal text-[var(--text-primary)] tracking-tight">
-          Your library
-        </h1>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <div className="v-eyebrow mb-2">Workspace</div>
+          <h1 className="font-display text-[28px] font-semibold leading-none text-[var(--text-primary)] tracking-[-0.03em]">
+            Your library
+          </h1>
+        </div>
 
         <div className="relative w-full sm:w-64">
           <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -190,7 +192,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             placeholder="Search"
             className="w-full pl-8 pr-14 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--border-strong)]"
           />
-          <span className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[10px] text-[var(--text-muted)] font-mono-claude pointer-events-none">
+          <span className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[10px] text-[var(--text-muted)] font-mono pointer-events-none">
             Ctrl F
           </span>
         </div>
@@ -213,7 +215,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               onClick={() => setTab(id)}
               className={`pb-2.5 -mb-[11px] border-b-2 transition-colors ${
                 tab === id
-                  ? 'border-[var(--text-primary)] text-[var(--text-primary)] font-medium'
+                  ? 'border-[var(--accent)] text-[var(--text-primary)] font-medium'
                   : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -235,7 +237,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 <ChevronDown className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               </button>
               {templateMenuOpen && (
-                <div className="absolute right-0 top-full mt-1 z-50 w-44 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-1 text-[12.5px]">
+                <div className="v-popover absolute right-0 top-full mt-1 z-50 w-44 p-1 text-[12.5px]">
                   {(
                     [
                       ['all', 'All Types'],
@@ -258,10 +260,8 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                         setTypeFilter(val);
                         setTemplateMenuOpen(false);
                       }}
-                      className={`w-full text-left px-2.5 py-1.5 rounded-lg transition-colors ${
-                        typeFilter === val
-                          ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+                      className={`v-menu-item ${
+                        typeFilter === val ? '!bg-[var(--bg-active)] !text-[var(--text-primary)] font-medium' : ''
                       }`}
                     >
                       {lbl}
@@ -306,7 +306,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             <button
               type="button"
               onClick={() => setTab('tasks')}
-              className="flex items-center gap-1 px-3 py-1 rounded-lg bg-[var(--text-primary)] text-[var(--bg-canvas)] font-medium hover:opacity-90 transition-opacity"
+              className="flex items-center gap-1 px-3 py-1 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] font-medium hover:bg-[var(--accent-hover)] transition-colors"
             >
               <span>New</span>
               <ChevronDown className="w-3.5 h-3.5" />
@@ -370,13 +370,13 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         <>
           {/* Make something new */}
           <div className="mb-7">
-            <div className="text-[12px] text-[var(--text-muted)] mb-2.5">Make something new</div>
+            <div className="v-eyebrow v-eyebrow-xs mb-3">Make something new</div>
             <div className="flex flex-wrap gap-3.5">
               {[
-                { mode: 'docs' as const, label: 'Docs', bg: 'bg-[#164A8A]', Icon: FileText, beta: false },
-                { mode: 'slides' as const, label: 'Slides', bg: 'bg-[#6E2D13]', Icon: Presentation, beta: false },
-                { mode: 'sheets' as const, label: 'Sheets', bg: 'bg-[#16532B]', Icon: Table2, beta: true },
-                { mode: 'design' as const, label: 'Design', bg: 'bg-[#422875]', Icon: Palette, beta: false },
+                { mode: 'docs' as const, label: 'Docs', bg: 'bg-gradient-to-br from-[#3b5cf6] to-[#2438a8]', Icon: FileText, beta: false },
+                { mode: 'slides' as const, label: 'Slides', bg: 'bg-gradient-to-br from-[#f97316] to-[#b8450c]', Icon: Presentation, beta: false },
+                { mode: 'sheets' as const, label: 'Sheets', bg: 'bg-gradient-to-br from-[#10b981] to-[#047857]', Icon: Table2, beta: true },
+                { mode: 'design' as const, label: 'Design', bg: 'bg-gradient-to-br from-[#8b5cf6] to-[#5b21b6]', Icon: Palette, beta: false },
               ].map(({ mode, label, bg, Icon, beta }) => (
                 <button
                   key={label}
@@ -402,7 +402,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           </div>
 
           {filteredArtifacts.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] py-16 text-center">
+            <div className="rounded-xl border border-dashed border-[var(--border-default)] py-16 text-center">
               <Layers className="w-10 h-10 text-[var(--text-muted)] mx-auto mb-3" />
               <p className="text-[14.5px] font-medium text-[var(--text-primary)]">No artifacts yet</p>
               <p className="text-[13px] text-[var(--text-muted)] mt-1">
@@ -514,7 +514,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             </p>
             <button
               onClick={() => setCreatingTask(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--accent)] text-white text-[13px] font-medium hover:bg-[var(--accent-hover)]"
+              className="v-btn v-btn-primary !px-3.5 !py-2"
             >
               <Plus className="w-4 h-4" />
               New Task
@@ -575,7 +575,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 </button>
                 <button
                   onClick={handleCreateTask}
-                  className="px-4 py-1.5 rounded-lg bg-[var(--accent)] text-white text-[13px] font-medium"
+                  className="px-4 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[13px] font-medium"
                 >
                   Save Task
                 </button>
@@ -584,7 +584,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           )}
 
           {tasks.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] py-14 text-center">
+            <div className="rounded-xl border border-dashed border-[var(--border-default)] py-14 text-center">
               <Clock className="w-9 h-9 text-[var(--text-muted)] mx-auto mb-2.5" />
               <p className="text-[14px] font-medium text-[var(--text-primary)]">No tasks yet</p>
               <p className="text-[12.5px] text-[var(--text-muted)] mt-1">
@@ -616,14 +616,14 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       onClick={() => onRunTaskNow(t)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white text-[12.5px] font-medium hover:bg-[var(--accent-hover)]"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] text-[12.5px] font-medium hover:bg-[var(--accent-hover)]"
                     >
                       <Play className="w-3.5 h-3.5" />
                       Run now
                     </button>
                     <button
                       onClick={() => onDeleteTask(t.id)}
-                      className="p-2 rounded-xl text-[var(--text-muted)] hover:text-red-500 hover:bg-[var(--bg-hover)]"
+                      className="p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--bg-hover)]"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -643,7 +643,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             </p>
             <button
               onClick={() => setCreatingStyle(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--accent)] text-white text-[13px] font-medium hover:bg-[var(--accent-hover)]"
+              className="v-btn v-btn-primary !px-3.5 !py-2"
             >
               <Plus className="w-4 h-4" />
               New Style
@@ -683,7 +683,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 </button>
                 <button
                   onClick={handleCreateStyle}
-                  className="px-4 py-1.5 rounded-lg bg-[var(--accent)] text-white text-[13px] font-medium"
+                  className="px-4 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[13px] font-medium"
                 >
                   Create Style
                 </button>
@@ -714,7 +714,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 {!s.isBuiltin && (
                   <button
                     onClick={() => onDeleteStyle(s.id)}
-                    className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-red-500 hover:bg-[var(--bg-hover)]"
+                    className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--bg-hover)]"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

@@ -219,7 +219,7 @@ function isPointVisibleOnAnyDisplay(x: number, y: number, w: number, h: number):
 function createMainWindow() {
   const settings = store.getSettings();
   const startsInAuth = !settings.offlineBypassed && !store.getGitHubToken();
-  const bg = startsInAuth ? '#161614' : settings.theme === 'light' ? '#FAF9F5' : '#1F1F1D';
+  const bg = startsInAuth ? '#0c0c0c' : settings.theme === 'light' ? '#f6f7f9' : '#0c0c0c';
   const savedBounds = !startsInAuth ? settings.windowBounds : undefined;
   const width = startsInAuth ? 480 : Math.max(880, savedBounds?.width || 1280);
   const height = startsInAuth ? 520 : Math.max(600, savedBounds?.height || 840);

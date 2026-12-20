@@ -84,7 +84,7 @@ fun VesperMark(
                 .clip(shape)
                 .background(
                     Brush.linearGradient(
-                        colors = listOf(Color(0xFFE48463), Color(0xFFC86342))
+                        colors = listOf(Color(0xFF6B8FFF), Color(0xFF3B5CF6))
                     )
                 )
                 .border(1.dp, Color.White.copy(alpha = 0.16f), shape),
@@ -93,7 +93,7 @@ fun VesperMark(
             Image(
                 painter = painterResource(id = R.drawable.ic_vesper_mark),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(Color(0xFFFAF9F5)),
+                colorFilter = ColorFilter.tint(Color(0xFFFAFAFA)),
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(size * 0.64f)
             )

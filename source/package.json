@@ -2,7 +2,7 @@
   "name": "vesper-desktop",
   "version": "1.2.5",
   "license": "GPL-3.0-or-later",
-  "description": "Vesper - Fast BYOK Desktop AI Client inspired 1:1 by Claude Desktop",
+  "description": "Vesper - Fast open-source BYOK desktop AI client and coding workspace",
   "main": "dist-electron/electron/main.js",
   "scripts": {
     "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && npm run build:electron && electron .\"",
@@ -15,7 +15,6 @@
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
     "@fontsource/jetbrains-mono": "^5.3.1",
-    "@fontsource/newsreader": "^5.3.1",
     "@modelcontextprotocol/sdk": "^1.12.0",
     "firebase": "^13.5.0",
     "highlight.js": "^11.11.1",

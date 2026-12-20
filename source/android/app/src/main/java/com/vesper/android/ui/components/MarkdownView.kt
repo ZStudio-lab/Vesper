@@ -65,12 +65,11 @@ private val NUMBERED_ITEM_RE = Regex("""^(\d+\.)\s+(.*)$""")
 @Composable
 fun MarkdownView(
     markdown: String,
-    useSerifProse: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalVesperPalette.current
     val blocks = remember(markdown) { parseMarkdown(markdown) }
-    val proseFont = if (useSerifProse) FontFamily.Serif else FontFamily.SansSerif
+    val proseFont = FontFamily.SansSerif
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -164,8 +163,8 @@ fun MarkdownView(
                         Text(
                             text = parseInline(block.text, palette),
                             fontFamily = proseFont,
-                            fontSize = 15.5.sp,
-                            lineHeight = 24.5.sp,
+                            fontSize = 15.sp,
+                            lineHeight = 23.5.sp,
                             color = palette.textPrimary
                         )
                     }
@@ -191,8 +190,8 @@ private fun CodeBlockCard(lang: String, code: String) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .border(1.dp, palette.borderSubtle, RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(10.dp))
+            .border(1.dp, palette.borderSubtle, RoundedCornerShape(10.dp))
             .background(palette.codeBg)
     ) {
         Row(

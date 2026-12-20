@@ -58,12 +58,15 @@ const CodeBlock: React.FC<{
 
   return (
     <div
-      className="my-3 max-w-full rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[#171715] text-[#ECEBE4]"
-      style={{ fontFamily: 'var(--font-sans)' }}
+      className="my-3 max-w-full rounded-xl overflow-hidden border border-[var(--border-default)] shadow-[var(--shadow-tile)]"
+      style={{ backgroundColor: 'var(--code-block-bg)', color: 'var(--code-block-text)' }}
     >
-      <div className="flex items-center justify-between px-3.5 py-1.5 bg-[#21211E] border-b border-white/10 text-[12px] text-[#A6A59E]">
-        <span className="font-mono-claude lowercase">{language || 'text'}</span>
-        <div className="flex items-center gap-1.5">
+      <div
+        className="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.06] text-[11px] text-[#9aa3b2]"
+        style={{ backgroundColor: 'var(--code-block-header)' }}
+      >
+        <span className="font-mono uppercase tracking-[0.1em]">{language || 'text'}</span>
+        <div className="flex items-center gap-1">
           {canPreviewArtifact && (
             <button
               onClick={() =>
@@ -74,7 +77,7 @@ const CodeBlock: React.FC<{
                   code
                 )
               }
-              className="flex items-center gap-1 px-2 py-0.5 rounded hover:bg-white/10 text-[#D97757] transition-colors"
+              className="flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-white/10 text-[var(--code-accent)] transition-colors"
               title="Open in Artifacts pane"
             >
               <ExternalLink className="w-3 h-3" />
@@ -83,8 +86,8 @@ const CodeBlock: React.FC<{
           )}
           <button
             onClick={() => setWrap((v) => !v)}
-            className={`p-1 rounded hover:bg-white/10 transition-colors ${
-              wrap ? 'text-[#D97757]' : ''
+            className={`p-1 rounded-md hover:bg-white/10 transition-colors ${
+              wrap ? 'text-[var(--code-accent)]' : 'hover:text-white'
             }`}
             title="Toggle line wrapping"
           >
@@ -92,7 +95,7 @@ const CodeBlock: React.FC<{
           </button>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1 px-2 py-0.5 rounded hover:bg-white/10 hover:text-white transition-colors"
+            className="flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-white/10 hover:text-white transition-colors"
           >
             {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -100,7 +103,7 @@ const CodeBlock: React.FC<{
         </div>
       </div>
       <pre
-        className={`p-3.5 text-[13px] leading-relaxed font-mono-claude m-0 max-w-full ${
+        className={`p-3.5 text-[12.5px] leading-relaxed font-mono m-0 max-w-full ${
           wrap ? 'whitespace-pre-wrap break-words' : 'overflow-x-auto'
         }`}
       >
@@ -116,37 +119,37 @@ const CALLOUT_STYLES: Record<
 > = {
   NOTE: {
     label: 'Note',
-    border: 'border-sky-500/40',
-    bg: 'bg-sky-500/10',
-    text: 'text-sky-400',
+    border: 'border-[#3b82f6]/30',
+    bg: 'bg-[#3b82f6]/[0.08]',
+    text: 'text-[#2563eb] dark:text-[#93c5fd]',
     Icon: Info,
   },
   TIP: {
     label: 'Tip',
-    border: 'border-emerald-500/40',
-    bg: 'bg-emerald-500/10',
-    text: 'text-emerald-400',
+    border: 'border-[#10b981]/30',
+    bg: 'bg-[#10b981]/[0.08]',
+    text: 'text-[#047857] dark:text-[#6ee7b7]',
     Icon: Lightbulb,
   },
   IMPORTANT: {
     label: 'Important',
-    border: 'border-violet-500/40',
-    bg: 'bg-violet-500/10',
-    text: 'text-violet-400',
+    border: 'border-[#8b5cf6]/30',
+    bg: 'bg-[#8b5cf6]/[0.08]',
+    text: 'text-[#6d28d9] dark:text-[#c4b5fd]',
     Icon: Flame,
   },
   WARNING: {
     label: 'Warning',
-    border: 'border-amber-500/40',
-    bg: 'bg-amber-500/10',
-    text: 'text-amber-400',
+    border: 'border-[#f59e0b]/35',
+    bg: 'bg-[#f59e0b]/[0.09]',
+    text: 'text-[#b45309] dark:text-[#fcd34d]',
     Icon: AlertTriangle,
   },
   CAUTION: {
     label: 'Caution',
-    border: 'border-red-500/40',
-    bg: 'bg-red-500/10',
-    text: 'text-red-400',
+    border: 'border-[#ef4444]/35',
+    bg: 'bg-[#ef4444]/[0.08]',
+    text: 'text-[#b91c1c] dark:text-[#fca5a5]',
     Icon: OctagonAlert,
   },
 };
@@ -272,11 +275,10 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
                   }}
                   title={href}
                   style={{
-                    fontFamily: 'var(--font-sans)',
                     textDecoration: 'none',
                     color: 'var(--text-muted)',
                   }}
-                  className="inline-flex items-center gap-1 px-2 py-[1px] mx-0.5 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] hover:!text-[var(--text-primary)] text-[11px] font-medium leading-tight align-baseline transition-colors max-w-[180px] truncate"
+                  className="inline-flex items-center gap-1 px-1.5 py-[1px] mx-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] hover:!text-[var(--text-primary)] font-mono text-[10.5px] leading-tight align-baseline transition-colors max-w-[180px] truncate"
                 >
                   <span className="truncate">{label}</span>
                 </a>

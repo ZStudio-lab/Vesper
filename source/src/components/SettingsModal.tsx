@@ -46,6 +46,7 @@ import {
 import { LANGUAGE_MODE_OPTIONS, SUPPORTED_LANGUAGES } from '../utils/i18n';
 import { DotLoader } from './DotLoader';
 import { VesperAbout } from './VesperAbout';
+import { VesperMark } from './VesperMark';
 
 export type SettingsSection =
   | 'account'
@@ -448,14 +449,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   }) => (
     <button
       type="button"
+      role="switch"
+      aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className={`w-10 h-5.5 rounded-full p-0.5 transition-colors shrink-0 ${
-        checked ? 'bg-[#2563EB]' : 'bg-[var(--bg-hover)] border border-[var(--border-strong)]'
+      className={`w-9 h-5 rounded-full p-0.5 transition-colors shrink-0 ${
+        checked ? 'bg-[var(--accent)]' : 'bg-[var(--bg-hover)] border border-[var(--border-default)]'
       }`}
     >
       <div
-        className={`w-4.5 h-4.5 rounded-full bg-white transition-transform ${
-          checked ? 'translate-x-4.5' : 'translate-x-0'
+        className={`w-4 h-4 rounded-full transition-transform ${
+          checked ? 'translate-x-4 bg-[var(--on-accent)]' : 'translate-x-0 bg-white'
         }`}
       />
     </button>
@@ -468,14 +471,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-[min(920px,88vw)] h-[min(86vh,740px)] rounded-[14px] border border-[var(--border-strong)]/60 bg-[var(--bg-canvas)] shadow-[0_24px_80px_rgba(0,0,0,0.65)] flex flex-col overflow-hidden"
+        className="w-[min(940px,90vw)] h-[min(86vh,760px)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[var(--shadow-panel)] flex flex-col overflow-hidden"
       >
-        {/* Top Bar matching Claude Desktop Settings modal */}
-        <div className="h-13 px-6 flex items-center justify-between border-b border-[var(--border-subtle)]/70 shrink-0">
-          <h1 className="text-[15.5px] font-semibold text-[var(--text-primary)]">Settings</h1>
+        {/* Settings top bar */}
+        <div className="h-13 px-5 flex items-center justify-between border-b border-[var(--border-subtle)] shrink-0">
+          <div className="flex items-center gap-2.5">
+            <VesperMark size={20} boxed />
+            <div className="flex items-center gap-2">
+              <h1 className="font-display text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
+                Settings
+              </h1>
+              <span className="v-chip !py-0 !text-[9.5px]">Preferences</span>
+            </div>
+          </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+            className="v-icon-btn"
             title="Close Settings"
           >
             <X className="w-4 h-4" />
@@ -484,15 +495,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
         <div className="flex-1 min-h-0 flex">
           {/* Left Navigation Rail */}
-          <aside className="w-[215px] shrink-0 border-r border-[var(--border-subtle)]/70 flex flex-col justify-between p-3 select-none">
+          <aside className="w-[224px] shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] flex flex-col justify-between p-3 select-none">
             <div className="space-y-3 overflow-y-auto">
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   value={navSearch}
                   onChange={(e) => setNavSearch(e.target.value)}
-                  placeholder="Search"
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-[var(--border-subtle)]/80 bg-[var(--bg-elevated)] text-[13px] outline-none focus:border-[var(--border-strong)]"
+                  placeholder="Find a setting"
+                  className="v-input !pl-8 !pr-3 !py-1.5"
                 />
               </div>
 
@@ -504,17 +515,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <React.Fragment key={item.id}>
                       <button
                         onClick={() => setSection(item.id)}
-                        className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors ${
+                        className={`relative w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors ${
                           active
-                            ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium'
-                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]/60 hover:text-[var(--text-primary)]'
+                            ? 'bg-[var(--bg-active)] text-[var(--text-primary)] font-medium'
+                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                         }`}
                       >
-                        <Icon className="w-4 h-4 shrink-0 opacity-85" />
+                        {active && (
+                          <span className="absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-[var(--accent)]" />
+                        )}
+                        <Icon
+                          className={`w-4 h-4 shrink-0 ${
+                            active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
+                          }`}
+                        />
                         <span>{item.label}</span>
                       </button>
                       {item.dividerAfter && !navSearch && (
-                        <div className="my-2.5 border-t border-[var(--border-subtle)]/70" />
+                        <div className="my-2.5 mx-1 border-t border-[var(--border-subtle)]" />
                       )}
                     </React.Fragment>
                   );
@@ -524,7 +542,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
             <button
               onClick={() => setSection('providers')}
-              className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+              className="flex items-center justify-between px-2.5 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[12.5px] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)] transition-colors"
             >
               <span>API keys</span>
               <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
@@ -532,7 +550,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </aside>
 
           {/* Right Content Area */}
-          <main className="flex-1 overflow-y-auto px-8 py-6">
+          <main className="flex-1 overflow-y-auto px-8 py-7">
             <div className="max-w-2xl space-y-6">
               {section === 'account' && (
                 <>
@@ -561,7 +579,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         />
                         <button
                           onClick={() => avatarInputRef.current?.click()}
-                          className="w-9 h-9 rounded-full bg-[#2563EB] text-white text-[13.5px] flex items-center justify-center font-semibold overflow-hidden hover:opacity-90 shrink-0"
+                          className="w-9 h-9 rounded-full bg-[var(--accent)] text-[var(--on-accent)] text-[13.5px] flex items-center justify-center font-semibold overflow-hidden hover:opacity-90 shrink-0"
                           title="Upload profile photo"
                         >
                           {settings.avatarDataUrl ? (
@@ -647,11 +665,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             setCopiedId(true);
                             setTimeout(() => setCopiedId(false), 1500);
                           }}
-                          className="flex items-center gap-2 text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-mono-claude"
+                          className="flex items-center gap-2 text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-mono"
                         >
                           <span>{vaultId}</span>
                           {copiedId ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-500" />
+                            <Check className="w-3.5 h-3.5 text-[var(--success)]" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -660,7 +678,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Cloud Sync Section matching Claude's "Two-step verification" layout */}
+                  {/* Cloud Sync section */}
                   <div className="pt-2">
                     <h2 className="text-[15.5px] font-semibold text-[var(--text-primary)]">
                       GitHub Cloud Sync
@@ -733,7 +751,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     </div>
                   </div>
 
-                  {/* Where you're logged in table matching screenshot */}
+                  {/* Devices & sessions */}
                   <div className="pt-2">
                     <div className="flex items-center justify-between gap-4 mb-3">
                       <h2 className="text-[15.5px] font-semibold text-[var(--text-primary)]">
@@ -761,7 +779,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         <span className="text-[var(--text-primary)] truncate">
                           Vesper Desktop (Wi...
                         </span>
-                        <span className="px-1.5 py-0.5 rounded bg-[#2563EB]/20 text-[#60A5FA] text-[10.5px] font-medium shrink-0">
+                        <span className="px-1.5 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] text-[10.5px] font-medium shrink-0">
                           Current
                         </span>
                       </div>
@@ -795,7 +813,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       Click any provider below to enter its API key or add custom endpoints.
                     </p>
                   </div>
-                  <span className="flex items-center gap-1.5 text-[12px] text-emerald-500">
+                  <span className="flex items-center gap-1.5 text-[12px] text-[var(--success)]">
                     <ShieldCheck className="w-4 h-4" />
                     {encryptionAvailable ? 'Windows DPAPI Encrypted' : 'Local Vault'}
                   </span>
@@ -824,7 +842,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           <div className="flex items-center gap-2 min-w-0">
                             <span
                               className={`w-2 h-2 rounded-full shrink-0 ${
-                                p.hasKey ? 'bg-emerald-500' : 'bg-[var(--text-muted)]/40'
+                                p.hasKey ? 'bg-[var(--success)]' : 'bg-[var(--text-muted)]/40'
                               }`}
                             />
                             <span className="text-[13px] font-medium truncate">{p.name}</span>
@@ -878,7 +896,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             <div className="flex items-center gap-2 min-w-0">
                               <span
                                 className={`w-2 h-2 rounded-full shrink-0 ${
-                                  p.hasKey ? 'bg-emerald-500' : 'bg-[var(--text-muted)]/40'
+                                  p.hasKey ? 'bg-[var(--success)]' : 'bg-[var(--text-muted)]/40'
                                 }`}
                               />
                               <span className="text-[13px] font-medium truncate">{p.name}</span>
@@ -964,13 +982,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             setCustomProviderMsg(err instanceof Error ? err.message : String(err));
                           }
                         }}
-                        className="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-[13px] font-medium hover:bg-[var(--accent-hover)] disabled:opacity-40"
+                        className="px-4 py-2 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] text-[13px] font-medium hover:bg-[var(--accent-hover)] disabled:opacity-40"
                       >
                         Add Provider
                       </button>
                     </div>
                     {customProviderMsg && (
-                      <div className="text-[12px] text-red-400">{customProviderMsg}</div>
+                      <div className="text-[12px] text-[var(--danger)]">{customProviderMsg}</div>
                     )}
                   </div>
                 )}
@@ -991,8 +1009,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             <span
                               className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${
                                 p.hasKey
-                                  ? 'bg-emerald-500/15 text-emerald-500'
-                                  : 'bg-amber-500/15 text-amber-500'
+                                  ? 'bg-[var(--success-soft)] text-[var(--success)]'
+                                  : 'bg-[var(--warning-soft)] text-[var(--warning)]'
                               }`}
                             >
                               {p.hasKey ? (p.keyPreview ? `Key: ${p.keyPreview}` : 'Ready') : 'No Key'}
@@ -1017,7 +1035,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                                   }));
                                 }
                               }}
-                              className="p-1.5 rounded-lg text-red-400 hover:bg-red-500/10"
+                              className="p-1.5 rounded-lg text-[var(--danger)] hover:bg-[var(--danger-soft)]"
                               title="Remove custom provider"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -1064,7 +1082,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                               </div>
                               <button
                                 onClick={() => void handleSaveKey(p.id)}
-                                className="px-3 py-2 rounded-xl bg-[var(--accent)] text-white text-[12.5px] font-medium hover:bg-[var(--accent-hover)] shrink-0"
+                                className="px-3 py-2 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] text-[12.5px] font-medium hover:bg-[var(--accent-hover)] shrink-0"
                               >
                                 Save
                               </button>
@@ -1470,7 +1488,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         });
                         setNewMemoryText('');
                       }}
-                      className="px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-[13px] font-medium"
+                      className="px-4 py-2 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] text-[13px] font-medium"
                     >
                       Remember
                     </button>
@@ -1487,7 +1505,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </span>
                       <button
                         onClick={() => void onDeleteMemory(m.id)}
-                        className="p-1 rounded hover:bg-[var(--bg-hover)] text-[var(--text-muted)] hover:text-red-500"
+                        className="p-1 rounded hover:bg-[var(--bg-hover)] text-[var(--text-muted)] hover:text-[var(--danger)]"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -1784,7 +1802,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         All chats, projects, memories, and API keys stay encrypted on your disk.
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-[12px] font-medium">
+                    <span className="px-2.5 py-1 rounded-full bg-[var(--success-soft)] text-[var(--success)] text-[12px] font-medium">
                       Active
                     </span>
                   </div>
@@ -1860,7 +1878,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             void onClearAllConversations();
                             setConfirmClear(false);
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-red-600 text-white text-[12.5px] font-medium"
+                          className="px-3 py-1.5 rounded-lg bg-[var(--danger)] text-white text-[12.5px] font-medium hover:opacity-90"
                         >
                           Confirm Delete
                         </button>
@@ -1868,7 +1886,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     ) : (
                       <button
                         onClick={() => setConfirmClear(true)}
-                        className="px-3 py-1.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 text-[13px]"
+                        className="px-3 py-1.5 rounded-lg border border-[var(--danger)]/40 text-[var(--danger)] hover:bg-[var(--danger)]/10 text-[13px]"
                       >
                         Delete...
                       </button>
@@ -1933,7 +1951,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             }}
                             className={`w-8 h-8 rounded-full text-[12px] font-medium transition-colors ${
                               isQuiet
-                                ? 'bg-[var(--accent)] text-white'
+                                ? 'bg-[var(--accent)] text-[var(--on-accent)]'
                                 : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
                             }`}
                           >
@@ -1999,7 +2017,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <h2 className="text-[17px] font-semibold text-[var(--text-primary)]">
                       Plugins &amp; MCP Servers
                     </h2>
-                    <p className="text-[12px] text-[var(--text-muted)] font-mono-claude mt-0.5">
+                    <p className="text-[12px] text-[var(--text-muted)] font-mono mt-0.5">
                       {mcpConfigPath || 'vesper_config.json'}
                     </p>
                   </div>
@@ -2024,7 +2042,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     </button>
                     <button
                       onClick={() => setAddingMcp(true)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white text-[12.5px] font-medium"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] text-[12.5px] font-medium"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Add Server
@@ -2052,7 +2070,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           className={`px-3 py-1 rounded-lg text-[12px] font-medium ${
                             installed
                               ? 'bg-[var(--bg-surface)] text-[var(--text-muted)]'
-                              : 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
+                              : 'bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)]'
                           }`}
                         >
                           {installed ? 'Added' : 'Install'}
@@ -2093,13 +2111,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           value={mcpCommand}
                           onChange={(e) => setMcpCommand(e.target.value)}
                           placeholder="Command"
-                          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] font-mono-claude outline-none"
+                          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] font-mono outline-none"
                         />
                         <input
                           value={mcpArgs}
                           onChange={(e) => setMcpArgs(e.target.value)}
                           placeholder="Arguments"
-                          className="sm:col-span-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] font-mono-claude outline-none"
+                          className="sm:col-span-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] font-mono outline-none"
                         />
                       </div>
                     ) : (
@@ -2107,7 +2125,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         value={mcpUrl}
                         onChange={(e) => setMcpUrl(e.target.value)}
                         placeholder="https://example.com/mcp"
-                        className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] font-mono-claude outline-none"
+                        className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] font-mono outline-none"
                       />
                     )}
                     <div className="flex justify-end gap-2">
@@ -2119,7 +2137,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       </button>
                       <button
                         onClick={() => void handleAddMcp()}
-                        className="px-4 py-1.5 rounded-lg bg-[var(--accent)] text-white text-[12.5px] font-medium"
+                        className="px-4 py-1.5 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[12.5px] font-medium"
                       >
                         Save &amp; Connect
                       </button>
@@ -2142,16 +2160,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             <span
                               className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${
                                 status === 'connected'
-                                  ? 'bg-emerald-500/15 text-emerald-500'
+                                  ? 'bg-[var(--success-soft)] text-[var(--success)]'
                                   : status === 'error'
-                                    ? 'bg-red-500/15 text-red-500'
+                                    ? 'bg-[var(--danger-soft)] text-[var(--danger)]'
                                     : 'bg-[var(--bg-surface)] text-[var(--text-muted)]'
                               }`}
                             >
                               {status}
                             </span>
                           </div>
-                          <div className="text-[12px] text-[var(--text-muted)] font-mono-claude truncate">
+                          <div className="text-[12px] text-[var(--text-muted)] font-mono truncate">
                             {cfg.transport === 'stdio'
                               ? `${cfg.command} ${(cfg.args || []).join(' ')}`
                               : cfg.url}
@@ -2176,7 +2194,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                                   setMcpNotice(err instanceof Error ? err.message : String(err))
                                 )
                               }
-                              className="px-2.5 py-1 rounded-lg bg-[var(--accent)] text-white text-[12px]"
+                              className="px-2.5 py-1 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[12px]"
                             >
                               Connect
                             </button>
@@ -2187,13 +2205,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                                 (err) => setMcpNotice(err instanceof Error ? err.message : String(err))
                               )
                             }
-                            className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-red-500"
+                            className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--danger)]"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </div>
-                      {st?.error && <div className="text-[12px] text-red-500">{st.error}</div>}
+                      {st?.error && <div className="text-[12px] text-[var(--danger)]">{st.error}</div>}
                     </div>
                   );
                 })}
@@ -2211,7 +2229,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       <div className="text-[14px] font-medium text-[var(--text-primary)]">
                         Active workspace folder
                       </div>
-                      <div className="text-[12.5px] text-[var(--text-muted)] font-mono-claude truncate">
+                      <div className="text-[12.5px] text-[var(--text-muted)] font-mono truncate">
                         {settings.workspaceFolder || 'None selected'}
                       </div>
                     </div>
@@ -2237,7 +2255,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     <div className="text-[14px] font-medium text-[var(--text-primary)]">
                       Desktop app version
                     </div>
-                    <div className="text-[13px] font-mono-claude text-[var(--text-muted)]">
+                    <div className="text-[13px] font-mono text-[var(--text-muted)]">
                       {appVersion}
                     </div>
                   </div>
@@ -2277,7 +2295,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                             type="button"
                             disabled={Boolean(updateInfo.installing)}
                             onClick={() => void handleInstallUpdateFromSettings()}
-                            className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[13px] font-medium disabled:opacity-60"
+                            className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] text-[13px] font-medium disabled:opacity-60"
                           >
                             {updateInfo.installing ? 'Downloading & launching…' : 'Download latest release'}
                           </button>
@@ -2286,16 +2304,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           <button
                             type="button"
                             onClick={() => void window.vesper.openExternal(updateInfo.releaseUrl!)}
-                            className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-[13px] font-medium"
+                            className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] text-[13px] font-medium"
                           >
                             Open release page
                           </button>
                         )}
                         {updateInfo.notice && (
-                          <span className="text-[12px] text-emerald-500">{updateInfo.notice}</span>
+                          <span className="text-[12px] text-[var(--success)]">{updateInfo.notice}</span>
                         )}
                         {updateInfo.error && (
-                          <span className="text-[12px] text-red-500">{updateInfo.error}</span>
+                          <span className="text-[12px] text-[var(--danger)]">{updateInfo.error}</span>
                         )}
                       </div>
                     )}
@@ -2343,7 +2361,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                         value={settings.quickEntryShortcut}
                         onChange={(e) => onUpdateSettings({ quickEntryShortcut: e.target.value })}
                         placeholder="Alt+Space"
-                        className="w-40 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[13px] font-mono-claude outline-none"
+                        className="w-40 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[13px] font-mono outline-none"
                       />
                       {settings.quickEntryShortcut && (
                         <button
@@ -2387,12 +2405,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
                   {showShortcutsSub && (
                     <div className="py-3 grid grid-cols-2 gap-2 text-[12.5px] bg-[var(--bg-elevated)] px-3 rounded-xl my-2">
-                      <div><kbd className="font-mono-claude">Ctrl+N</kbd> New chat</div>
-                      <div><kbd className="font-mono-claude">Ctrl+Shift+K</kbd> Search chats</div>
-                      <div><kbd className="font-mono-claude">Ctrl+,</kbd> Open Settings</div>
-                      <div><kbd className="font-mono-claude">Ctrl+/</kbd> Keyboard shortcuts</div>
-                      <div><kbd className="font-mono-claude">{settings.dictationShortcut || 'Ctrl+D'}</kbd> Toggle dictation</div>
-                      <div><kbd className="font-mono-claude">{settings.quickEntryShortcut || 'Alt+Space'}</kbd> Quick Entry</div>
+                      <div><kbd className="font-mono">Ctrl+N</kbd> New chat</div>
+                      <div><kbd className="font-mono">Ctrl+Shift+K</kbd> Search chats</div>
+                      <div><kbd className="font-mono">Ctrl+,</kbd> Open Settings</div>
+                      <div><kbd className="font-mono">Ctrl+/</kbd> Keyboard shortcuts</div>
+                      <div><kbd className="font-mono">{settings.dictationShortcut || 'Ctrl+D'}</kbd> Toggle dictation</div>
+                      <div><kbd className="font-mono">{settings.quickEntryShortcut || 'Alt+Space'}</kbd> Quick Entry</div>
                     </div>
                   )}
 

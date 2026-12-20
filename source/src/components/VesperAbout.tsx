@@ -105,7 +105,7 @@ export const VesperAbout: React.FC<VesperAboutProps> = ({ appVersion }) => {
 
   return (
     <div className="flex flex-col items-center px-2 pb-4 pt-5 text-center select-text">
-      <div className="font-mono-claude text-[12px] text-[var(--text-muted)]">Version {version}</div>
+      <div className="font-mono text-[12px] text-[var(--text-muted)]">Version {version}</div>
       <button
         type="button"
         onClick={() => openUrl('https://github.com/ZStudio-lab/Vesper/blob/main/LICENSE')}
@@ -116,10 +116,10 @@ export const VesperAbout: React.FC<VesperAboutProps> = ({ appVersion }) => {
 
       <div className="mt-6 flex flex-col items-center gap-2.5">
         <VesperMark size={50} />
-        <div className="font-serif-claude text-[32px] leading-none tracking-[-0.03em] text-[var(--text-primary)]">
+        <div className="font-display text-[32px] leading-none tracking-[-0.03em] text-[var(--text-primary)]">
           Vesper
         </div>
-        <div className="font-mono-claude text-[10px] uppercase tracking-[0.22em] text-[var(--text-muted)]">
+        <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--text-muted)]">
           Open-source AI workspace
         </div>
       </div>
@@ -131,7 +131,7 @@ export const VesperAbout: React.FC<VesperAboutProps> = ({ appVersion }) => {
         <button
           type="button"
           onClick={() => openUrl(website)}
-          className="font-mono-claude text-[12px] text-[var(--text-secondary)] underline-offset-2 hover:text-[var(--text-primary)] hover:underline"
+          className="font-mono text-[12px] text-[var(--text-secondary)] underline-offset-2 hover:text-[var(--text-primary)] hover:underline"
         >
           zstudio-lab.github.io/Vesper
         </button>
@@ -141,7 +141,7 @@ export const VesperAbout: React.FC<VesperAboutProps> = ({ appVersion }) => {
         <p>Vesper, the open-source AI workspace for Windows, Android, and the terminal.</p>
         <p>Free software under the GNU General Public License v3.0 or later. Free as in freedom.</p>
         <p className="text-[11px] text-[var(--text-muted)]">
-          Typeset in Inter, JetBrains Mono, and Newsreader.
+          Typeset in Inter and JetBrains Mono.
         </p>
         <button
           type="button"
@@ -153,7 +153,7 @@ export const VesperAbout: React.FC<VesperAboutProps> = ({ appVersion }) => {
       </div>
 
       <div className="mt-7 w-full max-w-[520px]">
-        <div className="font-mono-claude text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
           Built with &amp; inspired by
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2.5">
@@ -177,12 +177,12 @@ export const VesperAbout: React.FC<VesperAboutProps> = ({ appVersion }) => {
         </div>
       </div>
 
-      <p className="mt-7 font-serif-claude text-[14px] italic text-[var(--text-secondary)]">
+      <p className="mt-7 font-display text-[14px] italic text-[var(--text-secondary)]">
         Software is better when it&rsquo;s built in the open.
       </p>
 
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono-claude text-[10px] text-[var(--text-secondary)]">
+        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[10px] text-[var(--text-secondary)]">
           GPL-3.0-or-later
         </span>
         {CREDITS_NOTE.map(({ label, url }) => (
@@ -190,7 +190,7 @@ export const VesperAbout: React.FC<VesperAboutProps> = ({ appVersion }) => {
             key={label}
             type="button"
             onClick={() => openUrl(url)}
-            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono-claude text-[10px] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[10px] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
           >
             {label}
           </button>

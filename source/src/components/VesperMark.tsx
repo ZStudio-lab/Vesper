@@ -44,7 +44,7 @@ export const VesperMark: React.FC<VesperMarkProps> = ({
 
   const bars = size < 30 ? COMPACT_BARS : FULL_BARS;
   const scale = boxed ? 18 / 796 : 26 / 796;
-  const markColor = boxed ? '#FAF9F5' : 'var(--accent)';
+  const markColor = boxed ? '#FAFAFA' : 'var(--accent)';
   const animationClass =
     effectiveMode === 'streaming'
       ? 'animate-spin'
@@ -89,8 +89,8 @@ export const VesperMark: React.FC<VesperMarkProps> = ({
         </mask>
         {boxed && (
           <linearGradient id={gradId} x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#E48463" />
-            <stop offset="100%" stopColor="#C86342" />
+            <stop offset="0%" stopColor="#6b8fff" />
+            <stop offset="100%" stopColor="#3b5cf6" />
           </linearGradient>
         )}
       </defs>

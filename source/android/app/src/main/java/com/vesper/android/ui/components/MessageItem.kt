@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -50,6 +51,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -88,53 +90,67 @@ fun ChatMessageRow(
 @Composable
 private fun UserMessageRow(message: ChatMessage) {
     val palette = LocalVesperPalette.current
-    val bubbleShape = RoundedCornerShape(
-        topStart = 18.dp,
-        topEnd = 18.dp,
-        bottomStart = 18.dp,
-        bottomEnd = 6.dp
-    )
-    Column(
+    val cardShape = RoundedCornerShape(12.dp)
+    Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.End
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.Top
     ) {
-        if (message.attachments.isNotEmpty()) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier
-                    .horizontalScroll(rememberScrollState())
-                    .padding(bottom = 6.dp)
-            ) {
-                message.attachments.forEach { att ->
-                    AttachmentTile(att = att, onRemove = null, size = 78.dp)
-                }
-            }
-        }
-        if (message.content.isNotBlank()) {
-            Box(
-                modifier = Modifier
-                    .widthIn(max = 316.dp)
-                    .clip(bubbleShape)
-                    .background(palette.bgUserBubble)
-                    .padding(horizontal = 14.dp, vertical = 10.dp)
-            ) {
-                SelectionContainer {
-                    Text(
-                        text = message.content,
-                        fontSize = 15.sp,
-                        lineHeight = 22.sp,
-                        color = palette.textPrimary
-                    )
-                }
-            }
-        }
-        Spacer(modifier = Modifier.size(4.dp))
         Text(
-            text = formatMessageTime(message.createdAt),
-            fontSize = 10.5.sp,
+            text = "YOU",
+            fontFamily = FontFamily.Monospace,
+            fontSize = 9.sp,
+            fontWeight = FontWeight.Medium,
+            letterSpacing = 0.9.sp,
             color = palette.textMuted,
-            modifier = Modifier.padding(end = 4.dp)
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .width(34.dp)
+                .padding(top = 15.dp)
         )
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            if (message.attachments.isNotEmpty()) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .horizontalScroll(rememberScrollState())
+                        .padding(bottom = 2.dp)
+                ) {
+                    message.attachments.forEach { att ->
+                        AttachmentTile(att = att, onRemove = null, size = 78.dp)
+                    }
+                }
+            }
+            if (message.content.isNotBlank()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(cardShape)
+                        .background(palette.bgUserBubble)
+                        .border(1.dp, palette.borderSubtle, cardShape)
+                        .padding(horizontal = 14.dp, vertical = 11.dp)
+                ) {
+                    SelectionContainer {
+                        Text(
+                            text = message.content,
+                            fontSize = 15.sp,
+                            lineHeight = 22.sp,
+                            color = palette.textPrimary
+                        )
+                    }
+                }
+            }
+            Text(
+                text = formatMessageTime(message.createdAt),
+                fontFamily = FontFamily.Monospace,
+                fontSize = 10.sp,
+                color = palette.textMuted,
+                modifier = Modifier.padding(start = 2.dp)
+            )
+        }
     }
 }
 
@@ -147,6 +163,7 @@ private fun AssistantMessageRow(
     onRegenerate: () -> Unit,
     onOpenArtifact: (ArtifactItem) -> Unit
 ) {
+    val palette = LocalVesperPalette.current
     val content = message.content
     val isErrorContent = content.trimStart().startsWith("Error:")
 
@@ -155,13 +172,35 @@ private fun AssistantMessageRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.Top
     ) {
-        Box(
-            modifier = Modifier.size(24.dp),
-            contentAlignment = Alignment.Center
+        // Role gutter: boxed Vesper mark + label
+        Column(
+            modifier = Modifier.width(34.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            if (isStreaming) {
-                DotLoader(dots = 3, size = 24.dp)
+            Box(
+                modifier = Modifier
+                    .padding(top = 1.dp)
+                    .size(26.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(palette.bgElevated)
+                    .border(1.dp, palette.borderSubtle, RoundedCornerShape(8.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                if (isStreaming && content.isBlank()) {
+                    DotLoader(dots = 3, size = 20.dp)
+                } else {
+                    VesperMark(size = 14.dp)
+                }
             }
+            Text(
+                text = "VESPER",
+                fontFamily = FontFamily.Monospace,
+                fontSize = 8.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 0.8.sp,
+                color = palette.textMuted
+            )
         }
 
         Column(
@@ -189,7 +228,7 @@ private fun AssistantMessageRow(
                     )
                 }
                 content.isNotBlank() -> {
-                    MarkdownView(markdown = content, useSerifProse = true)
+                    MarkdownView(markdown = content)
                 }
                 isStreaming -> {
                     ThinkingStatusRow(
@@ -385,13 +424,13 @@ private fun ArtifactCard(
     onClick: () -> Unit
 ) {
     val palette = LocalVesperPalette.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(10.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(palette.bgElevated)
-            .border(1.dp, palette.accent.copy(alpha = 0.3f), shape)
+            .border(1.dp, palette.borderSubtle, shape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -438,7 +477,7 @@ private fun ArtifactCard(
 @Composable
 private fun ErrorCard(detail: String, onRetry: () -> Unit) {
     val palette = LocalVesperPalette.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(10.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()

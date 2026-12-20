@@ -5,8 +5,8 @@ import {
   Layers,
   MessageCircle,
   MessageSquarePlus,
-  MoreHorizontal,
   Plus,
+  Search,
   Sparkles,
   Wrench,
   X,
@@ -263,38 +263,39 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center pt-20 px-4"
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-start justify-center pt-20 px-4"
       onClick={onClose}
       onKeyDown={handleKeyDown}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl overflow-hidden"
+        className="v-panel w-full max-w-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Search Input */}
-        <div className="flex items-center gap-3 px-4 pt-3.5 pb-2">
+        {/* Search input */}
+        <div className="flex items-center gap-3 px-4 pt-3.5 pb-2.5">
+          <Search className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search"
-            className="flex-1 bg-transparent outline-none text-[15px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            placeholder="Search chats, artifacts, projects, and actions…"
+            className="flex-1 bg-transparent outline-none text-[14.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           />
-          <button onClick={onClose} className="p-1 rounded-lg hover:bg-[var(--bg-hover)]">
-            <X className="w-4 h-4 text-[var(--text-muted)]" />
+          <button onClick={onClose} className="v-icon-btn !w-7 !h-7">
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Filter Tabs (All | Artifacts | Chats | Projects | Sessions | Tasks | Scheduled) */}
-        <div className="flex items-center gap-1 px-4 pb-3 border-b border-[var(--border-subtle)] overflow-x-auto">
+        {/* Filter tabs */}
+        <div className="flex items-center gap-1 px-3.5 pb-2.5 border-b border-[var(--border-subtle)] overflow-x-auto">
           {TABS.map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`px-2.5 py-1 rounded-lg text-[12.5px] font-medium transition-colors shrink-0 ${
+              className={`px-2.5 py-1 rounded-md text-[11.5px] font-mono uppercase tracking-[0.06em] transition-colors shrink-0 ${
                 tab === t
-                  ? 'bg-[var(--bg-hover)] text-[var(--text-primary)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]'
               }`}
             >
               {t}
@@ -303,7 +304,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         </div>
 
         {/* Results */}
-        <div className="max-h-96 overflow-y-auto px-2.5 py-3 space-y-3">
+        <div className="max-h-[380px] overflow-y-auto px-2 py-2.5 space-y-3">
           {entries.length === 0 ? (
             <div className="py-12 text-center text-[13px] text-[var(--text-muted)]">
               No matching results.
@@ -314,9 +315,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               if (!items.length) return null;
               return (
                 <div key={sec}>
-                  <div className="px-2.5 mb-1 text-[11.5px] font-medium text-[var(--text-muted)]">
-                    {sec}
-                  </div>
+                  <div className="v-eyebrow v-eyebrow-xs px-2.5 py-1.5">{sec}</div>
                   <div className="space-y-0.5">
                     {items.map((item) => {
                       const flatIdx = entries.indexOf(item);
@@ -329,8 +328,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                             item.onRun();
                             onClose();
                           }}
-                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-colors ${
-                            isActive ? 'bg-[var(--bg-hover)]' : 'hover:bg-[var(--bg-hover)]/60'
+                          className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors ${
+                            isActive ? 'bg-[var(--bg-active)]' : 'hover:bg-[var(--bg-hover)]'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
@@ -341,11 +340,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                             ) : (
                               iconFor(item.kind)
                             )}
-                            <span className="text-[13.5px] text-[var(--text-primary)] truncate">
+                            <span className="text-[13px] text-[var(--text-primary)] truncate">
                               {item.label}
                             </span>
                             {item.sublabel && (
-                              <span className="text-[11px] text-[var(--text-muted)] truncate">
+                              <span className="text-[11.5px] text-[var(--text-muted)] truncate">
                                 · {item.sublabel}
                               </span>
                             )}
@@ -353,8 +352,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
                           {isActive && (
                             <span className="flex items-center gap-1.5 shrink-0 ml-2">
-                              <MoreHorizontal className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                              <span className="w-5 h-5 rounded-md bg-[var(--text-primary)] text-[var(--bg-canvas)] flex items-center justify-center">
+                              <span className="w-5 h-5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] flex items-center justify-center">
                                 <CornerDownLeft className="w-3 h-3" />
                               </span>
                             </span>
@@ -369,39 +367,27 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           )}
         </div>
 
-        {/* Keyboard Hints Footer (Image 5 exact layout) */}
-        <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
+        {/* Keyboard hints footer */}
+        <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/60 flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
           <div className="flex items-center gap-4 flex-wrap">
             <span className="flex items-center gap-1.5">
               Close
-              <kbd className="px-1.5 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[10.5px]">
-                Esc
-              </kbd>
+              <kbd className="v-kbd">Esc</kbd>
             </span>
             <span className="flex items-center gap-1.5">
               Change type
-              <kbd className="px-1.5 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[10.5px]">
-                ←
-              </kbd>
-              <kbd className="px-1.5 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[10.5px]">
-                →
-              </kbd>
+              <kbd className="v-kbd">←</kbd>
+              <kbd className="v-kbd">→</kbd>
             </span>
             <span className="flex items-center gap-1.5">
               Navigate
-              <kbd className="px-1.5 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[10.5px]">
-                ↑
-              </kbd>
-              <kbd className="px-1.5 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[10.5px]">
-                ↓
-              </kbd>
+              <kbd className="v-kbd">↑</kbd>
+              <kbd className="v-kbd">↓</kbd>
             </span>
           </div>
           <span className="flex items-center gap-1.5">
             Compose
-            <kbd className="px-1.5 py-0.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[10.5px]">
-              Tab
-            </kbd>
+            <kbd className="v-kbd">Tab</kbd>
           </span>
         </div>
       </div>

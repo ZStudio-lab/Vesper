@@ -66,20 +66,24 @@ fun ModernComposerBar(
     val hasProcessing = attachments.any { it.processingStatus != null }
     val canSend = (prompt.isNotBlank() || attachments.isNotEmpty()) && !hasProcessing
     
+    val cardShape = RoundedCornerShape(14.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(
-                elevation = 8.dp,
-                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-                clip = false
-            )
-            .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-            .background(palette.bgElevated)
+            .background(palette.bgCanvas)
             .navigationBarsPadding()
             .imePadding()
-            .padding(horizontal = 18.dp, vertical = 16.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
+      Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .shadow(6.dp, cardShape, clip = false)
+            .clip(cardShape)
+            .background(palette.bgElevated)
+            .border(1.dp, palette.borderSubtle, cardShape)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
+      ) {
         // Attachments row with improved preview
         AnimatedVisibility(
             visible = attachments.isNotEmpty(),
@@ -106,10 +110,7 @@ fun ModernComposerBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(palette.bgSurface)
-                .border(1.dp, palette.borderSubtle, RoundedCornerShape(20.dp))
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 4.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
@@ -125,7 +126,7 @@ fun ModernComposerBar(
                             else -> "Chat with Vesper..."
                         },
                         color = palette.textMuted,
-                        fontSize = 15.5.sp
+                        fontSize = 15.sp
                     )
                 }
                 BasicTextField(
@@ -133,8 +134,8 @@ fun ModernComposerBar(
                     onValueChange = onPromptChange,
                     textStyle = TextStyle(
                         color = palette.textPrimary,
-                        fontSize = 15.5.sp,
-                        lineHeight = 23.sp
+                        fontSize = 15.sp,
+                        lineHeight = 22.sp
                     ),
                     cursorBrush = SolidColor(palette.accent),
                     maxLines = 6,
@@ -144,8 +145,8 @@ fun ModernComposerBar(
             }
         }
         
-        Spacer(modifier = Modifier.height(12.dp))
-        
+        Spacer(modifier = Modifier.height(8.dp))
+
         // Control buttons row
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -273,6 +274,7 @@ fun ModernComposerBar(
                 }
             }
         }
+      }
     }
 }
 
@@ -288,8 +290,8 @@ private fun ModernIconButton(
     
     Box(
         modifier = Modifier
-            .size(38.dp)
-            .clip(CircleShape)
+            .size(34.dp)
+            .clip(RoundedCornerShape(10.dp))
             .background(
                 if (isActive) palette.accentSoft
                 else palette.bgSurface
@@ -297,7 +299,7 @@ private fun ModernIconButton(
             .border(
                 width = 1.dp,
                 color = if (isActive) palette.accent.copy(alpha = 0.3f) else palette.borderSubtle,
-                shape = CircleShape
+                shape = RoundedCornerShape(10.dp)
             )
             .clickable(
                 onClick = onClick,
@@ -335,17 +337,17 @@ private fun MicButton(
     
     Box(
         modifier = Modifier
-            .size(38.dp)
+            .size(34.dp)
+            .clip(RoundedCornerShape(10.dp))
             .graphicsLayer {
                 if (isListening) {
                     scaleX = scale
                     scaleY = scale
                 }
             }
-            .clip(CircleShape)
             .background(
                 when {
-                    isListening -> Color(0x28EF4444)
+                    isListening -> palette.dangerSoft
                     !isEnabled -> palette.bgSurface.copy(alpha = 0.5f)
                     else -> palette.bgSurface
                 }
@@ -361,7 +363,7 @@ private fun MicButton(
         Icon(
             if (isListening) Icons.Rounded.MicOff else Icons.Rounded.Mic,
             contentDescription = "Voice dictation",
-            tint = if (isListening) Color(0xFFEF4444) else palette.textSecondary,
+            tint = if (isListening) palette.danger else palette.textSecondary,
             modifier = Modifier.size(20.dp)
         )
     }
@@ -388,18 +390,22 @@ private fun SendButton(
     
     Box(
         modifier = Modifier
-            .size(42.dp)
-            .shadow(3.dp, CircleShape)
+            .size(36.dp)
             .clip(CircleShape)
             .background(
                 if (isStreaming) palette.textPrimary
                 else if (isEnabled) palette.accent
-                else palette.textMuted
+                else palette.bgSurface
+            )
+            .border(
+                1.dp,
+                if (isStreaming || isEnabled) Color.Transparent else palette.borderSubtle,
+                CircleShape
             )
             .clickable(
                 onClick = { if (isStreaming) onStop() else onSend() },
                 enabled = isEnabled || isStreaming,
-                indication = ripple(bounded = true, color = Color.White),
+                indication = ripple(bounded = true),
                 interactionSource = remember { MutableInteractionSource() }
             ),
         contentAlignment = Alignment.Center
@@ -415,8 +421,8 @@ private fun SendButton(
             Icon(
                 Icons.Rounded.ArrowUpward,
                 contentDescription = "Send",
-                tint = Color.White,
-                modifier = Modifier.size(20.dp)
+                tint = if (isEnabled) palette.onAccent else palette.textMuted,
+                modifier = Modifier.size(19.dp)
             )
         }
     }
@@ -445,13 +451,12 @@ private fun ModernAttachmentTile(
     Box(
         modifier = Modifier
             .size(90.dp)
-            .shadow(2.dp, RoundedCornerShape(16.dp))
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(
                 if (attachment.kind == "video") Color.Black.copy(alpha = 0.9f)
                 else palette.bgSurface
             )
-            .border(1.dp, palette.borderSubtle, RoundedCornerShape(16.dp))
+            .border(1.dp, palette.borderSubtle, RoundedCornerShape(10.dp))
     ) {
         // Preview image
         if (bitmap != null) {

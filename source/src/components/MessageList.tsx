@@ -44,6 +44,7 @@ import { parseMessageSegments } from '../utils/artifacts';
 import { replaceEmojiShortcodes } from '../utils/emoji';
 import { DotLoader } from './DotLoader';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { VesperMark } from './VesperMark';
 
 interface MessageListProps {
   messages: Message[];
@@ -219,7 +220,7 @@ const AssistantActivityGroup: React.FC<{
           onClick={() => {
             if (hasExpandableDetails) setExpanded(true);
           }}
-          className={`inline-flex items-center gap-1.5 h-[22px] text-[13px] px-1.5 -ml-1.5 rounded-lg text-[var(--text-muted)] transition-colors max-w-full ${
+          className={`inline-flex items-center gap-1.5 h-6 pl-1.5 pr-2 -ml-1.5 rounded-md border border-transparent hover:border-[var(--border-subtle)] text-[12px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors max-w-full ${
             hasExpandableDetails
               ? 'hover:text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]/45 cursor-pointer'
               : 'cursor-default'
@@ -241,7 +242,7 @@ const AssistantActivityGroup: React.FC<{
             <span className="text-[12px] text-[var(--text-muted)] shrink-0">{seconds}s</span>
           )}
           {hasExpandableDetails && (
-            <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+            <ChevronRight className="w-3 h-3 text-[var(--text-faint)] shrink-0" />
           )}
         </button>
       ) : (
@@ -256,7 +257,7 @@ const AssistantActivityGroup: React.FC<{
             <ChevronDown className="w-3.5 h-3.5" />
           </button>
 
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/45 divide-y divide-[var(--border-subtle)]/70 overflow-hidden">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)]/70 overflow-hidden">
             {nonPlanTools.map((tc) => {
               const rowOpen = expandedRowIds.has(tc.id);
               const isSearch = tc.toolName === 'web_search';
@@ -302,8 +303,8 @@ const AssistantActivityGroup: React.FC<{
                       {tc.status === 'running' && (
                         <span className="text-[var(--accent)] animate-pulse">Running…</span>
                       )}
-                      {tc.status === 'error' && <span className="text-red-500">Error</span>}
-                      {tc.status === 'denied' && <span className="text-amber-500">Denied</span>}
+                      {tc.status === 'error' && <span className="text-[var(--danger)]">Error</span>}
+                      {tc.status === 'denied' && <span className="text-[var(--warning)]">Denied</span>}
                       {rowOpen ? (
                         <ChevronDown className="w-3.5 h-3.5" />
                       ) : (
@@ -316,23 +317,23 @@ const AssistantActivityGroup: React.FC<{
                     <div className="px-3.5 py-2.5 border-t border-[var(--border-subtle)]/60 bg-[var(--bg-canvas)]/45 text-[12px] space-y-2 select-text">
                       {isEditDiff ? (
                         <div className="space-y-1.5">
-                          <pre className="p-2 rounded-lg bg-red-500/10 border border-red-500/20 overflow-x-auto font-mono-claude text-[11.5px] text-red-300 whitespace-pre-wrap">
+                          <pre className="p-2 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/25 overflow-x-auto font-mono text-[11.5px] text-[var(--danger)] whitespace-pre-wrap">
                             - {String(tc.args.target)}
                           </pre>
-                          <pre className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 overflow-x-auto font-mono-claude text-[11.5px] text-emerald-300 whitespace-pre-wrap">
+                          <pre className="p-2 rounded-lg bg-[var(--success-soft)] border border-[var(--success)]/25 overflow-x-auto font-mono text-[11.5px] text-[var(--success)] whitespace-pre-wrap">
                             + {String(tc.args.replacement ?? '')}
                           </pre>
                         </div>
                       ) : (
                         !isSearch &&
                         !isFetch && (
-                          <pre className="p-2 rounded-lg bg-[var(--code-bg)] overflow-x-auto font-mono-claude text-[11.5px]">
+                          <pre className="p-2 rounded-lg bg-[var(--code-bg)] overflow-x-auto font-mono text-[11.5px]">
                             {JSON.stringify(tc.args, null, 2)}
                           </pre>
                         )
                       )}
                       {tc.result !== undefined && (
-                        <pre className="p-2 rounded-lg bg-[var(--code-bg)] overflow-x-auto max-h-48 font-mono-claude text-[11.5px] whitespace-pre-wrap text-[var(--text-secondary)]">
+                        <pre className="p-2 rounded-lg bg-[var(--code-bg)] overflow-x-auto max-h-48 font-mono text-[11.5px] whitespace-pre-wrap text-[var(--text-secondary)]">
                           {tc.result}
                         </pre>
                       )}
@@ -447,7 +448,7 @@ const AskQuestionCard: React.FC<{
 
   if (locked) {
     return (
-      <div className="my-2.5 w-full max-w-[560px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 px-4 py-3">
+      <div className="my-2.5 w-full max-w-[560px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
         <div className="text-[12.5px] text-[var(--text-muted)] leading-snug">
           {question}
         </div>
@@ -459,7 +460,7 @@ const AskQuestionCard: React.FC<{
   }
 
   return (
-    <div className="my-3 w-full max-w-[520px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-sm">
+    <div className="my-3 w-full max-w-[560px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 shadow-[var(--shadow-tile)]">
       <div className="text-[14px] font-medium text-[var(--text-primary)] leading-snug mb-3">
         {question}
       </div>
@@ -484,7 +485,7 @@ const AskQuestionCard: React.FC<{
                 <span
                   className={`w-6 h-6 rounded-md flex items-center justify-center text-[11.5px] font-semibold shrink-0 border ${
                     isSelected
-                      ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
+                      ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--on-accent)]'
                       : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
                   }`}
                 >
@@ -538,7 +539,7 @@ const AskQuestionCard: React.FC<{
               type="button"
               onClick={submitCustom}
               disabled={!customText.trim()}
-              className="px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white text-[12.5px] font-medium disabled:opacity-40 hover:bg-[var(--accent-hover)] transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] text-[12.5px] font-medium disabled:opacity-40 hover:bg-[var(--accent-hover)] transition-colors"
             >
               Send
             </button>
@@ -547,7 +548,7 @@ const AskQuestionCard: React.FC<{
 
         {locked && selectedAnswer && !options.includes(selectedAnswer) && (
           <div className="flex items-center gap-3 px-2.5 py-2 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent)]/40">
-            <span className="w-6 h-6 rounded-md bg-[var(--accent)] border border-[var(--accent)] text-white flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-md bg-[var(--accent)] border border-[var(--accent)] text-[var(--on-accent)] flex items-center justify-center shrink-0">
               <Check className="w-3.5 h-3.5" />
             </span>
             <span className="text-[13.5px] text-[var(--text-primary)]">{selectedAnswer}</span>
@@ -581,11 +582,11 @@ const ToolCallCard: React.FC<{ tc: ToolCallRecord }> = ({ tc }) => {
           {steps.map((s, idx) => (
             <div key={idx} className="flex items-center gap-2 text-[12px]">
               {s.status === 'done' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <Check className="w-3.5 h-3.5 text-[var(--success)] shrink-0" />
               ) : s.status === 'in_progress' ? (
                 <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse mx-0.75 shrink-0" />
               ) : s.status === 'failed' ? (
-                <AlertCircle className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                <AlertCircle className="w-3.5 h-3.5 text-[var(--danger)] shrink-0" />
               ) : (
                 <span className="w-2 h-2 rounded-full border border-[var(--text-muted)] mx-0.75 shrink-0" />
               )}
@@ -625,10 +626,10 @@ const ToolCallCard: React.FC<{ tc: ToolCallRecord }> = ({ tc }) => {
             <span className="text-[var(--accent)] animate-pulse">Running…</span>
           )}
           {tc.status === 'completed' && (
-            <span className="text-emerald-600 dark:text-emerald-400">Done</span>
+            <span className="text-[var(--success)]">Done</span>
           )}
-          {tc.status === 'error' && <span className="text-red-500">Error</span>}
-          {tc.status === 'denied' && <span className="text-amber-500">Denied</span>}
+          {tc.status === 'error' && <span className="text-[var(--danger)]">Error</span>}
+          {tc.status === 'denied' && <span className="text-[var(--warning)]">Denied</span>}
           {open ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
         </span>
       </button>
@@ -639,10 +640,10 @@ const ToolCallCard: React.FC<{ tc: ToolCallRecord }> = ({ tc }) => {
               <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
                 Patch Preview
               </div>
-              <pre className="p-2 rounded-lg bg-red-500/10 border border-red-500/20 overflow-x-auto font-mono-claude text-[11.5px] text-red-300 whitespace-pre-wrap">
+              <pre className="p-2 rounded-lg bg-[var(--danger-soft)] border border-[var(--danger)]/25 overflow-x-auto font-mono text-[11.5px] text-[var(--danger)] whitespace-pre-wrap">
                 - {String(tc.args.target)}
               </pre>
-              <pre className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 overflow-x-auto font-mono-claude text-[11.5px] text-emerald-300 whitespace-pre-wrap">
+              <pre className="p-2 rounded-lg bg-[var(--success-soft)] border border-[var(--success)]/25 overflow-x-auto font-mono text-[11.5px] text-[var(--success)] whitespace-pre-wrap">
                 + {String(tc.args.replacement ?? '')}
               </pre>
             </div>
@@ -651,7 +652,7 @@ const ToolCallCard: React.FC<{ tc: ToolCallRecord }> = ({ tc }) => {
               <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1">
                 Arguments
               </div>
-              <pre className="p-2 rounded-lg bg-[var(--code-bg)] overflow-x-auto font-mono-claude text-[11.5px]">
+              <pre className="p-2 rounded-lg bg-[var(--code-bg)] overflow-x-auto font-mono text-[11.5px]">
                 {JSON.stringify(tc.args, null, 2)}
               </pre>
             </div>
@@ -661,7 +662,7 @@ const ToolCallCard: React.FC<{ tc: ToolCallRecord }> = ({ tc }) => {
               <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] mb-1">
                 Result
               </div>
-              <pre className="p-2 rounded-lg bg-[var(--code-bg)] overflow-x-auto max-h-48 font-mono-claude text-[11.5px] whitespace-pre-wrap">
+              <pre className="p-2 rounded-lg bg-[var(--code-bg)] overflow-x-auto max-h-48 font-mono text-[11.5px] whitespace-pre-wrap">
                 {tc.result}
               </pre>
             </div>
@@ -736,7 +737,7 @@ export const MessageList: React.FC<MessageListProps> = ({
 
   return (
     <div
-      className="w-full min-w-0 max-w-[780px] mx-auto px-5 py-6 space-y-6"
+      className="w-full min-w-0 max-w-[820px] mx-auto px-5 py-7 space-y-7"
       onClick={() => retryPickerMsgId && setRetryPickerMsgId(null)}
     >
       {messages.map((msg, msgIndex) => {
@@ -747,7 +748,11 @@ export const MessageList: React.FC<MessageListProps> = ({
         if (msg.role === 'user') {
           const isEditing = editingId === msg.id;
           return (
-            <div key={msg.id} className="group flex flex-col items-end">
+            <div key={msg.id} className="group grid grid-cols-[52px_minmax(0,1fr)] gap-x-4">
+              <div className="pt-2.5 v-eyebrow v-eyebrow-xs text-[var(--text-muted)] select-none">
+                You
+              </div>
+              <div className="flex flex-col items-end min-w-0">
               {msg.attachments && msg.attachments.length > 0 && (
                 <div className="flex flex-wrap justify-end gap-2 mb-2 max-w-[85%]">
                   {msg.attachments.map((att) =>
@@ -793,18 +798,18 @@ export const MessageList: React.FC<MessageListProps> = ({
               )}
 
               {isEditing ? (
-                <div className="w-full max-w-[85%] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3 space-y-2">
+                <div className="w-full max-w-[92%] rounded-xl border border-[var(--accent)]/50 bg-[var(--bg-elevated)] p-3 space-y-2 shadow-[var(--shadow-tile)]">
                   <textarea
                     value={editDraft}
                     onChange={(e) => setEditDraft(e.target.value)}
                     rows={3}
-                    className="w-full bg-transparent outline-none resize-none text-[14.5px] text-[var(--text-primary)] select-text"
+                    className="w-full bg-transparent outline-none resize-none text-[14px] leading-relaxed text-[var(--text-primary)] select-text"
                     autoFocus
                   />
                   <div className="flex justify-end gap-2">
                     <button
                       onClick={() => setEditingId(null)}
-                      className="px-3 py-1 rounded-lg text-[12.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                      className="v-btn v-btn-ghost"
                     >
                       Cancel
                     </button>
@@ -813,39 +818,40 @@ export const MessageList: React.FC<MessageListProps> = ({
                         if (editDraft.trim()) onEditUserMessage(msg.id, editDraft.trim());
                         setEditingId(null);
                       }}
-                      className="px-3 py-1 rounded-lg text-[12.5px] font-medium bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]"
+                      className="v-btn v-btn-primary"
                     >
-                      Save & Resend
+                      Save &amp; Resend
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="relative max-w-[85%] rounded-2xl bg-[var(--bg-user-bubble)] px-4 py-2.5 text-[14.5px] leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap select-text">
+                <div className="relative max-w-[92%] rounded-xl border border-[var(--border-default)] bg-[var(--bg-user-bubble)] px-4 py-2.5 text-[14px] leading-relaxed text-[var(--text-primary)] whitespace-pre-wrap select-text shadow-[var(--shadow-tile)]">
                   {replaceEmojiShortcodes(msg.content)}
                 </div>
               )}
 
               {!isEditing && !isStreaming && (
-                <div className="mt-1 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="mt-1.5 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   <button
                     onClick={() => handleCopy(msg.id, msg.content)}
-                    className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                    className="v-icon-btn !w-6 !h-6"
                     title="Copy"
                   >
-                    {copiedId === msg.id ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedId === msg.id ? <Check className="w-3.5 h-3.5 text-[var(--success)]" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                   <button
                     onClick={() => {
                       setEditDraft(msg.content);
                       setEditingId(msg.id);
                     }}
-                    className="p-1 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                    className="v-icon-btn !w-6 !h-6"
                     title="Edit & resend"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
                 </div>
               )}
+              </div>
             </div>
           );
         }
@@ -858,14 +864,19 @@ export const MessageList: React.FC<MessageListProps> = ({
           : '';
 
         return (
-          <div key={msg.id} className="group flex items-start gap-3.5">
-            <div className="shrink-0 w-[22px] h-[22px] flex items-center justify-center">
-              {isMsgStreaming && (
-                <DotLoader variant={hasRunningTool ? 'four' : 'three'} size={22} />
-              )}
+          <div key={msg.id} className="group grid grid-cols-[52px_minmax(0,1fr)] gap-x-4">
+            <div className="pt-0.5 flex flex-col items-start gap-1 select-none min-w-0">
+              <span className="w-6 h-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center shrink-0">
+                {isMsgStreaming && hasRunningTool ? (
+                  <DotLoader variant="four" size={14} />
+                ) : (
+                  <VesperMark size={14} />
+                )}
+              </span>
+              <span className="v-eyebrow v-eyebrow-xs text-[var(--text-secondary)]">Vesper</span>
             </div>
 
-            <div className="vesper-message-content flex-1 min-w-0">
+            <div className="vesper-message-content min-w-0 pt-0.5">
               {msg.toolCalls
                 ?.filter((tc) => tc.toolName === 'update_task_plan')
                 .slice(-1)
@@ -935,7 +946,7 @@ export const MessageList: React.FC<MessageListProps> = ({
                               onClick={() => {
                                 if (matchedArtifact) onSelectArtifact(matchedArtifact);
                               }}
-                              className={`my-3 w-full max-w-md flex items-center justify-between gap-3 p-3.5 rounded-2xl border text-left transition-all ${
+                              className={`my-3 w-full max-w-md flex items-center justify-between gap-3 p-3 rounded-xl border text-left transition-colors ${
                                 isSelected
                                   ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                                   : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] shadow-xs'
@@ -997,7 +1008,7 @@ export const MessageList: React.FC<MessageListProps> = ({
                         onClick={() => {
                           if (matchedArtifact) onSelectArtifact(matchedArtifact);
                         }}
-                        className={`my-3 w-full max-w-md flex items-center justify-between gap-3 p-3.5 rounded-2xl border text-left transition-all ${
+                        className={`my-3 w-full max-w-md flex items-center justify-between gap-3 p-3 rounded-xl border text-left transition-colors ${
                           isSelected
                             ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                             : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] shadow-xs'
@@ -1034,7 +1045,7 @@ export const MessageList: React.FC<MessageListProps> = ({
               )}
 
               {msg.error && (
-                <div className="mt-2 flex items-start gap-2.5 p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-[13px] text-red-600 dark:text-red-400 select-text">
+                <div className="mt-2 flex items-start gap-2.5 p-3 rounded-xl border border-[var(--danger)]/30 bg-[var(--danger-soft)] text-[13px] text-[var(--danger)] select-text">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span className="break-words">{msg.error}</span>
                 </div>
@@ -1080,7 +1091,7 @@ export const MessageList: React.FC<MessageListProps> = ({
                       key={tc.id}
                       type="button"
                       onClick={() => onSelectArtifact(matched)}
-                      className={`my-3 w-full max-w-md flex items-center justify-between gap-3 p-3.5 rounded-2xl border text-left transition-all ${
+                      className={`my-3 w-full max-w-md flex items-center justify-between gap-3 p-3 rounded-xl border text-left transition-colors ${
                         isSelected
                           ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
                           : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] shadow-xs'
@@ -1117,25 +1128,25 @@ export const MessageList: React.FC<MessageListProps> = ({
 
               {!isMsgStreaming && (msg.content || msg.error) && (
                 <div className="mt-2 flex items-center justify-between text-[11.5px] text-[var(--text-muted)]">
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-0.5">
                     {totalVersions > 1 && (
-                      <div className="flex items-center gap-0.5 mr-1 px-1.5 py-0.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11.5px] text-[var(--text-secondary)]">
+                      <div className="flex items-center gap-0.5 mr-1.5 px-1 py-0.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-mono text-[10.5px] text-[var(--text-secondary)]">
                         <button
                           disabled={activeVerIdx <= 0}
                           onClick={() => onSwitchVersion(msg.id, activeVerIdx - 1)}
-                          className="p-0.5 disabled:opacity-30 hover:text-[var(--text-primary)]"
+                          className="p-0.5 rounded disabled:opacity-30 hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
                         >
-                          <ChevronLeft className="w-3.5 h-3.5" />
+                          <ChevronLeft className="w-3 h-3" />
                         </button>
-                        <span className="px-1 font-medium">
-                          {activeVerIdx + 1} / {totalVersions}
+                        <span className="px-1 tabular-nums">
+                          {activeVerIdx + 1}/{totalVersions}
                         </span>
                         <button
                           disabled={activeVerIdx >= totalVersions - 1}
                           onClick={() => onSwitchVersion(msg.id, activeVerIdx + 1)}
-                          className="p-0.5 disabled:opacity-30 hover:text-[var(--text-primary)]"
+                          className="p-0.5 rounded disabled:opacity-30 hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
                         >
-                          <ChevronRight className="w-3.5 h-3.5" />
+                          <ChevronRight className="w-3 h-3" />
                         </button>
                       </div>
                     )}
@@ -1147,11 +1158,11 @@ export const MessageList: React.FC<MessageListProps> = ({
                     >
                       <button
                         onClick={() => handleCopy(msg.id, msg.content)}
-                        className="p-1.5 rounded-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                        className="v-icon-btn !w-7 !h-7"
                         title="Copy"
                       >
                         {copiedId === msg.id ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-500" />
+                          <Check className="w-3.5 h-3.5 text-[var(--success)]" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
@@ -1159,8 +1170,8 @@ export const MessageList: React.FC<MessageListProps> = ({
 
                       <button
                         onClick={() => toggleSpeak(msg.id, msg.content)}
-                        className={`p-1.5 rounded-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] ${
-                          speakingId === msg.id ? 'text-[var(--accent)]' : ''
+                        className={`v-icon-btn !w-7 !h-7 ${
+                          speakingId === msg.id ? '!text-[var(--accent)]' : ''
                         }`}
                         title={speakingId === msg.id ? 'Stop reading' : 'Read aloud'}
                       >
@@ -1178,8 +1189,8 @@ export const MessageList: React.FC<MessageListProps> = ({
                             [msg.id]: prev[msg.id] === 'up' ? null : 'up',
                           }))
                         }
-                        className={`p-1.5 rounded-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] ${
-                          feedback[msg.id] === 'up' ? 'text-[var(--accent)]' : ''
+                        className={`v-icon-btn !w-7 !h-7 ${
+                          feedback[msg.id] === 'up' ? '!text-[var(--accent)]' : ''
                         }`}
                         title="Good response"
                       >
@@ -1193,8 +1204,8 @@ export const MessageList: React.FC<MessageListProps> = ({
                             [msg.id]: prev[msg.id] === 'down' ? null : 'down',
                           }))
                         }
-                        className={`p-1.5 rounded-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] ${
-                          feedback[msg.id] === 'down' ? 'text-red-400' : ''
+                        className={`v-icon-btn !w-7 !h-7 ${
+                          feedback[msg.id] === 'down' ? '!text-[var(--danger)]' : ''
                         }`}
                         title="Needs improvement"
                       >
@@ -1204,7 +1215,7 @@ export const MessageList: React.FC<MessageListProps> = ({
                       <div className="flex items-center">
                         <button
                           onClick={() => onRegenerate(msg.id)}
-                          className="p-1.5 rounded-l-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                          className="v-icon-btn !w-7 !h-7 !rounded-r-none"
                           title="Retry"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
@@ -1214,7 +1225,7 @@ export const MessageList: React.FC<MessageListProps> = ({
                             e.stopPropagation();
                             setRetryPickerMsgId(retryPickerMsgId === msg.id ? null : msg.id);
                           }}
-                          className="px-0.5 py-1.5 rounded-r-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                          className="v-icon-btn !w-4 !h-7 !rounded-l-none"
                           title="Retry with another model"
                         >
                           <ChevronDown className="w-3 h-3" />
@@ -1223,7 +1234,7 @@ export const MessageList: React.FC<MessageListProps> = ({
 
                       <button
                         onClick={() => onForkFromMessage(msg.id)}
-                        className="p-1.5 rounded-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                        className="v-icon-btn !w-7 !h-7"
                         title="Fork chat from here"
                       >
                         <GitBranch className="w-3.5 h-3.5" />
@@ -1231,10 +1242,10 @@ export const MessageList: React.FC<MessageListProps> = ({
 
                       {retryPickerMsgId === msg.id && (
                         <div
-                          className="absolute left-12 bottom-8 z-40 w-64 max-h-64 overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-xl py-1.5"
+                          className="v-popover absolute left-12 bottom-9 z-40 w-64 max-h-64 overflow-y-auto p-1.5"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <div className="px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                          <div className="v-eyebrow v-eyebrow-xs px-2.5 py-1.5">
                             Retry with model
                           </div>
                           {providers
@@ -1247,10 +1258,10 @@ export const MessageList: React.FC<MessageListProps> = ({
                                     setRetryPickerMsgId(null);
                                     onRegenerate(msg.id, p.id, m.id);
                                   }}
-                                  className="w-full flex items-center justify-between px-3 py-1.5 text-left text-[12.5px] text-[var(--text-primary)] hover:bg-[var(--bg-hover)]"
+                                  className="v-menu-item justify-between"
                                 >
                                   <span className="truncate">{m.name}</span>
-                                  <span className="text-[10.5px] text-[var(--text-muted)] ml-2">
+                                  <span className="font-mono text-[10px] text-[var(--text-muted)] ml-2 shrink-0">
                                     {p.name}
                                   </span>
                                 </button>
@@ -1262,11 +1273,11 @@ export const MessageList: React.FC<MessageListProps> = ({
                   </div>
 
                   {showUsageStats && msg.usage?.outputTokens && (
-                    <span className="text-[11px] text-[var(--text-muted)]">
+                    <span className="font-mono text-[10.5px] text-[var(--text-faint)] tabular-nums shrink-0">
                       {cleanModelLabel}
                       {msg.usage.outputTokens ? ` · ${msg.usage.outputTokens} tok` : ''}
                       {msg.usage.durationMs && msg.usage.outputTokens
-                        ? ` (${Math.round((msg.usage.outputTokens / msg.usage.durationMs) * 1000)} tok/s)`
+                        ? ` · ${Math.round((msg.usage.outputTokens / msg.usage.durationMs) * 1000)} tok/s`
                         : ''}
                     </span>
                   )}

@@ -1786,10 +1786,10 @@ export const App: React.FC = () => {
       dir={isRtl ? 'rtl' : 'ltr'}
       className="h-screen w-screen flex overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]"
     >
-      {/* Left Sidebar (Image 1 Layout) */}
+      {/* Shell: icon rail + collapsible panel (Sidebar) */}
       <Sidebar
         collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed(true)}
+        onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
         workspaceMode={workspaceMode}
         onChangeWorkspaceMode={(m) => applyInteractionMode(m, m === 'code')}
         canGoBack={navIdx > 0}
@@ -1876,22 +1876,22 @@ export const App: React.FC = () => {
         mcpStates={mcpStates}
       />
 
-      {/* Main Content Area (Image 2 Layout — seamless borderless header) */}
+      {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col h-full">
-        <header className="h-11 px-3 flex items-center justify-between drag-region shrink-0">
+        <header className="h-12 px-3 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] drag-region shrink-0">
           <div className="flex items-center gap-1 min-w-0 no-drag">
             {sidebarCollapsed && (
               <>
                 <button
                   onClick={() => setMenuOpen((v) => !v)}
-                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                  className="v-icon-btn"
                   title="Menu"
                 >
                   <Menu className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setSidebarCollapsed(false)}
-                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                  className="v-icon-btn"
                   title="Expand sidebar"
                 >
                   <PanelLeft className="w-4 h-4" />
@@ -1899,7 +1899,7 @@ export const App: React.FC = () => {
                 <button
                   onClick={goBack}
                   disabled={navIdx <= 0}
-                  className="p-1 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] disabled:opacity-30"
+                  className="v-icon-btn"
                   title="Back"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -1907,43 +1907,66 @@ export const App: React.FC = () => {
                 <button
                   onClick={goForward}
                   disabled={navIdx >= navHistory.length - 1}
-                  className="p-1 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] disabled:opacity-30 mr-2"
+                  className="v-icon-btn mr-1"
                   title="Forward"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
+                <span className="w-px h-4 bg-[var(--border-subtle)] mr-1.5 shrink-0" />
               </>
             )}
 
-            {activeNav === 'chat' && activeConversation && (
-              <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-[13.5px] font-medium text-[var(--text-primary)] truncate max-w-[300px]">
-                  {activeConversation.title}
+            {activeNav === 'chat' ? (
+              activeConversation ? (
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="v-eyebrow hidden md:inline shrink-0">Thread</span>
+                  <span className="text-[13.5px] font-medium text-[var(--text-primary)] truncate max-w-[300px]">
+                    {activeConversation.title}
+                  </span>
+                  {!incognitoMode && (
+                    <button
+                      onClick={() => {
+                        const updated = {
+                          ...activeConversation,
+                          starred: !activeConversation.starred,
+                        };
+                        void window.vesper.upsertConversation(updated).then(setConversations);
+                      }}
+                      className="p-1 rounded-md hover:bg-[var(--bg-hover)] text-[var(--text-muted)]"
+                      title="Star chat"
+                    >
+                      <Star
+                        className={`w-3.5 h-3.5 ${
+                          activeConversation.starred ? 'fill-[var(--accent)] text-[var(--accent)]' : ''
+                        }`}
+                      />
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="v-eyebrow">New thread</span>
+                  {incognitoMode && <span className="v-chip">Incognito</span>}
+                </div>
+              )
+            ) : (
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="v-eyebrow truncate">
+                  Workspace
+                  <span className="mx-1.5 text-[var(--text-faint)]">/</span>
+                  {activeNav === 'projects'
+                    ? ui.projects
+                    : activeNav === 'library'
+                      ? ui.library
+                      : activeNav === 'explore'
+                        ? ui.explore
+                        : ui.plugins}
                 </span>
-                {!incognitoMode && (
-                  <button
-                    onClick={() => {
-                      const updated = {
-                        ...activeConversation,
-                        starred: !activeConversation.starred,
-                      };
-                      void window.vesper.upsertConversation(updated).then(setConversations);
-                    }}
-                    className="p-1 rounded-md hover:bg-[var(--bg-hover)] text-[var(--text-muted)]"
-                    title="Star chat"
-                  >
-                    <Star
-                      className={`w-3.5 h-3.5 ${
-                        activeConversation.starred ? 'fill-[var(--accent)] text-[var(--accent)]' : ''
-                      }`}
-                    />
-                  </button>
-                )}
               </div>
             )}
 
             {currentProject && (
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] text-[11.5px] font-medium">
+              <span className="v-chip v-chip-accent shrink-0">
                 <FolderKanban className="w-3 h-3" />
                 {currentProject.name}
               </span>
@@ -1952,15 +1975,15 @@ export const App: React.FC = () => {
             {(coworkMode || workspaceMode === 'code') && (
               <button
                 onClick={() => void handlePickWorkspaceFolder()}
-                className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11.5px] transition-colors ${
+                className={`flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-mono transition-colors shrink-0 ${
                   settings.workspaceFolder
-                    ? 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                    : 'bg-amber-500/12 border-amber-500/35 text-amber-400 hover:bg-amber-500/20'
+                    ? 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
+                    : 'v-tone v-tone-orange'
                 }`}
                 title={settings.workspaceFolder || 'Choose local workspace folder for Code / Cowork'}
               >
                 <FolderOpen className="w-3 h-3 text-[var(--accent)]" />
-                <span>
+                <span className="max-w-[140px] truncate">
                   {settings.workspaceFolder
                     ? settings.workspaceFolder.split(/[/\\]/).pop()
                     : 'Select folder'}
@@ -1969,7 +1992,7 @@ export const App: React.FC = () => {
             )}
           </div>
 
-          <div className="flex items-center gap-1 no-drag">
+          <div className="flex items-center gap-1 no-drag shrink-0">
             {activeNav === 'chat' && (workspaceMode === 'code' || coworkMode) && (
               <button
                 onClick={() => {
@@ -1977,10 +2000,10 @@ export const App: React.FC = () => {
                   setArtifactFullscreen(false);
                   setWorkspacePanelOpen((v) => !v);
                 }}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium mr-1 transition-colors ${
+                className={`flex items-center gap-1.5 h-7 px-2.5 rounded-lg border text-[11.5px] font-medium mr-1 transition-colors ${
                   workspacePanelOpen && !activeArtifact
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+                    ? 'bg-[var(--accent-soft)] border-transparent text-[var(--accent)]'
+                    : 'bg-transparent border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                 }`}
                 title="Toggle Files, Git Changes & Terminal panel"
               >
@@ -1992,7 +2015,7 @@ export const App: React.FC = () => {
             {activeNav === 'chat' && activeConversation && (
               <button
                 onClick={handleExportChat}
-                className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                className="v-icon-btn"
                 title="Export conversation as Markdown"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -2007,14 +2030,15 @@ export const App: React.FC = () => {
                     curr ? null : conversationArtifacts[conversationArtifacts.length - 1]
                   );
                 }}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium mr-1 transition-colors ${
+                className={`flex items-center gap-1.5 h-7 px-2.5 rounded-lg border text-[11.5px] font-medium mr-1 transition-colors ${
                   activeArtifact
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+                    ? 'bg-[var(--accent-soft)] border-transparent text-[var(--accent)]'
+                    : 'bg-transparent border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                 }`}
+                title="Toggle artifacts panel"
               >
                 <Layers className="w-3.5 h-3.5" />
-                <span>{conversationArtifacts.length}</span>
+                <span className="font-mono">{conversationArtifacts.length}</span>
               </button>
             )}
 
@@ -2027,26 +2051,26 @@ export const App: React.FC = () => {
                 setActiveArtifact(null);
                 setActiveNav('chat');
               }}
-              className={`p-1.5 rounded-lg transition-colors mr-1 ${
-                incognitoMode
-                  ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+              className={`v-icon-btn mr-1 ${
+                incognitoMode ? '!bg-[var(--accent-soft)] !text-[var(--accent)]' : ''
               }`}
               title={incognitoMode ? 'Incognito chat active (not saved)' : 'Start temporary incognito chat'}
             >
               <Ghost className="w-4 h-4" />
             </button>
 
+            <span className="w-px h-4 bg-[var(--border-subtle)] mx-1 shrink-0" />
+
             <button
               onClick={() => window.vesper.windowControl('minimize')}
-              className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+              className="w-8 h-7 rounded-md flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
               title="Minimize"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={() => window.vesper.windowControl('maximize')}
-              className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+              className="w-8 h-7 rounded-md flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
               title={isMaximized ? 'Restore' : 'Maximize'}
             >
               {isMaximized ? (
@@ -2057,7 +2081,7 @@ export const App: React.FC = () => {
             </button>
             <button
               onClick={() => window.vesper.windowControl('close')}
-              className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-red-500 hover:text-white transition-colors"
+              className="w-8 h-7 rounded-md flex items-center justify-center text-[var(--text-secondary)] hover:bg-[#e5484d] hover:text-white transition-colors"
               title="Close to tray"
             >
               <X className="w-3.5 h-3.5" />
@@ -2114,36 +2138,49 @@ export const App: React.FC = () => {
             onOpenMcpSettings={() => setSettingsTab('mcp')}
           />
         ) : activeNav === 'explore' ? (
-          <div className="h-full overflow-y-auto px-8 py-8 max-w-4xl mx-auto">
-            <div className="flex items-center gap-2.5 mb-2">
-              <Sparkles className="w-6 h-6 text-[var(--accent)]" />
-              <h1 className="font-serif-claude text-3xl font-normal text-[var(--text-primary)]">
-                Explore Vesper
-              </h1>
-              <span className="px-2 py-0.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
-                Beta
-              </span>
-            </div>
-            <p className="text-[13.5px] text-[var(--text-secondary)] mb-6">
-              Jump-start chats with curated workflows optimized for Artifacts, Cowork, and rich Markdown.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {EXPLORE_TEMPLATES.map((tpl) => (
-                <button
-                  key={tpl.title}
-                  onClick={() => {
-                    if (tpl.title.includes('Cowork')) setCoworkMode(true);
-                    navigateTo('chat', null);
-                    setDraftOverride(tpl.prompt);
-                  }}
-                  className="text-left rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] p-5 transition-all space-y-1.5"
-                >
-                  <div className="text-[15px] font-semibold text-[var(--text-primary)]">
-                    {tpl.title}
-                  </div>
-                  <div className="text-[13px] text-[var(--text-secondary)]">{tpl.desc}</div>
-                </button>
-              ))}
+          <div className="h-full overflow-y-auto">
+            <div className="relative px-8 py-10 max-w-4xl mx-auto">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-56 v-grid-bg opacity-70" />
+              <div className="relative">
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <span className="v-eyebrow">Explore</span>
+                  <span className="v-chip">Beta</span>
+                </div>
+                <h1 className="font-display text-[30px] font-semibold text-[var(--text-primary)] mb-2">
+                  Start from a workflow
+                </h1>
+                <p className="text-[13.5px] text-[var(--text-secondary)] mb-8 max-w-xl">
+                  Jump-start chats with curated prompts built for Artifacts, Cowork, and rich Markdown.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {EXPLORE_TEMPLATES.map((tpl, idx) => (
+                    <button
+                      key={tpl.title}
+                      onClick={() => {
+                        if (tpl.title.includes('Cowork')) setCoworkMode(true);
+                        navigateTo('chat', null);
+                        setDraftOverride(tpl.prompt);
+                      }}
+                      className="group text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] p-5 transition-colors"
+                    >
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="font-mono text-[10.5px] tracking-[0.1em] text-[var(--text-faint)]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center text-[var(--text-muted)] group-hover:text-[var(--accent)] group-hover:border-[var(--accent)]/40 transition-colors">
+                          <Sparkles className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <div className="text-[15px] font-semibold text-[var(--text-primary)] mb-1.5">
+                        {tpl.title}
+                      </div>
+                      <div className="text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                        {tpl.desc}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         ) : (
@@ -2151,30 +2188,65 @@ export const App: React.FC = () => {
             {!artifactFullscreen && (
               <div className="flex-1 min-w-0 flex flex-col h-full relative">
                 {!activeConversation ? (
-                  <div className="flex-1 flex flex-col items-center px-6 overflow-y-auto">
-                    <div className="pt-1 pb-4">
-                      <button
-                        onClick={() => setSettingsTab('providers')}
-                        className="px-3.5 py-1 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[12px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] transition-colors"
-                      >
-                        BYOK · {readyProvidersCount} provider{readyProvidersCount === 1 ? '' : 's'} ·{' '}
-                        <span className="text-[#6B9FFF] hover:underline">Manage keys</span>
-                      </button>
-                    </div>
-
-                    <div className="flex-1 flex flex-col items-center justify-center w-full pb-20">
-                      <div className="flex items-center gap-3 mb-6">
-                        <VesperMark size={30} />
-                        <h1 className="font-serif-claude text-[34px] font-normal tracking-tight text-[var(--text-primary)]">
-                          {incognitoMode
-                            ? 'Incognito thoughts'
-                            : workspaceMode === 'code'
-                              ? 'Code workspace'
-                              : settings.personalizedGreetings && (settings.callYou || settings.userName)
-                                ? `${getTimeThoughts(ui)}, ${settings.callYou || settings.userName}`
-                                : getTimeThoughts(ui)}
-                        </h1>
+                  <div className="relative flex-1 flex flex-col items-center overflow-y-auto">
+                    <div className="pointer-events-none absolute inset-0 v-home-glow" />
+                    <div className="pointer-events-none absolute inset-0 v-grid-bg" />
+                    <div className="relative w-full flex-1 flex flex-col items-center px-6 pb-12">
+                      {/* Status strip */}
+                      <div className="w-full max-w-[820px] flex items-center justify-between gap-3 pt-4 pb-1">
+                        <button
+                          onClick={() => setSettingsTab('providers')}
+                          className="v-chip !py-1 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
+                          title="Manage BYOK provider keys"
+                        >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              readyProvidersCount > 0 ? 'bg-[var(--success)]' : 'bg-[var(--warning)]'
+                            }`}
+                          />
+                          <span>BYOK · {readyProvidersCount} ready</span>
+                          <span className="text-[var(--text-faint)]">/</span>
+                          <span className="text-[var(--accent)]">Manage keys</span>
+                        </button>
+                        {mcpStates.some((s) => s.status === 'connected') && (
+                          <button
+                            onClick={() => setSettingsTab('mcp')}
+                            className="v-chip !py-1 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
+                            title="Connected MCP plugins"
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                            <span>
+                              MCP · {mcpStates.filter((s) => s.status === 'connected').length} connected
+                            </span>
+                          </button>
+                        )}
                       </div>
+
+                      <div className="flex-1 w-full flex flex-col items-center justify-center pb-14 pt-4">
+                        {/* Hero */}
+                        <div className="mb-7 flex flex-col items-center text-center">
+                          <div className="mb-4 w-14 h-14 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-elevated)] shadow-[var(--shadow-panel)] flex items-center justify-center">
+                            <VesperMark size={30} />
+                          </div>
+                          <div className="v-eyebrow mb-3">
+                            {incognitoMode
+                              ? 'Incognito session'
+                              : workspaceMode === 'code'
+                                ? 'Code workspace'
+                                : coworkMode
+                                  ? 'Cowork workspace'
+                                  : 'Vesper console'}
+                          </div>
+                          <h1 className="font-display text-[30px] sm:text-[34px] leading-[1.1] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+                            {incognitoMode
+                              ? 'Incognito thoughts'
+                              : workspaceMode === 'code'
+                                ? 'Code workspace'
+                                : settings.personalizedGreetings && (settings.callYou || settings.userName)
+                                  ? `${getTimeThoughts(ui)}, ${settings.callYou || settings.userName}`
+                                  : getTimeThoughts(ui)}
+                          </h1>
+                        </div>
 
                       <Composer
                         centered
@@ -2247,112 +2319,127 @@ export const App: React.FC = () => {
                         onOpenSettings={(tab = 'providers') => setSettingsTab(tab)}
                       />
 
-                      {/* Starter Chips OR Expanded Suggestion Drawer */}
+                      {/* Quick actions / starters */}
                       {workspaceMode === 'code' ? (
-                        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 max-w-[680px]">
-                          {[
-                            {
-                              label: settings.workspaceFolder ? 'Inspect codebase' : 'Select folder',
-                              icon: FolderOpen,
-                              action: () =>
-                                settings.workspaceFolder
-                                  ? setDraftOverride('List the files in this workspace and summarize the architecture.')
-                                  : void handlePickWorkspaceFolder(),
-                            },
-                            {
-                              label: 'Fix a bug',
-                              icon: Code2,
-                              action: () =>
-                                setDraftOverride('Search the workspace and help me diagnose and fix this issue: '),
-                            },
-                            {
-                              label: 'Review Git diff',
-                              icon: GitBranch,
-                              action: () =>
-                                setDraftOverride('Run git_status and git_diff on the workspace and review all current changes.'),
-                            },
-                            {
-                              label: 'Run tests & build',
-                              icon: Terminal,
-                              action: () =>
-                                setDraftOverride('Run the project tests and build command to check for errors.'),
-                            },
-                          ].map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <button
-                                key={item.label}
-                                onClick={item.action}
-                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-                              >
-                                <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
-                                <span>{item.label}</span>
-                              </button>
-                            );
-                          })}
+                        <div className="mt-6 w-full max-w-[680px] flex flex-col items-center gap-2.5">
+                          <span className="v-eyebrow v-eyebrow-xs">Code actions</span>
+                          <div className="flex flex-wrap items-center justify-center gap-2">
+                            {[
+                              {
+                                label: settings.workspaceFolder ? 'Inspect codebase' : 'Select folder',
+                                icon: FolderOpen,
+                                action: () =>
+                                  settings.workspaceFolder
+                                    ? setDraftOverride('List the files in this workspace and summarize the architecture.')
+                                    : void handlePickWorkspaceFolder(),
+                              },
+                              {
+                                label: 'Fix a bug',
+                                icon: Code2,
+                                action: () =>
+                                  setDraftOverride('Search the workspace and help me diagnose and fix this issue: '),
+                              },
+                              {
+                                label: 'Review Git diff',
+                                icon: GitBranch,
+                                action: () =>
+                                  setDraftOverride('Run git_status and git_diff on the workspace and review all current changes.'),
+                              },
+                              {
+                                label: 'Run tests & build',
+                                icon: Terminal,
+                                action: () =>
+                                  setDraftOverride('Run the project tests and build command to check for errors.'),
+                              },
+                            ].map((item) => {
+                              const Icon = item.icon;
+                              return (
+                                <button
+                                  key={item.label}
+                                  onClick={item.action}
+                                  className="group flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                                >
+                                  <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center shrink-0">
+                                    <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                                  </span>
+                                  <span>{item.label}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
                       ) : coworkMode ? (
-                        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 max-w-[680px]">
-                          {[
-                            {
-                              label: settings.workspaceFolder ? 'Analyze local folder' : 'Connect local folder',
-                              icon: FolderOpen,
-                              action: () =>
-                                settings.workspaceFolder
-                                  ? setDraftOverride('Inspect the files in the active folder and give me a structured summary and action plan.')
-                                  : void handlePickWorkspaceFolder(),
-                            },
-                            {
-                              label: 'Deep web research',
-                              icon: Sparkles,
-                              action: () =>
-                                setDraftOverride('Research the latest information using web search and synthesize a well-cited brief on: '),
-                            },
-                            {
-                              label: 'Draft & save spec',
-                              icon: PenLine,
-                              action: () =>
-                                setDraftOverride('Draft a comprehensive technical specification and save it as a workspace file.'),
-                            },
-                          ].map((item) => {
-                            const Icon = item.icon;
-                            return (
-                              <button
-                                key={item.label}
-                                onClick={item.action}
-                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-                              >
-                                <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
-                                <span>{item.label}</span>
-                              </button>
-                            );
-                          })}
+                        <div className="mt-6 w-full max-w-[680px] flex flex-col items-center gap-2.5">
+                          <span className="v-eyebrow v-eyebrow-xs">Cowork actions</span>
+                          <div className="flex flex-wrap items-center justify-center gap-2">
+                            {[
+                              {
+                                label: settings.workspaceFolder ? 'Analyze local folder' : 'Connect local folder',
+                                icon: FolderOpen,
+                                action: () =>
+                                  settings.workspaceFolder
+                                    ? setDraftOverride('Inspect the files in the active folder and give me a structured summary and action plan.')
+                                    : void handlePickWorkspaceFolder(),
+                              },
+                              {
+                                label: 'Deep web research',
+                                icon: Sparkles,
+                                action: () =>
+                                  setDraftOverride('Research the latest information using web search and synthesize a well-cited brief on: '),
+                              },
+                              {
+                                label: 'Draft & save spec',
+                                icon: PenLine,
+                                action: () =>
+                                  setDraftOverride('Draft a comprehensive technical specification and save it as a workspace file.'),
+                              },
+                            ].map((item) => {
+                              const Icon = item.icon;
+                              return (
+                                <button
+                                  key={item.label}
+                                  onClick={item.action}
+                                  className="group flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                                >
+                                  <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center shrink-0">
+                                    <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                                  </span>
+                                  <span>{item.label}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
                       ) : !openChipId ? (
-                        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 max-w-[660px]">
-                          {HOME_CHIPS.map((chip) => {
-                            const Icon = chip.icon;
-                            const label =
-                              chip.id === 'write'
-                                ? ui.write
-                                : chip.id === 'learn'
-                                  ? ui.learn
-                                  : chip.id === 'code'
-                                    ? ui.code
-                                    : chip.id === 'life'
-                                      ? ui.lifeStuff
-                                      : ui.choice;
-                            return (
-                              <button
-                                key={chip.id}
-                                onClick={() => setOpenChipId(chip.id)}
-                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-                              >
-                                <Icon className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                                <span>{label}</span>
-                              </button>
-                            );
-                          })}
+                        <div className="mt-6 w-full max-w-[680px] flex flex-col items-center gap-2.5">
+                          <span className="v-eyebrow v-eyebrow-xs">Quick start</span>
+                          <div className="flex flex-wrap items-center justify-center gap-2">
+                            {HOME_CHIPS.map((chip) => {
+                              const Icon = chip.icon;
+                              const label =
+                                chip.id === 'write'
+                                  ? ui.write
+                                  : chip.id === 'learn'
+                                    ? ui.learn
+                                    : chip.id === 'code'
+                                      ? ui.code
+                                      : chip.id === 'life'
+                                        ? ui.lifeStuff
+                                        : ui.choice;
+                              return (
+                                <button
+                                  key={chip.id}
+                                  onClick={() => setOpenChipId(chip.id)}
+                                  className="group flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                                >
+                                  <span className="w-6 h-6 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center shrink-0">
+                                    <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                                  </span>
+                                  <span>{label}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
                         </div>
                       ) : (
                         (() => {
@@ -2360,30 +2447,41 @@ export const App: React.FC = () => {
                           if (!activeChip) return null;
                           const ChipIcon = activeChip.icon;
                           return (
-                            <div className="mt-3 w-full max-w-[660px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] overflow-hidden shadow-lg">
-                              <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border-subtle)]">
-                                <span className="flex items-center gap-2 text-[13px] font-medium text-[var(--text-secondary)]">
-                                  <ChipIcon className="w-4 h-4" />
-                                  <span>{activeChip.label}</span>
+                            <div className="mt-5 w-full max-w-[660px] v-panel overflow-hidden">
+                              <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-subtle)]">
+                                <span className="flex items-center gap-2.5">
+                                  <span className="w-6 h-6 rounded-md bg-[var(--accent-soft)] flex items-center justify-center">
+                                    <ChipIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                                  </span>
+                                  <span className="v-eyebrow text-[var(--text-secondary)]">
+                                    {activeChip.label} prompts
+                                  </span>
                                 </span>
                                 <button
                                   onClick={() => setOpenChipId(null)}
-                                  className="p-1 rounded-lg text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                                  className="v-icon-btn !w-7 !h-7"
+                                  title="Close suggestions"
                                 >
                                   <X className="w-4 h-4" />
                                 </button>
                               </div>
-                              <div className="divide-y divide-[var(--border-subtle)]/70">
-                                {activeChip.suggestions.map((suggestion) => (
+                              <div className="p-1.5">
+                                {activeChip.suggestions.map((suggestion, idx) => (
                                   <button
                                     key={suggestion}
                                     onClick={() => {
                                       setDraftOverride(suggestion);
                                       setOpenChipId(null);
                                     }}
-                                    className="w-full text-left px-4 py-2.5 text-[13.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+                                    className="group w-full flex items-center gap-3 px-2.5 py-2 rounded-lg text-left hover:bg-[var(--bg-hover)] transition-colors"
                                   >
-                                    {suggestion}
+                                    <span className="font-mono text-[10px] text-[var(--text-faint)] w-5 shrink-0">
+                                      {String(idx + 1).padStart(2, '0')}
+                                    </span>
+                                    <span className="flex-1 text-[13px] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                                      {suggestion}
+                                    </span>
+                                    <ChevronRight className="w-3.5 h-3.5 text-[var(--text-faint)] opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                                   </button>
                                 ))}
                               </div>
@@ -2391,6 +2489,7 @@ export const App: React.FC = () => {
                           );
                         })()
                       )}
+                      </div>
                     </div>
                   </div>
                 ) : (
@@ -2449,7 +2548,7 @@ export const App: React.FC = () => {
                             behavior: 'smooth',
                           });
                         }}
-                        className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 w-8 h-8 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)]/95 hover:bg-[var(--bg-hover)] text-[var(--text-primary)] shadow-lg flex items-center justify-center transition-all"
+                        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-8 h-8 rounded-full border border-[var(--border-default)] bg-[var(--bg-elevated)] hover:bg-[var(--bg-hover)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-[var(--shadow-popover)] flex items-center justify-center transition-all"
                         title="Scroll to bottom"
                       >
                         <ArrowDown className="w-4 h-4" />
@@ -2662,28 +2761,32 @@ export const App: React.FC = () => {
 
       {helpOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4"
           onClick={() => setHelpOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-5 space-y-4"
+            className="v-panel w-full max-w-md overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)]">
               <div className="flex items-center gap-2.5">
-                <VesperMark size={22} boxed />
-                <h3 className="font-serif-claude text-lg font-medium text-[var(--text-primary)]">
-                  Vesper Shortcuts &amp; Help
-                </h3>
+                <VesperMark size={20} boxed />
+                <div>
+                  <div className="v-eyebrow v-eyebrow-xs mb-1">Reference</div>
+                  <h3 className="font-display text-[15px] font-semibold text-[var(--text-primary)] leading-none">
+                    Shortcuts &amp; Help
+                  </h3>
+                </div>
               </div>
               <button
                 onClick={() => setHelpOpen(false)}
-                className="p-1 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-muted)]"
+                className="v-icon-btn"
+                title="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="space-y-2 text-[13px] text-[var(--text-secondary)]">
+            <div className="px-5 py-4 space-y-0.5 text-[13px]">
               {[
                 ['New chat', 'Ctrl + N'],
                 ['Search / Command Palette', 'Ctrl + K'],
@@ -2694,12 +2797,10 @@ export const App: React.FC = () => {
               ].map(([label, key]) => (
                 <div
                   key={label}
-                  className="flex items-center justify-between py-1.5 border-b border-[var(--border-subtle)]/60 last:border-0"
+                  className="flex items-center justify-between gap-4 py-2 border-b border-[var(--border-subtle)] last:border-0"
                 >
-                  <span>{label}</span>
-                  <kbd className="px-2 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[11.5px] font-mono-claude">
-                    {key}
-                  </kbd>
+                  <span className="text-[var(--text-secondary)]">{label}</span>
+                  <span className="v-kbd">{key}</span>
                 </div>
               ))}
             </div>
@@ -2709,67 +2810,75 @@ export const App: React.FC = () => {
 
       {languageModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-4"
           onClick={() => setLanguageModalOpen(false)}
         >
           <div
-            className="w-full max-w-2xl rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-6 space-y-4"
+            className="v-panel w-full max-w-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between">
-              <h3 className="font-serif-claude text-xl font-semibold text-[var(--text-primary)]">
-                Choose your language
-              </h3>
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-subtle)]">
+              <div>
+                <div className="v-eyebrow v-eyebrow-xs mb-1.5">Preferences</div>
+                <h3 className="font-display text-[18px] font-semibold text-[var(--text-primary)] leading-none">
+                  Choose your language
+                </h3>
+              </div>
               <button
                 onClick={() => setLanguageModalOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-muted)]"
+                className="v-icon-btn"
+                title="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="relative">
-              <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                value={langSearch}
-                onChange={(e) => setLangSearch(e.target.value)}
-                placeholder="Search languages"
-                autoFocus
-                className="w-full pl-10 pr-4 py-2 rounded-xl border border-[var(--accent)]/60 bg-[var(--bg-surface)] text-[14px] outline-none"
-              />
-            </div>
+            <div className="px-6 py-4 space-y-4">
+              <div className="relative">
+                <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  value={langSearch}
+                  onChange={(e) => setLangSearch(e.target.value)}
+                  placeholder="Search languages"
+                  autoFocus
+                  className="v-input !pl-10 !py-2.5 !text-[13.5px]"
+                />
+              </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 max-h-80 overflow-y-auto pr-1">
-              {SUPPORTED_LANGUAGES.filter(
-                (l) =>
-                  !langSearch.trim() ||
-                  l.name.toLowerCase().includes(langSearch.toLowerCase()) ||
-                  l.nativeName.toLowerCase().includes(langSearch.toLowerCase())
-              ).map((lang) => {
-                const selected = (settings.language || 'English') === lang.name;
-                return (
-                  <button
-                    key={lang.name}
-                    onClick={() => {
-                      void window.vesper.updateSettings({ language: lang.name }).then(setSettings);
-                      setLanguageModalOpen(false);
-                    }}
-                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-colors ${
-                      selected
-                        ? 'bg-[var(--accent-soft)] text-[var(--text-primary)] ring-1 ring-[var(--accent)]/50'
-                        : 'hover:bg-[var(--bg-hover)] text-[var(--text-primary)]'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="text-[13.5px] font-medium truncate">{lang.nativeName}</div>
-                      <div className="text-[11.5px] text-[var(--text-muted)] truncate">
-                        {lang.name}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 max-h-80 overflow-y-auto pr-1">
+                {SUPPORTED_LANGUAGES.filter(
+                  (l) =>
+                    !langSearch.trim() ||
+                    l.name.toLowerCase().includes(langSearch.toLowerCase()) ||
+                    l.nativeName.toLowerCase().includes(langSearch.toLowerCase())
+                ).map((lang) => {
+                  const selected = (settings.language || 'English') === lang.name;
+                  return (
+                    <button
+                      key={lang.name}
+                      onClick={() => {
+                        void window.vesper.updateSettings({ language: lang.name }).then(setSettings);
+                        setLanguageModalOpen(false);
+                      }}
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg border text-left transition-colors ${
+                        selected
+                          ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40'
+                          : 'border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] hover:border-[var(--border-default)]'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[13px] font-medium truncate text-[var(--text-primary)]">
+                          {lang.nativeName}
+                        </div>
+                        <div className="text-[11px] text-[var(--text-muted)] truncate">
+                          {lang.name}
+                        </div>
                       </div>
-                    </div>
-                    {selected && <Check className="w-4 h-4 text-[var(--accent)] shrink-0 ml-2" />}
-                  </button>
-                );
-              })}
+                      {selected && <Check className="w-4 h-4 text-[var(--accent)] shrink-0 ml-2" />}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -2880,7 +2989,8 @@ export const App: React.FC = () => {
       )}
 
       {availableUpdate && (
-        <div className="fixed bottom-4 right-4 z-50 flex items-center gap-3 px-4 py-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl text-[12.5px]">
+        <div className="v-popover fixed bottom-4 right-4 z-50 flex items-center gap-3 px-4 py-2.5 text-[12.5px]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
           <span className="text-[var(--text-primary)] font-medium">
             Vesper v{availableUpdate.latestVersion} is available
           </span>
@@ -2892,7 +3002,7 @@ export const App: React.FC = () => {
                 if (!availableUpdate.downloadUrl) return;
                 void installAppUpdate(availableUpdate.downloadUrl);
               }}
-              className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white font-medium hover:bg-[var(--accent-hover)] disabled:opacity-50"
+              className="v-btn v-btn-primary"
             >
               {availableUpdate.installing ? 'Downloading…' : 'Update'}
             </button>
@@ -2901,7 +3011,7 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={() => void window.vesper.openExternal(availableUpdate.releaseUrl!)}
-              className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white font-medium hover:bg-[var(--accent-hover)]"
+              className="v-btn v-btn-primary"
             >
               Open release
             </button>
@@ -2909,7 +3019,7 @@ export const App: React.FC = () => {
           <button
             type="button"
             onClick={() => setAvailableUpdate(null)}
-            className="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-0.5"
             title="Dismiss"
           >
             <X className="w-3.5 h-3.5" />
@@ -2918,35 +3028,38 @@ export const App: React.FC = () => {
       )}
 
       {approvalQueue.length > 0 && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-5 space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] flex items-center justify-center shrink-0">
-                <ShieldAlert className="w-5 h-5 text-[var(--accent)]" />
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+          <div className="v-panel w-full max-w-md overflow-hidden">
+            <div className="flex items-start gap-3 px-5 pt-5 pb-4">
+              <div className="w-9 h-9 rounded-lg bg-[var(--warning-soft)] border border-[var(--warning)]/25 flex items-center justify-center shrink-0">
+                <ShieldAlert className="w-4.5 h-4.5 text-[var(--warning)]" />
               </div>
               <div>
-                <h3 className="text-[15px] font-semibold text-[var(--text-primary)]">
+                <div className="v-eyebrow v-eyebrow-xs mb-1.5">Action required</div>
+                <h3 className="font-display text-[15px] font-semibold text-[var(--text-primary)]">
                   Allow tool execution?
                 </h3>
-                <p className="text-[12.5px] text-[var(--text-secondary)] mt-0.5">
-                  Source <strong>{approvalQueue[0].serverName}</strong> wants to run{' '}
-                  <code className="font-mono-claude">{approvalQueue[0].toolName}</code>
+                <p className="text-[12.5px] text-[var(--text-secondary)] mt-1 leading-relaxed">
+                  Source <strong className="text-[var(--text-primary)]">{approvalQueue[0].serverName}</strong> wants to run{' '}
+                  <code className="font-mono text-[11.5px] px-1 py-0.5 rounded bg-[var(--code-bg)] border border-[var(--border-subtle)]">{approvalQueue[0].toolName}</code>
                 </p>
               </div>
             </div>
 
-            <pre className="p-3 rounded-xl bg-[var(--code-bg)] border border-[var(--border-subtle)] text-[12px] font-mono-claude max-h-44 overflow-auto select-text">
-              {JSON.stringify(approvalQueue[0].args, null, 2)}
-            </pre>
+            <div className="px-5 pb-4">
+              <pre className="p-3 rounded-lg bg-[var(--code-bg)] border border-[var(--border-subtle)] text-[11.5px] leading-relaxed font-mono text-[var(--text-secondary)] max-h-44 overflow-auto select-text">
+                {JSON.stringify(approvalQueue[0].args, null, 2)}
+              </pre>
+            </div>
 
-            <div className="flex items-center justify-end gap-2">
+            <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/60">
               <button
                 onClick={() => {
                   const req = approvalQueue[0];
                   window.vesper.respondToolApproval(req.approvalId, 'deny');
                   setApprovalQueue((prev) => prev.slice(1));
                 }}
-                className="px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] text-[12.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+                className="v-btn v-btn-ghost"
               >
                 Deny
               </button>
@@ -2956,7 +3069,7 @@ export const App: React.FC = () => {
                   window.vesper.respondToolApproval(req.approvalId, 'always_server');
                   setApprovalQueue((prev) => prev.slice(1));
                 }}
-                className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[12.5px] font-medium hover:bg-[var(--bg-hover)]"
+                className="v-btn"
               >
                 Always Allow
               </button>
@@ -2966,7 +3079,7 @@ export const App: React.FC = () => {
                   window.vesper.respondToolApproval(req.approvalId, 'allow');
                   setApprovalQueue((prev) => prev.slice(1));
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-[12.5px] font-medium hover:bg-[var(--accent-hover)]"
+                className="v-btn v-btn-primary"
               >
                 Allow Once
               </button>

@@ -13,5 +13,5 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
 
-    <color name="vesper_bg_dark">#1C1C1A</color>
+    <color name="vesper_bg_dark">#0C0C0C</color>
 </resources>

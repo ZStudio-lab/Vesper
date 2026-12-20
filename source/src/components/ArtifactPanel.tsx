@@ -97,7 +97,7 @@ const MermaidPreview: React.FC<{ code: string }> = ({ code }) => {
 
   if (error) {
     return (
-      <div className="p-6 text-[13px] text-red-500 font-mono-claude whitespace-pre-wrap">
+      <div className="p-6 text-[13px] text-[var(--danger)] font-mono whitespace-pre-wrap">
         Mermaid render error: {error}
       </div>
     );
@@ -211,7 +211,8 @@ export const ArtifactPanel: React.FC<ArtifactPanelProps> = ({
       {/* Artifact Header */}
       <div className="h-12 px-4 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="text-[13.5px] font-semibold text-[var(--text-primary)] truncate">
+          <span className="v-eyebrow v-eyebrow-xs hidden sm:inline shrink-0">Artifact</span>
+          <span className="font-display text-[13px] font-semibold tracking-[-0.01em] text-[var(--text-primary)] truncate">
             {artifact.title}
           </span>
           {versions.length > 1 && (
@@ -221,7 +222,7 @@ export const ArtifactPanel: React.FC<ArtifactPanelProps> = ({
                 const found = versions.find((v) => v.id === e.target.value);
                 if (found) onSelectVersion(found);
               }}
-              className="px-2 py-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[11.5px] text-[var(--text-secondary)] outline-none"
+              className="px-2 py-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-[11px] text-[var(--text-secondary)] outline-none"
             >
               {versions.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -265,7 +266,7 @@ export const ArtifactPanel: React.FC<ArtifactPanelProps> = ({
             className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
             title="Copy content"
           >
-            {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4 text-[var(--success)]" /> : <Copy className="w-4 h-4" />}
           </button>
           <button
             onClick={handleDownload}
@@ -294,7 +295,7 @@ export const ArtifactPanel: React.FC<ArtifactPanelProps> = ({
       {/* Artifact Body */}
       <div className="flex-1 overflow-auto bg-[var(--bg-elevated)]">
         {tab === 'code' || !canPreview ? (
-          <pre className="p-4 m-0 min-h-full bg-[#1B1B19] text-[#ECEBE4] font-mono-claude text-[13px] leading-relaxed overflow-auto select-text">
+          <pre className="p-4 m-0 min-h-full bg-[var(--code-block-bg)] text-[var(--code-block-text)] font-mono text-[12.5px] leading-relaxed overflow-auto select-text">
             <code dangerouslySetInnerHTML={{ __html: highlightedCode }} />
           </pre>
         ) : artifact.type === 'html' ? (
@@ -343,7 +344,7 @@ export const ArtifactPanel: React.FC<ArtifactPanelProps> = ({
             </div>
           </div>
         ) : artifact.type === 'video' && videoMeta?.outputPath ? (
-          <div className="h-full flex flex-col items-center justify-center p-6 bg-[#111110] gap-4">
+          <div className="h-full flex flex-col items-center justify-center p-6 bg-black gap-4">
             <video
               key={videoMeta.outputPath}
               controls
@@ -355,7 +356,7 @@ export const ArtifactPanel: React.FC<ArtifactPanelProps> = ({
               <button
                 type="button"
                 onClick={() => void window.vesper.saveFileCopy(videoMeta.outputPath!)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-[12.5px] font-medium hover:bg-[var(--accent-hover)] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] text-[12.5px] font-medium hover:bg-[var(--accent-hover)] transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 Save Video As…
@@ -386,7 +387,7 @@ export const ArtifactPanel: React.FC<ArtifactPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => void window.vesper.openFilePath(officeMeta.outputPath!)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-[12px] font-medium hover:bg-[var(--accent-hover)] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[var(--accent)] text-[var(--on-accent)] text-[12px] font-medium hover:bg-[var(--accent-hover)] transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     Open in {artifact.type === 'docx' ? 'Word' : artifact.type === 'xlsx' ? 'Excel' : 'PowerPoint'}

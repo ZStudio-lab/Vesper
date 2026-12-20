@@ -1069,7 +1069,7 @@ export const Composer: React.FC<ComposerProps> = ({
     if (textareaRef.current) textareaRef.current.style.height = 'auto';
   };
 
-  // Shared "+" button + Claude-style popup menu (Image 2 exact match)
+  // Shared "+" button and popup menu
   const renderPlusMenu = () => (
     <div className="relative">
       <button
@@ -1081,18 +1081,18 @@ export const Composer: React.FC<ComposerProps> = ({
           setEmojiOpen(false);
           setMicMenuOpen(false);
         }}
-        className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
+        className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
           plusOpen
-            ? 'bg-[var(--bg-hover)] text-[var(--text-primary)]'
-            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+            ? 'bg-[var(--bg-hover)] border-[var(--border-default)] text-[var(--text-primary)]'
+            : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
         }`}
         title="Add content, project, design system, plugins & web search"
       >
-        <Plus className="w-4.5 h-4.5" />
+        <Plus className="w-4 h-4" />
       </button>
 
       {plusOpen && (
-        <div className="absolute left-0 bottom-full mb-2.5 z-50 w-[230px] rounded-xl border border-[var(--border-strong)]/70 bg-[var(--bg-elevated)] shadow-[0_14px_40px_rgba(0,0,0,0.48)] p-1.5 select-none">
+        <div className="absolute left-0 bottom-full mb-2.5 z-50 w-[230px] v-popover p-1.5 select-none">
           {/* 1. Upload Ctrl+U */}
           <button
             type="button"
@@ -1108,7 +1108,7 @@ export const Composer: React.FC<ComposerProps> = ({
               <ArrowUpFromLine className="w-4 h-4 text-[var(--text-secondary)]" />
               <span>Upload</span>
             </span>
-            <span className="text-[11.5px] text-[var(--text-muted)]">Ctrl+U</span>
+            <span className="v-kbd">Ctrl U</span>
           </button>
 
           {/* 2. @ Your artifacts */}
@@ -1131,7 +1131,7 @@ export const Composer: React.FC<ComposerProps> = ({
             </button>
 
             {plusSubmenu === 'artifacts' && (
-              <div className="absolute left-full ml-1.5 bottom-0 w-60 rounded-xl border border-[var(--border-strong)]/70 bg-[var(--bg-elevated)] shadow-2xl p-1.5 space-y-1">
+              <div className="absolute left-full ml-1.5 bottom-0 w-60 v-popover p-1.5 space-y-1">
                 <button
                   type="button"
                   onClick={onToggleArtifacts}
@@ -1141,7 +1141,7 @@ export const Composer: React.FC<ComposerProps> = ({
                     <Layers className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                     <span>Enable Artifacts</span>
                   </span>
-                  {artifactsEnabled && <Check className="w-3.5 h-3.5 text-[#3B82F6]" />}
+                  {artifactsEnabled && <Check className="w-3.5 h-3.5 text-[var(--accent)]" />}
                 </button>
                 <div className="border-t border-[var(--border-subtle)]/70 my-1" />
                 {artifacts.length === 0 ? (
@@ -1192,7 +1192,7 @@ export const Composer: React.FC<ComposerProps> = ({
             </button>
 
             {plusSubmenu === 'project' && (
-              <div className="absolute left-full ml-1.5 bottom-0 w-56 rounded-xl border border-[var(--border-strong)]/70 bg-[var(--bg-elevated)] shadow-2xl p-1.5 space-y-0.5">
+              <div className="absolute left-full ml-1.5 bottom-0 w-56 v-popover p-1.5 space-y-0.5">
                 {projects.length === 0 ? (
                   <div className="px-2.5 py-1.5 text-[11.5px] text-[var(--text-muted)]">
                     No projects created yet
@@ -1213,7 +1213,7 @@ export const Composer: React.FC<ComposerProps> = ({
                           className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-primary)] text-left"
                         >
                           <span className="truncate">{p.name}</span>
-                          {active && <Check className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />}
+                          {active && <Check className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />}
                         </button>
                       );
                     })}
@@ -1279,8 +1279,8 @@ export const Composer: React.FC<ComposerProps> = ({
             </button>
 
             {plusSubmenu === 'design' && (
-              <div className="absolute left-full ml-1.5 bottom-0 w-56 rounded-xl border border-[var(--border-strong)]/70 bg-[var(--bg-elevated)] shadow-2xl p-1.5 space-y-0.5">
-                <div className="px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="absolute left-full ml-1.5 bottom-0 w-56 v-popover p-1.5 space-y-0.5">
+                <div className="v-eyebrow v-eyebrow-xs px-2.5 py-1.5">
                   Response Style
                 </div>
                 {styles.map((s) => (
@@ -1295,7 +1295,7 @@ export const Composer: React.FC<ComposerProps> = ({
                     className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-primary)] text-left"
                   >
                     <span>{s.name}</span>
-                    {s.id === selectedStyleId && <Check className="w-3.5 h-3.5 text-[#3B82F6]" />}
+                    {s.id === selectedStyleId && <Check className="w-3.5 h-3.5 text-[var(--accent)]" />}
                   </button>
                 ))}
                 <div className="border-t border-[var(--border-subtle)]/70 my-1 pt-1 space-y-0.5">
@@ -1312,7 +1312,7 @@ export const Composer: React.FC<ComposerProps> = ({
                       <Bold className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                       <span>Formatting bar</span>
                     </span>
-                    {formatBarOpen && <Check className="w-3.5 h-3.5 text-[#3B82F6]" />}
+                    {formatBarOpen && <Check className="w-3.5 h-3.5 text-[var(--accent)]" />}
                   </button>
                   <button
                     type="button"
@@ -1349,7 +1349,7 @@ export const Composer: React.FC<ComposerProps> = ({
             </button>
 
             {plusSubmenu === 'plugins' && (
-              <div className="absolute left-full ml-1.5 bottom-0 w-56 rounded-xl border border-[var(--border-strong)]/70 bg-[var(--bg-elevated)] shadow-2xl p-1.5 space-y-0.5">
+              <div className="absolute left-full ml-1.5 bottom-0 w-56 v-popover p-1.5 space-y-0.5">
                 {connectedMcp.length === 0 ? (
                   <div className="px-2.5 py-2 text-[11.5px] text-[var(--text-muted)]">
                     No connected MCP plugins
@@ -1365,7 +1365,7 @@ export const Composer: React.FC<ComposerProps> = ({
                         className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[12.5px] text-[var(--text-primary)] text-left"
                       >
                         <span className="truncate">{srv.name}</span>
-                        {enabled && <Check className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />}
+                        {enabled && <Check className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />}
                       </button>
                     );
                   })
@@ -1400,7 +1400,7 @@ export const Composer: React.FC<ComposerProps> = ({
               <Globe className="w-4 h-4 text-[var(--text-secondary)]" />
               <span>Web search</span>
             </span>
-            {webSearchEnabled && <Check className="w-4 h-4 text-[#3B82F6]" />}
+            {webSearchEnabled && <Check className="w-4 h-4 text-[var(--accent)]" />}
           </button>
 
           {/* 7. Screen Control (Computer Use) */}
@@ -1415,7 +1415,7 @@ export const Composer: React.FC<ComposerProps> = ({
                 <Monitor className="w-4 h-4 text-[var(--text-secondary)]" />
                 <span>Screen control</span>
               </span>
-              {screenControlEnabled && <Check className="w-4 h-4 text-[#3B82F6]" />}
+              {screenControlEnabled && <Check className="w-4 h-4 text-[var(--accent)]" />}
             </button>
           )}
         </div>
@@ -1437,14 +1437,14 @@ export const Composer: React.FC<ComposerProps> = ({
         }}
         className={
           compactFooter
-            ? 'flex items-center gap-1.5 px-1.5 py-0.5 rounded-md text-[12px] hover:bg-[var(--bg-hover)] transition-colors'
-            : 'flex items-center gap-1.5 px-2 py-1 rounded-lg text-[12.5px] hover:bg-[var(--bg-hover)] transition-colors'
+            ? 'flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11.5px] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors'
+            : 'flex items-center gap-1.5 pl-2.5 pr-2 py-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-default)] hover:bg-[var(--bg-hover)] text-[12px] transition-colors'
         }
       >
         <span className="font-medium text-[var(--text-primary)] truncate max-w-[150px]">
           {currentModelObj?.shortName || currentModelObj?.name || selectedModel}
         </span>
-        <span className="text-[var(--text-muted)]">{EFFORT_LABELS[effortLevel]}</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--text-muted)]">{EFFORT_LABELS[effortLevel]}</span>
         {!compactFooter && <ChevronDown className="w-3.5 h-3.5 text-[var(--text-muted)]" />}
       </button>
 
@@ -1452,7 +1452,7 @@ export const Composer: React.FC<ComposerProps> = ({
         <div className="absolute right-0 bottom-full mb-2.5 z-50 flex items-end gap-2">
           {/* Side Submenu: Effort */}
           {modelSubmenu === 'effort' && (
-            <div className="w-64 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-2 space-y-1">
+            <div className="w-64 v-popover p-2 space-y-1">
               <p className="px-2.5 py-1.5 text-[11.5px] leading-snug text-[var(--text-secondary)]">
                 Higher effort means more thorough responses, but takes longer and uses your limits faster.
               </p>
@@ -1484,13 +1484,13 @@ export const Composer: React.FC<ComposerProps> = ({
                       </span>
                     )}
                     {'warn' in opt && opt.warn && (
-                      <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 text-[10.5px]">
+                      <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[var(--warning-soft)] text-[var(--warning)] text-[10.5px]">
                         <AlertTriangle className="w-3 h-3" />
                         {opt.warn}
                       </span>
                     )}
                   </span>
-                  {effortLevel === opt.id && <Check className="w-4 h-4 text-[#4B9CFF]" />}
+                  {effortLevel === opt.id && <Check className="w-4 h-4 text-[var(--accent)]" />}
                 </button>
               ))}
             </div>
@@ -1498,7 +1498,7 @@ export const Composer: React.FC<ComposerProps> = ({
 
           {/* Side Submenu: More models */}
           {modelSubmenu === 'more' && (
-            <div className="w-80 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl overflow-hidden">
+            <div className="w-80 v-popover overflow-hidden">
               <div className="p-2 border-b border-[var(--border-subtle)] flex items-center gap-2">
                 <Search className="w-3.5 h-3.5 text-[var(--text-muted)] ml-1" />
                 <input
@@ -1520,7 +1520,7 @@ export const Composer: React.FC<ComposerProps> = ({
                             setModelOpen(false);
                             onOpenSettings('providers');
                           }}
-                          className="text-[#4B9CFF] normal-case font-normal hover:underline"
+                          className="text-[var(--accent)] normal-case font-normal hover:underline"
                         >
                           Add key
                         </button>
@@ -1561,11 +1561,11 @@ export const Composer: React.FC<ComposerProps> = ({
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {ctx && (
-                              <span className="text-[10.5px] font-mono-claude text-[var(--text-muted)]">
+                              <span className="text-[10.5px] font-mono text-[var(--text-muted)]">
                                 {ctx}
                               </span>
                             )}
-                            {selected && <Check className="w-3.5 h-3.5 text-[#4B9CFF]" />}
+                            {selected && <Check className="w-3.5 h-3.5 text-[var(--accent)]" />}
                           </div>
                         </button>
                       );
@@ -1577,7 +1577,7 @@ export const Composer: React.FC<ComposerProps> = ({
           )}
 
           {/* Primary Model Popover */}
-          <div className="w-76 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-1.5 space-y-0.5">
+          <div className="w-76 v-popover p-1.5 space-y-0.5">
             {primaryModels.map((m) => {
               const selected = m.providerId === selectedProviderId && m.id === selectedModel;
               const prov = providers.find((p) => p.id === m.providerId);
@@ -1606,7 +1606,7 @@ export const Composer: React.FC<ComposerProps> = ({
                       {m.tagline || `${prov?.name} model`}
                     </div>
                   </div>
-                  {selected && <Check className="w-4 h-4 text-[#4B9CFF] shrink-0" />}
+                  {selected && <Check className="w-4 h-4 text-[var(--accent)] shrink-0" />}
                 </button>
               );
             })}
@@ -1661,7 +1661,7 @@ export const Composer: React.FC<ComposerProps> = ({
   // Shared Emoji popover
   const renderEmojiPopover = () =>
     emojiOpen && (
-      <div className="absolute right-0 bottom-full mb-2.5 z-50 w-72 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-2xl p-2.5 space-y-2">
+      <div className="absolute right-0 bottom-full mb-2.5 z-50 w-72 v-popover p-2.5 space-y-2">
         <input
           autoFocus
           value={emojiSearch}
@@ -1740,14 +1740,14 @@ export const Composer: React.FC<ComposerProps> = ({
           </button>
           <button
             onClick={() => insertAtCursor('\n```ts\n\n```\n')}
-            className="px-2 py-1 rounded-lg hover:bg-[var(--bg-hover)] text-[11.5px] font-mono-claude"
+            className="px-2 py-1 rounded-lg hover:bg-[var(--bg-hover)] text-[11.5px] font-mono"
             title="Insert code block"
           >
             {'```'}
           </button>
           <button
             onClick={() => insertAtCursor('$$\n\n$$')}
-            className="px-2 py-1 rounded-lg hover:bg-[var(--bg-hover)] text-[11.5px] font-mono-claude"
+            className="px-2 py-1 rounded-lg hover:bg-[var(--bg-hover)] text-[11.5px] font-mono"
             title="Insert LaTeX math block"
           >
             ∑ Math
@@ -1923,7 +1923,7 @@ export const Composer: React.FC<ComposerProps> = ({
     <div
       ref={composerRef}
       className={`relative w-full ${
-        centered ? 'max-w-[660px] mx-auto' : 'max-w-[780px] mx-auto px-5 pb-3 pt-1'
+        centered ? 'max-w-[660px] mx-auto' : 'max-w-[780px] mx-auto px-5 pb-4 pt-2'
       }`}
       onDragOver={(e) => {
         e.preventDefault();
@@ -1934,7 +1934,7 @@ export const Composer: React.FC<ComposerProps> = ({
     >
       {/* Slash command suggestions when typing "/" */}
       {slashMenuOpen && (
-        <div className="absolute left-4 bottom-full mb-2 z-50 w-[min(460px,calc(100%-2rem))] max-h-[320px] overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-xl p-1.5">
+        <div className="absolute left-4 bottom-full mb-2 z-50 w-[min(460px,calc(100%-2rem))] max-h-[320px] overflow-y-auto v-popover p-1.5">
           <div className="px-2.5 py-1.5 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
             <span className="font-medium">Commands</span>
             <span className="text-[10.5px]">↑↓ navigate · Tab select · Esc dismiss</span>
@@ -1977,7 +1977,7 @@ export const Composer: React.FC<ComposerProps> = ({
 
       {/* Live :shortcode emoji autocomplete popup */}
       {shortcodeMatches.length > 0 && (
-        <div className="absolute left-4 bottom-full mb-2 z-50 flex items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-xl p-1.5">
+        <div className="absolute left-4 bottom-full mb-2 z-50 flex items-center gap-1 v-popover p-1.5">
           {shortcodeMatches.map((e) => (
             <button
               key={e.shortcode}
@@ -1985,7 +1985,7 @@ export const Composer: React.FC<ComposerProps> = ({
               className="flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-[var(--bg-hover)] text-[12.5px]"
             >
               <span className="text-[15px]">{e.char}</span>
-              <span className="text-[var(--text-muted)] font-mono-claude">:{e.shortcode}:</span>
+              <span className="text-[var(--text-muted)] font-mono">:{e.shortcode}:</span>
             </button>
           ))}
         </div>
@@ -1994,7 +1994,7 @@ export const Composer: React.FC<ComposerProps> = ({
       {/* Voice status pill (when transcribing or error) */}
       {(transcribing || micStatus) && !listening && (
         <div className="mb-2 flex justify-center">
-          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-md text-[12px] text-[var(--text-secondary)]">
+          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] v-popover text-[12px] text-[var(--text-secondary)]">
             {listening ? (
               <>
                 <div className="flex items-center gap-0.5 h-3.5">
@@ -2026,19 +2026,19 @@ export const Composer: React.FC<ComposerProps> = ({
                 <span>Transcribing speech…</span>
               </>
             ) : (
-              <span className="text-amber-400">{micStatus}</span>
+              <span className="text-[var(--warning)]">{micStatus}</span>
             )}
           </div>
         </div>
       )}
 
       {centered ? (
-        /* HOME SCREEN COMPOSER (2-row box) */
+        /* HOME COMPOSER */
         <div
-          className={`rounded-2xl border bg-[var(--bg-elevated)] shadow-[0_2px_16px_rgba(0,0,0,0.16)] transition-all ${
+          className={`w-full rounded-2xl border bg-[var(--bg-elevated)] shadow-[var(--shadow-composer)] transition-all ${
             dragOver
               ? 'border-[var(--accent)] ring-2 ring-[var(--accent-soft)]'
-              : 'border-[var(--border-subtle)] focus-within:border-[var(--border-strong)]'
+              : 'border-[var(--border-default)] focus-within:border-[var(--accent)]/60 focus-within:ring-2 focus-within:ring-[var(--accent-soft)]'
           }`}
         >
           {renderTopExtras()}
@@ -2064,20 +2064,20 @@ export const Composer: React.FC<ComposerProps> = ({
                       ? 'What should this design show?'
                       : placeholder
             }
-            className="w-full px-4 pt-3.5 pb-1.5 bg-transparent outline-none resize-none text-[14.5px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] select-text"
+            className="w-full px-4 pt-4 pb-2 bg-transparent outline-none resize-none text-[14.5px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] select-text"
           />
 
-          <div className="flex items-center justify-between px-3 pb-2.5 pt-1 gap-2">
-            <div className="flex items-center gap-1.5 flex-wrap">
+          <div className="flex items-center justify-between px-3 pb-3 pt-1 gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               {renderPlusMenu()}
 
               {/* [ Chat | Cowork ] */}
-              <div className="flex items-center rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-0.5 text-[12.5px]">
+              <div className="flex items-center rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-0.5 text-[12px]">
                 <button
                   onClick={() => onChangeCoworkMode(false)}
-                  className={`px-2.5 py-0.5 rounded-md font-medium transition-colors ${
+                  className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                     !coworkMode && workspaceMode !== 'code'
-                      ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] shadow-2xs'
+                      ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-tile)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
@@ -2085,9 +2085,9 @@ export const Composer: React.FC<ComposerProps> = ({
                 </button>
                 <button
                   onClick={() => onChangeCoworkMode(!coworkMode)}
-                  className={`px-2.5 py-0.5 rounded-md font-medium transition-colors ${
+                  className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                     coworkMode
-                      ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] shadow-2xs'
+                      ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-tile)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                   title="Toggle Cowork mode: workspace tools, web search & reasoning"
@@ -2099,7 +2099,7 @@ export const Composer: React.FC<ComposerProps> = ({
               {(coworkMode || workspaceMode === 'code') && onPickWorkspaceFolder && (
                 <button
                   onClick={onPickWorkspaceFolder}
-                  className="px-2 py-0.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-[11.5px] flex items-center gap-1 max-w-[130px]"
+                  className="px-2 py-1 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)] text-[11px] font-mono flex items-center gap-1.5 max-w-[150px] transition-colors"
                   title={workspaceFolder || 'Select workspace folder'}
                 >
                   <FolderOpen className="w-3 h-3 text-[var(--accent)] shrink-0" />
@@ -2110,7 +2110,7 @@ export const Composer: React.FC<ComposerProps> = ({
               )}
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               {renderModelSelector(false)}
 
               <div className="relative flex items-center">
@@ -2118,9 +2118,9 @@ export const Composer: React.FC<ComposerProps> = ({
                   type="button"
                   onClick={() => void toggleVoiceInput(false)}
                   disabled={transcribing}
-                  className={`h-7 px-1.5 rounded-lg flex items-center justify-center transition-colors ${
+                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                     listening
-                      ? 'bg-red-500/15 text-red-500 animate-pulse'
+                      ? 'bg-[var(--danger-soft)] text-[var(--danger)] animate-pulse'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                   }`}
                   title={listening ? 'Stop dictation' : transcribing ? 'Transcribing...' : 'Voice dictation'}
@@ -2140,7 +2140,7 @@ export const Composer: React.FC<ComposerProps> = ({
                     setPlusOpen(false);
                     setModelOpen(false);
                   }}
-                  className="h-7 w-4 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+                  className="w-4 h-8 rounded-md flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors -ml-1"
                   title="Microphone & dictation settings"
                 >
                   <ChevronDown className="w-3 h-3" />
@@ -2149,12 +2149,12 @@ export const Composer: React.FC<ComposerProps> = ({
 
               <button
                 onClick={handleSubmit}
-                className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                   isStreaming
                     ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
                     : hasSendable
-                      ? 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
-                      : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
+                      ? 'bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)]'
+                      : 'bg-[var(--bg-surface)] text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-secondary)]'
                 }`}
                 title={isStreaming ? 'Stop generating' : 'Send message (Enter)'}
               >
@@ -2173,7 +2173,7 @@ export const Composer: React.FC<ComposerProps> = ({
             <div className="flex items-center gap-2 px-3 pb-2.5 pt-0.5">
               {micStatus && (
                 <span
-                  className="text-[11px] text-amber-400 max-w-[180px] truncate shrink-0"
+                  className="text-[11px] text-[var(--warning)] max-w-[180px] truncate shrink-0"
                   title={micStatus}
                 >
                   {micStatus}
@@ -2203,7 +2203,7 @@ export const Composer: React.FC<ComposerProps> = ({
               <button
                 type="button"
                 onClick={() => stopMicRef.current?.()}
-                className="w-7 h-7 rounded-lg border border-[#3B82F6]/80 bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] flex items-center justify-center shrink-0"
+                className="w-7 h-7 rounded-lg border border-[var(--accent)] bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] flex items-center justify-center shrink-0"
                 title="Confirm dictation"
               >
                 <Check className="w-3.5 h-3.5" />
@@ -2216,14 +2216,14 @@ export const Composer: React.FC<ComposerProps> = ({
           {createArtifactMode && (
             <div className="flex items-center gap-2 px-3 pb-2.5 pt-0.5 flex-wrap">
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] font-medium border ${
+                className={`v-tone inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11.5px] font-mono border ${
                   createArtifactMode === 'docs'
-                    ? 'bg-[#164A8A]/35 border-[#3B82F6]/40 text-[#93C5FD]'
+                    ? 'v-tone-blue'
                     : createArtifactMode === 'slides'
-                      ? 'bg-[#6E2D13]/40 border-[#F97316]/40 text-[#FDBA74]'
+                      ? 'v-tone-orange'
                       : createArtifactMode === 'sheets'
-                        ? 'bg-[#16532B]/40 border-[#22C55E]/40 text-[#86EFAC]'
-                        : 'bg-[#422875]/40 border-[#A855F7]/40 text-[#D8B4FE]'
+                        ? 'v-tone-green'
+                        : 'v-tone-violet'
                 }`}
               >
                 <span>
@@ -2238,7 +2238,7 @@ export const Composer: React.FC<ComposerProps> = ({
                 <button
                   type="button"
                   onClick={() => onClearCreateArtifactMode?.()}
-                  className="hover:text-white ml-0.5"
+                  className="opacity-70 hover:opacity-100 ml-0.5"
                   title="Clear mode"
                 >
                   <X className="w-3 h-3" />
@@ -2254,12 +2254,12 @@ export const Composer: React.FC<ComposerProps> = ({
 
           {micMenuOpen && (
             <div className="relative">
-              <div className="absolute right-3 bottom-full mb-2 z-50 w-72 rounded-2xl border border-[var(--border-strong)]/70 bg-[var(--bg-elevated)] shadow-2xl p-2 space-y-1">
+              <div className="absolute right-3 bottom-full mb-2 z-50 w-72 v-popover p-2 space-y-1">
                 <div className="flex items-center gap-2.5 px-2.5 py-1.5">
                   <Mic className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                   <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-surface)] overflow-hidden">
                     <div
-                      className="h-full bg-[#3B82F6] transition-all duration-100"
+                      className="h-full bg-[var(--accent)] transition-all duration-100"
                       style={{ width: `${listening ? Math.round((micBars[1] || 0.2) * 100) : micPreviewLevel}%` }}
                     />
                   </div>
@@ -2285,13 +2285,13 @@ export const Composer: React.FC<ComposerProps> = ({
                         }`}
                       >
                         <span className="line-clamp-2">{dev.label}</span>
-                        {selected && <Check className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />}
+                        {selected && <Check className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />}
                       </button>
                     );
                   })}
                 </div>
                 <div className="border-t border-[var(--border-subtle)] my-1 pt-1.5">
-                  <div className="px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
+                  <div className="v-eyebrow v-eyebrow-xs px-2.5 py-1.5">
                     Dictation settings
                   </div>
                   <button
@@ -2343,7 +2343,7 @@ export const Composer: React.FC<ComposerProps> = ({
                           }}
                           className={`px-2 py-1 rounded-md text-[11.5px] text-left ${
                             dictationLang === code
-                              ? 'bg-[#3B82F6]/15 text-[#3B82F6] font-medium'
+                              ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
                               : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
                           }`}
                         >
@@ -2358,18 +2358,18 @@ export const Composer: React.FC<ComposerProps> = ({
           )}
         </div>
       ) : (
-        /* ACTIVE CHAT PROMPT BAR (Claude 1:1 Compact Pill + Bottom Disclaimer/Model Footer) */
+        /* ACTIVE CHAT COMPOSER */
         <>
           <div
-            className={`rounded-[22px] border bg-[var(--bg-elevated)] shadow-[0_2px_16px_rgba(0,0,0,0.18)] transition-all overflow-visible ${
+            className={`rounded-2xl border bg-[var(--bg-elevated)] shadow-[var(--shadow-composer)] transition-all overflow-visible ${
               dragOver
                 ? 'border-[var(--accent)] ring-2 ring-[var(--accent-soft)]'
-                : 'border-[var(--border-subtle)] focus-within:border-[var(--border-strong)]'
+                : 'border-[var(--border-default)] focus-within:border-[var(--accent)]/60 focus-within:ring-2 focus-within:ring-[var(--accent-soft)]'
             }`}
           >
             {renderTopExtras()}
 
-            <div className="flex items-end gap-2 px-2.5 py-1.5 min-h-[46px]">
+            <div className="flex items-end gap-2 pl-2 pr-2 py-2 min-h-[48px]">
               <div className="pb-0.5 shrink-0">{renderPlusMenu()}</div>
 
               <textarea
@@ -2396,16 +2396,16 @@ export const Composer: React.FC<ComposerProps> = ({
                 className="flex-1 py-1.5 bg-transparent outline-none resize-none text-[14px] leading-5 max-h-[200px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] select-text"
               />
 
-              {/* Right controls: Mic + Chevron, and Voice/Send button */}
+              {/* Right controls */}
               <div className="flex items-center gap-0.5 pb-0.5 shrink-0">
                 <div className="relative flex items-center">
                   <button
                     type="button"
                     disabled={transcribing}
                     onClick={() => void toggleVoiceInput(false)}
-                    className={`h-8 px-1.5 rounded-lg flex items-center gap-0.5 transition-colors ${
+                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
                       listening
-                        ? 'bg-red-500/15 text-red-500 animate-pulse'
+                        ? 'bg-[var(--danger-soft)] text-[var(--danger)] animate-pulse'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                     }`}
                     title={listening ? 'Stop dictation' : transcribing ? 'Transcribing...' : 'Voice dictation'}
@@ -2426,19 +2426,19 @@ export const Composer: React.FC<ComposerProps> = ({
                       setModelOpen(false);
                       setEmojiOpen(false);
                     }}
-                    className="h-8 w-5 rounded-lg flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+                    className="w-4 h-8 rounded-md flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors -ml-1"
                     title="More input options"
                   >
                     <ChevronDown className="w-3 h-3" />
                   </button>
 
                   {micMenuOpen && (
-                    <div className="absolute right-0 bottom-full mb-2.5 z-50 w-72 rounded-2xl border border-[var(--border-strong)]/70 bg-[var(--bg-elevated)] shadow-2xl p-2 space-y-1">
+                    <div className="absolute right-0 bottom-full mb-2.5 z-50 w-72 v-popover p-2 space-y-1">
                       <div className="flex items-center gap-2.5 px-2.5 py-1.5">
                         <Mic className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                         <div className="flex-1 h-1.5 rounded-full bg-[var(--bg-surface)] overflow-hidden">
                           <div
-                            className="h-full bg-[#3B82F6] transition-all duration-100"
+                            className="h-full bg-[var(--accent)] transition-all duration-100"
                             style={{ width: `${listening ? Math.round((micBars[1] || 0.2) * 100) : micPreviewLevel}%` }}
                           />
                         </div>
@@ -2464,13 +2464,13 @@ export const Composer: React.FC<ComposerProps> = ({
                               }`}
                             >
                               <span className="line-clamp-2">{dev.label}</span>
-                              {selected && <Check className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />}
+                              {selected && <Check className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />}
                             </button>
                           );
                         })}
                       </div>
                       <div className="border-t border-[var(--border-subtle)] my-1 pt-1.5">
-                        <div className="px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)]">
+                        <div className="v-eyebrow v-eyebrow-xs px-2.5 py-1.5">
                           Dictation settings
                         </div>
                         <button
@@ -2522,7 +2522,7 @@ export const Composer: React.FC<ComposerProps> = ({
                                 }}
                                 className={`px-2 py-1 rounded-md text-[11.5px] text-left ${
                                   dictationLang === code
-                                    ? 'bg-[#3B82F6]/15 text-[#3B82F6] font-medium'
+                                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
                                     : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
                                 }`}
                               >
@@ -2543,8 +2543,8 @@ export const Composer: React.FC<ComposerProps> = ({
                     isStreaming
                       ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
                       : hasSendable
-                        ? 'bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]'
-                        : 'text-[var(--text-primary)]/90 hover:bg-[var(--bg-hover)]'
+                        ? 'bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[var(--accent-hover)]'
+                        : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
                   }`}
                   title={isStreaming ? 'Stop generating' : hasSendable ? 'Send message (Enter)' : 'Voice mode'}
                 >
@@ -2563,7 +2563,7 @@ export const Composer: React.FC<ComposerProps> = ({
               <div className="flex items-center gap-2 px-3 pb-2.5 pt-0.5">
                 {micStatus && (
                   <span
-                    className="text-[11px] text-amber-400 max-w-[180px] truncate shrink-0"
+                    className="text-[11px] text-[var(--warning)] max-w-[180px] truncate shrink-0"
                     title={micStatus}
                   >
                     {micStatus}
@@ -2593,7 +2593,7 @@ export const Composer: React.FC<ComposerProps> = ({
                 <button
                   type="button"
                   onClick={() => stopMicRef.current?.()}
-                  className="w-7 h-7 rounded-lg border border-[#3B82F6]/80 bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] flex items-center justify-center shrink-0"
+                  className="w-7 h-7 rounded-lg border border-[var(--accent)] bg-[var(--bg-surface)] hover:bg-[var(--bg-hover)] text-[var(--text-primary)] flex items-center justify-center shrink-0"
                   title="Confirm dictation"
                 >
                   <Check className="w-3.5 h-3.5" />
@@ -2602,17 +2602,13 @@ export const Composer: React.FC<ComposerProps> = ({
             )}
           </div>
 
-          {/* Bottom Disclaimer + Model Selector Footer (exact Image 1 match) */}
-          <div className="flex items-center justify-between px-2 pt-2 text-[11.5px] text-[var(--text-muted)]">
-            <div className="flex items-center gap-2 truncate">
+          {/* Footer: disclaimer + compact model selector */}
+          <div className="flex items-center justify-between gap-3 px-2 pt-2.5 text-[11px] text-[var(--text-faint)]">
+            <div className="flex items-center gap-2 min-w-0">
               <span className="truncate">
                 Vesper is AI and can make mistakes. Please double-check responses.
               </span>
-              {coworkMode && (
-                <span className="px-1.5 py-0.2 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[10.5px] text-[var(--text-secondary)] shrink-0">
-                  Cowork
-                </span>
-              )}
+              {coworkMode && <span className="v-chip !py-0 shrink-0">Cowork</span>}
             </div>
             <div className="shrink-0">{renderModelSelector(true)}</div>
           </div>

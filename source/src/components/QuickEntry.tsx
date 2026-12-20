@@ -560,10 +560,10 @@ export const QuickEntry: React.FC = () => {
     >
       <div
         ref={cardRef}
-        className={`group w-full rounded-[24px] border backdrop-blur-2xl transition-colors overflow-hidden ${
+        className={`group w-full rounded-2xl border transition-colors overflow-hidden ${
           isDark
-            ? 'bg-[#262523]/95 border-[#3C3B38]/90 shadow-[0_10px_28px_rgba(0,0,0,0.5)]'
-            : 'bg-[#FAF9F5]/96 border-[#D6D2C8] shadow-[0_10px_28px_rgba(0,0,0,0.16)]'
+            ? 'bg-[#161616]/95 border-[#2e2e2e] shadow-[0_12px_36px_rgba(0,0,0,0.65)] backdrop-blur-2xl'
+            : 'bg-white/95 border-[#d5dae5] shadow-[0_12px_36px_rgba(15,23,42,0.18)] backdrop-blur-2xl'
         }`}
       >
         {attachments.length > 0 && (
@@ -649,12 +649,12 @@ export const QuickEntry: React.FC = () => {
         )}
 
         {micStatus && (
-          <div className="px-4 pt-2 -mb-0.5 text-[11.5px] text-amber-400 truncate" title={micStatus}>
+          <div className="px-4 pt-2 -mb-0.5 text-[11.5px] text-[var(--warning)] truncate" title={micStatus}>
             {micStatus}
           </div>
         )}
 
-        {/* Main Claude-style Quick Entry Row */}
+        {/* Quick Entry input row */}
         <div className="min-h-[52px] px-4 py-1.5 flex items-center gap-3">
           <div
             className="drag-region shrink-0 flex items-center justify-center py-1 cursor-grab active:cursor-grabbing"
@@ -685,7 +685,7 @@ export const QuickEntry: React.FC = () => {
                   ? 'Finishing transcript…'
                   : 'What can I help you with today?'
             }
-            className="no-drag flex-1 min-w-0 py-1.5 bg-transparent outline-none resize-none text-[15px] leading-[1.4] text-[var(--text-primary)] placeholder:text-[#8E8C84] select-text"
+            className="no-drag flex-1 min-w-0 py-1.5 bg-transparent outline-none resize-none text-[15px] leading-[1.4] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] select-text"
           />
 
           {/* Compact right actions: whisper-quiet until hovered or active */}
@@ -717,7 +717,7 @@ export const QuickEntry: React.FC = () => {
               onClick={() => setWebSearchEnabled((v) => !v)}
               className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                 webSearchEnabled
-                  ? 'bg-[#2563EB]/20 text-[#60A5FA]'
+                  ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                   : 'text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
               }`}
               title="Web search"
@@ -746,7 +746,7 @@ export const QuickEntry: React.FC = () => {
               disabled={transcribing}
               className={`p-1.5 rounded-full transition-colors cursor-pointer ${
                 listening
-                  ? 'bg-red-500/15 text-red-500 animate-pulse'
+                  ? 'bg-[var(--danger-soft)] text-[var(--danger)] animate-pulse'
                   : 'text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
               }`}
               title={listening ? 'Stop dictation' : transcribing ? 'Transcribing…' : 'Voice dictation'}
@@ -764,7 +764,7 @@ export const QuickEntry: React.FC = () => {
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="ml-0.5 w-7 h-7 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="ml-0.5 w-7 h-7 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--on-accent)] flex items-center justify-center transition-colors cursor-pointer"
                 title="Send (Enter)"
               >
                 <ArrowUp className="w-3.5 h-3.5 stroke-[2.25]" />

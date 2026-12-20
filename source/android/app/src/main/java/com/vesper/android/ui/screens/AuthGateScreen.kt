@@ -1,5 +1,6 @@
 package com.vesper.android.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -171,24 +172,35 @@ private fun WelcomeStep(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        VesperMark(size = 66.dp, boxed = true)
-        Spacer(modifier = Modifier.height(24.dp))
+        VesperMark(size = 62.dp, boxed = true)
+        Spacer(modifier = Modifier.height(20.dp))
         Text(
-            text = "Vesper",
-            fontFamily = FontFamily.Serif,
+            text = "OPEN-SOURCE AI WORKSPACE",
+            fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Medium,
-            fontSize = 38.sp,
-            letterSpacing = (-0.5).sp,
+            fontSize = 10.sp,
+            letterSpacing = 1.6.sp,
+            color = palette.textMuted,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "Vesper for Android",
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 30.sp,
+            letterSpacing = (-0.6).sp,
             color = palette.textPrimary,
             textAlign = TextAlign.Center
         )
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "A calm, powerful AI workspace in your pocket.",
-            fontSize = 14.5.sp,
+            text = "Chat, code, and build artifacts with your own model providers. Local-first and private by design.",
+            fontSize = 14.sp,
             lineHeight = 21.sp,
             color = palette.textSecondary,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 8.dp)
         )
         Spacer(modifier = Modifier.height(28.dp))
 
@@ -196,9 +208,9 @@ private fun WelcomeStep(
             modifier = Modifier
                 .widthIn(max = 380.dp)
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(14.dp))
                 .background(palette.bgSurface)
-                .border(1.dp, palette.borderSubtle, RoundedCornerShape(18.dp))
+                .border(1.dp, palette.borderSubtle, RoundedCornerShape(14.dp))
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -240,6 +252,29 @@ private fun WelcomeStep(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            listOf("BYOK", "GPL-3.0", "LOCAL-FIRST").forEachIndexed { index, label ->
+                if (index > 0) {
+                    Box(
+                        modifier = Modifier
+                            .size(3.dp)
+                            .clip(CircleShape)
+                            .background(palette.textMuted.copy(alpha = 0.5f))
+                    )
+                }
+                Text(
+                    text = label,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 9.5.sp,
+                    letterSpacing = 1.2.sp,
+                    color = palette.textMuted
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = "Private by design · API keys never leave this device unless you enable sync",
             fontSize = 11.sp,
@@ -265,7 +300,7 @@ private fun FeatureRow(
         Box(
             modifier = Modifier
                 .size(28.dp)
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(8.dp))
                 .background(palette.accentSoft),
             contentAlignment = Alignment.Center
         ) {
@@ -317,11 +352,20 @@ private fun SignInStep(
                 .fillMaxWidth()
         ) {
             Text(
-                text = "Sign in to Vesper",
-                fontFamily = FontFamily.Serif,
+                text = "ACCOUNT",
+                fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.Medium,
-                fontSize = 29.sp,
-                letterSpacing = (-0.3).sp,
+                fontSize = 10.sp,
+                letterSpacing = 1.6.sp,
+                color = palette.textMuted
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "Sign in to Vesper",
+                fontFamily = FontFamily.SansSerif,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 24.sp,
+                letterSpacing = (-0.4).sp,
                 color = palette.textPrimary
             )
             Spacer(modifier = Modifier.height(7.dp))
@@ -336,9 +380,9 @@ private fun SignInStep(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(palette.bgSurface)
-                    .border(1.dp, palette.borderSubtle, RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(palette.bgElevated)
+                    .border(1.dp, palette.borderSubtle, RoundedCornerShape(14.dp))
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -346,10 +390,11 @@ private fun SignInStep(
                 Button(
                     onClick = onStartGitHubSignIn,
                     enabled = !busy,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(10.dp),
+                    border = BorderStroke(1.dp, palette.borderSubtle),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.textPrimary,
-                        contentColor = palette.bgCanvas,
+                        containerColor = palette.bgSurface,
+                        contentColor = palette.textPrimary,
                         disabledContainerColor = palette.bgHover,
                         disabledContentColor = palette.textMuted
                     ),
@@ -374,7 +419,7 @@ private fun SignInStep(
                         Icon(
                             painter = painterResource(id = R.drawable.ic_github),
                             contentDescription = null,
-                            tint = palette.bgCanvas,
+                            tint = palette.textPrimary,
                             modifier = Modifier.size(17.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))

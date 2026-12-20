@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,110 +36,89 @@ fun ModernMessageBubble(
 ) {
     val palette = LocalVesperPalette.current
     val isUser = message.role == "user"
-    
+
     AnimatedMessageEntry(delayMillis = 50) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start
+                .padding(vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.Top
         ) {
-            if (!isUser) {
-                // Assistant avatar with subtle animation
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .shadow(2.dp, CircleShape)
-                        .clip(CircleShape)
-                        .background(palette.accent),
-                    contentAlignment = Alignment.Center
-                ) {
-                    if (isStreaming && message.content.isEmpty()) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                            repeat(3) { index ->
-                                PulsingDot(
-                                    modifier = Modifier
-                                        .size(5.dp)
-                                        .clip(CircleShape)
-                                        .background(Color.White),
-                                    delayMillis = index * 150
-                                )
-                            }
-                        }
-                    } else {
-                        VesperMark(size = 18.dp)
-                    }
-                }
-                Spacer(modifier = Modifier.width(10.dp))
-            }
-            
+            // Role gutter: YOU tag for the user, boxed mark + label for Vesper
             Column(
-                modifier = Modifier.widthIn(max = 520.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                modifier = Modifier.width(34.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
-                // Main content bubble
-                if (message.content.isNotBlank() || isUser) {
+                if (isUser) {
+                    Text(
+                        text = "YOU",
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Medium,
+                        letterSpacing = 0.9.sp,
+                        color = palette.textMuted,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                } else {
                     Box(
                         modifier = Modifier
-                            .shadow(
-                                elevation = if (isUser) 1.dp else 0.dp,
-                                shape = RoundedCornerShape(
-                                    topStart = if (isUser) 18.dp else 6.dp,
-                                    topEnd = if (isUser) 6.dp else 18.dp,
-                                    bottomStart = 18.dp,
-                                    bottomEnd = 18.dp
-                                ),
-                                clip = false
-                            )
-                            .clip(
-                                RoundedCornerShape(
-                                    topStart = if (isUser) 18.dp else 6.dp,
-                                    topEnd = if (isUser) 6.dp else 18.dp,
-                                    bottomStart = 18.dp,
-                                    bottomEnd = 18.dp
-                                )
-                            )
-                            .background(
-                                if (isUser) palette.bgUserBubble 
-                                else palette.bgElevated
-                            )
-                            .then(
-                                if (!isUser) Modifier.border(
-                                    1.dp,
-                                    palette.borderSubtle,
-                                    RoundedCornerShape(
-                                        topStart = 6.dp,
-                                        topEnd = 18.dp,
-                                        bottomStart = 18.dp,
-                                        bottomEnd = 18.dp
-                                    )
-                                ) else Modifier
-                            )
-                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                            .padding(top = 1.dp)
+                            .size(26.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(palette.bgElevated)
+                            .border(1.dp, palette.borderSubtle, RoundedCornerShape(8.dp)),
+                        contentAlignment = Alignment.Center
                     ) {
-                        if (isUser) {
-                            Text(
-                                text = message.content,
-                                fontSize = 15.5.sp,
-                                lineHeight = 22.sp,
-                                color = palette.textPrimary
-                            )
-                        } else {
-                            MarkdownView(
-                                markdown = message.content,
-                                useSerifProse = true
-                            )
-                        }
+                        VesperMark(
+                            size = 14.dp,
+                            thinking = isStreaming && message.content.isEmpty()
+                        )
                     }
-                } else if (isStreaming) {
                     Text(
-                        "Thinking...",
-                        fontSize = 14.sp,
-                        color = palette.textMuted,
-                        modifier = Modifier.padding(start = 4.dp)
+                        text = "VESPER",
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 8.sp,
+                        fontWeight = FontWeight.Medium,
+                        letterSpacing = 0.8.sp,
+                        color = palette.textMuted
                     )
                 }
-                
+            }
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .widthIn(max = 560.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (isUser) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(palette.bgUserBubble)
+                            .border(1.dp, palette.borderSubtle, RoundedCornerShape(12.dp))
+                            .padding(horizontal = 14.dp, vertical = 12.dp)
+                    ) {
+                        Text(
+                            text = message.content,
+                            fontSize = 15.sp,
+                            lineHeight = 22.sp,
+                            color = palette.textPrimary
+                        )
+                    }
+                } else if (message.content.isNotBlank()) {
+                    MarkdownView(markdown = message.content)
+                } else if (isStreaming) {
+                    Text(
+                        "Thinking…",
+                        fontSize = 14.sp,
+                        color = palette.textMuted
+                    )
+                }
+
                 // Thinking block
                 if (!message.thinking.isNullOrBlank()) {
                     ThinkingBlock(
@@ -146,12 +126,12 @@ fun ModernMessageBubble(
                         durationMs = message.thinkingDurationMs ?: 1000L
                     )
                 }
-                
+
                 // Web citations
                 if (message.citations.isNotEmpty()) {
                     WebCitationsBlock(citations = message.citations)
                 }
-                
+
                 // Artifacts
                 message.artifacts.forEach { artifact ->
                     ArtifactCard(
@@ -159,13 +139,13 @@ fun ModernMessageBubble(
                         onClick = { onOpenArtifact(artifact) }
                     )
                 }
-                
+
                 // Action buttons for assistant messages
                 if (!isUser && !isStreaming && message.content.isNotBlank()) {
                     ScaleInAnimation {
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                            modifier = Modifier.padding(start = 4.dp)
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                            modifier = Modifier.padding(start = 0.dp)
                         ) {
                             ActionIconButton(
                                 icon = Icons.Rounded.ContentCopy,
@@ -186,27 +166,6 @@ fun ModernMessageBubble(
                     }
                 }
             }
-            
-            if (isUser) {
-                Spacer(modifier = Modifier.width(10.dp))
-                // User avatar
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .shadow(1.dp, CircleShape)
-                        .clip(CircleShape)
-                        .background(palette.bgSurface)
-                        .border(1.dp, palette.borderSubtle, CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        Icons.Rounded.Person,
-                        contentDescription = null,
-                        tint = palette.textSecondary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
         }
     }
 }
@@ -221,15 +180,14 @@ private fun ActionIconButton(
     IconButton(
         onClick = onClick,
         modifier = Modifier
-            .size(32.dp)
-            .clip(CircleShape)
-            .background(palette.bgSurface)
+            .size(30.dp)
+            .clip(RoundedCornerShape(8.dp))
     ) {
         Icon(
             icon,
             contentDescription = contentDescription,
             tint = palette.textMuted,
-            modifier = Modifier.size(16.dp)
+            modifier = Modifier.size(15.dp)
         )
     }
 }
@@ -243,10 +201,10 @@ private fun ThinkingBlock(thinking: String, durationMs: Long) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(1.dp, RoundedCornerShape(14.dp))
-            .clip(RoundedCornerShape(14.dp))
+            .shadow(1.dp, RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(palette.bgSurface.copy(alpha = 0.5f))
-            .border(1.dp, palette.borderSubtle, RoundedCornerShape(14.dp))
+            .border(1.dp, palette.borderSubtle, RoundedCornerShape(10.dp))
             .clickable { expanded = !expanded }
             .padding(14.dp)
     ) {
@@ -300,10 +258,10 @@ private fun WebCitationsBlock(citations: List<com.vesper.android.model.WebCitati
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(1.dp, RoundedCornerShape(14.dp))
-            .clip(RoundedCornerShape(14.dp))
+            .shadow(1.dp, RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(palette.bgSurface.copy(alpha = 0.5f))
-            .border(1.dp, palette.borderSubtle, RoundedCornerShape(14.dp))
+            .border(1.dp, palette.borderSubtle, RoundedCornerShape(10.dp))
             .padding(14.dp)
     ) {
         Row(
@@ -397,10 +355,10 @@ private fun ArtifactCard(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(2.dp, RoundedCornerShape(14.dp))
-            .clip(RoundedCornerShape(14.dp))
+            .shadow(2.dp, RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(palette.bgElevated)
-            .border(1.5.dp, palette.accent.copy(alpha = 0.3f), RoundedCornerShape(14.dp))
+            .border(1.5.dp, palette.accent.copy(alpha = 0.3f), RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
