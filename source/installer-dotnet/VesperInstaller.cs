@@ -23,7 +23,7 @@ namespace VesperInstaller
         private readonly bool _previewMode;
 
         private const string FallbackUrl =
-            "https://github.com/ZStudio-lab/Vesper/releases/download/v1.3.0/Vesper.Setup.1.3.0.exe";
+            "https://github.com/ZStudio-lab/Vesper/releases/download/v1.3.1/Vesper.Setup.1.3.1.exe";
         private const string LatestApiUrl =
             "https://api.github.com/repos/ZStudio-lab/Vesper/releases/latest";
 

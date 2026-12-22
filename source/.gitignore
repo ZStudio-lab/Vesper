@@ -21,3 +21,4 @@ android/vesper-signing.properties
 android/app/build/
 Vesper Code/node_modules/
 Vesper Code/dist/
+.tmp/

@@ -25,8 +25,9 @@
     color-scheme: light;
 
     --bg-canvas: #f6f7f9;
+    --bg-stage: #fdfdfe;
     --bg-rail: #eceef2;
-    --bg-sidebar: #f1f3f6;
+    --bg-sidebar: #f6f7f9;
     --bg-elevated: #ffffff;
     --bg-surface: #eef0f4;
     --bg-hover: #e3e7ee;
@@ -81,8 +82,9 @@
     color-scheme: dark;
 
     --bg-canvas: #0c0c0c;
+    --bg-stage: #0c0c0c;
     --bg-rail: #101010;
-    --bg-sidebar: #141414;
+    --bg-sidebar: #0c0c0c;
     --bg-elevated: #1a1a1a;
     --bg-surface: #161616;
     --bg-hover: #242424;
@@ -418,6 +420,71 @@
     color: var(--text-primary);
   }
 
+  /* OpenCode-inspired horizontal navigation row (sidebar + preferences). */
+  .v-nav-item {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: var(--radius-lg);
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: left;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .v-nav-item:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .v-nav-item[data-active="true"] {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+
+  .v-nav-item:focus-visible {
+    outline: 1.5px solid var(--accent-ring);
+    outline-offset: -1px;
+  }
+
+  .v-nav-item svg {
+    color: var(--text-muted);
+  }
+
+  .v-nav-item[data-active="true"] svg,
+  .v-nav-item:hover svg {
+    color: var(--text-primary);
+  }
+
+  /* Preferences surface: one bordered card per group of rows. */
+  .v-pref-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  /* Giant typographic home wordmark. */
+  .v-wordmark {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 0.08em;
+    color: var(--text-primary);
+    opacity: 0.075;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .dark .v-wordmark {
+    opacity: 0.13;
+  }
+
   .v-tone {
     border: 1px solid transparent;
     font-weight: 500;
@@ -470,6 +537,15 @@
     background: rgba(168, 85, 247, 0.14);
     border-color: rgba(168, 85, 247, 0.32);
   }
+}
+
+/* Inside the preferences page the top-level heading is supplied by the
+   section meta; existing in-section <h2> labels become quiet group titles.
+   Kept unlayered so it outranks the inline text-[17px] utilities. */
+.v-settings-scope h2 {
+  font-size: 14.5px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 .v-grid-bg {

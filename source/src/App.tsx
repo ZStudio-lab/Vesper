@@ -19,6 +19,7 @@ import {
   Menu,
   Minus,
   PanelLeft,
+  PanelLeftClose,
   PenLine,
   Search,
   ShieldAlert,
@@ -1781,32 +1782,118 @@ export const App: React.FC = () => {
     );
   }
 
+  const showStageHeader = activeNav === 'chat' && !!activeConversation;
+
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="h-screen w-screen flex overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+      className="h-screen w-screen flex flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]"
     >
-      {/* Shell: icon rail + collapsible panel (Sidebar) */}
-      <Sidebar
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
-        workspaceMode={workspaceMode}
-        onChangeWorkspaceMode={(m) => applyInteractionMode(m, m === 'code')}
-        canGoBack={navIdx > 0}
-        canGoForward={navIdx < navHistory.length - 1}
-        onGoBack={goBack}
-        onGoForward={goForward}
-        activeNav={activeNav}
-        onSelectNav={(nav) => navigateTo(nav, nav === 'chat' ? activeConversationId : null)}
+      {/* Global title bar: OpenCode-style chrome lives outside the stage. */}
+      <div className="h-10 shrink-0 px-2.5 flex items-center justify-between gap-2 drag-region select-none">
+        <div className="flex items-center gap-0.5 no-drag">
+          <button
+            onClick={() => setMenuOpen((v) => !v)}
+            className="v-icon-btn"
+            title="Application menu"
+            aria-label="Application menu"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+          <button
+            onClick={() => setSidebarCollapsed((v) => !v)}
+            className="v-icon-btn"
+            title={
+              sidebarCollapsed
+                ? 'Expand sidebar (Ctrl+Shift+B)'
+                : 'Collapse sidebar (Ctrl+Shift+B)'
+            }
+            aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {sidebarCollapsed ? (
+              <PanelLeft className="w-4 h-4" />
+            ) : (
+              <PanelLeftClose className="w-4 h-4" />
+            )}
+          </button>
+          <span className="mx-1 h-4 w-px bg-[var(--border-subtle)] shrink-0" />
+          <button
+            onClick={() => {
+              setSettingsTab(null);
+              goBack();
+            }}
+            disabled={navIdx <= 0}
+            className="v-icon-btn"
+            title="Back"
+            aria-label="Back"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            onClick={() => {
+              setSettingsTab(null);
+              goForward();
+            }}
+            disabled={navIdx >= navHistory.length - 1}
+            className="v-icon-btn"
+            title="Forward"
+            aria-label="Forward"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+        <div className="flex items-center gap-0.5 no-drag">
+          <button
+            onClick={() => window.vesper.windowControl('minimize')}
+            className="w-8 h-7 rounded-md flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+            title="Minimize"
+          >
+            <Minus className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={() => window.vesper.windowControl('maximize')}
+            className="w-8 h-7 rounded-md flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
+            title={isMaximized ? 'Restore' : 'Maximize'}
+          >
+            {isMaximized ? (
+              <RestoreIcon className="w-3.5 h-3.5" />
+            ) : (
+              <Square className="w-3 h-3" />
+            )}
+          </button>
+          <button
+            onClick={() => window.vesper.windowControl('close')}
+            className="w-8 h-7 rounded-md flex items-center justify-center text-[var(--text-secondary)] hover:bg-[#e5484d] hover:text-white transition-colors"
+            title="Close to tray"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
+      <div className="flex-1 min-h-0 flex">
+        {/* OpenCode-style single sidebar */}
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          settingsOpen={!!settingsTab}
+          workspaceMode={workspaceMode}
+          onChangeWorkspaceMode={(m) => applyInteractionMode(m, m === 'code')}
+          activeNav={activeNav}
+          onSelectNav={(nav) => {
+            setSettingsTab(null);
+            navigateTo(nav, nav === 'chat' ? activeConversationId : null);
+          }}
         conversations={conversations}
         streamingConversationIds={Object.keys(activeStreamsByConv)}
         activeConversationId={activeConversationId}
-        onSelectConversation={(id) => {
-          hydrateConversationSelection(conversations.find((c) => c.id === id));
-          navigateTo('chat', id);
-        }}
-        onNewChat={() => {
-          artifactDismissedRef.current = false;
+          onSelectConversation={(id) => {
+            setSettingsTab(null);
+            hydrateConversationSelection(conversations.find((c) => c.id === id));
+            navigateTo('chat', id);
+          }}
+          onNewChat={() => {
+            setSettingsTab(null);
+            artifactDismissedRef.current = false;
           setDraftProjectId(null);
           setActiveArtifact(null);
           setArtifactFullscreen(false);
@@ -1848,16 +1935,21 @@ export const App: React.FC = () => {
             }
           });
         }}
-        onOpenSearch={() => setSearchOpen(true)}
+        onOpenSearch={() => {
+          setSettingsTab(null);
+          setSearchOpen(true);
+        }}
         onOpenSettings={(tab = 'providers') => setSettingsTab(tab)}
-        onOpenMenu={() => setMenuOpen((v) => !v)}
         onOpenHelp={() => setHelpOpen(true)}
         onOpenLanguageModal={() => {
           setLangSearch('');
           setLanguageModalOpen(true);
         }}
         onOpenShortcutsModal={() => setHelpOpen(true)}
-        onNewProject={() => navigateTo('projects', null)}
+        onNewProject={() => {
+          setSettingsTab(null);
+          navigateTo('projects', null);
+        }}
         userName={settings.userName}
         avatarDataUrl={settings.avatarDataUrl}
         cloudUser={cloudUser}
@@ -1876,215 +1968,135 @@ export const App: React.FC = () => {
         mcpStates={mcpStates}
       />
 
-      {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col h-full">
-        <header className="h-12 px-3 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] drag-region shrink-0">
-          <div className="flex items-center gap-1 min-w-0 no-drag">
-            {sidebarCollapsed && (
-              <>
-                <button
-                  onClick={() => setMenuOpen((v) => !v)}
-                  className="v-icon-btn"
-                  title="Menu"
-                >
-                  <Menu className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setSidebarCollapsed(false)}
-                  className="v-icon-btn"
-                  title="Expand sidebar"
-                >
-                  <PanelLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={goBack}
-                  disabled={navIdx <= 0}
-                  className="v-icon-btn"
-                  title="Back"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={goForward}
-                  disabled={navIdx >= navHistory.length - 1}
-                  className="v-icon-btn mr-1"
-                  title="Forward"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-                <span className="w-px h-4 bg-[var(--border-subtle)] mr-1.5 shrink-0" />
-              </>
-            )}
-
-            {activeNav === 'chat' ? (
-              activeConversation ? (
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-[13px] font-medium text-[var(--text-primary)] truncate max-w-[320px]">
-                    {activeConversation.title}
-                  </span>
-                  {!incognitoMode && (
-                    <button
-                      onClick={() => {
-                        const updated = {
-                          ...activeConversation,
-                          starred: !activeConversation.starred,
-                        };
-                        void window.vesper.upsertConversation(updated).then(setConversations);
-                      }}
-                      className="p-1 rounded-md hover:bg-[var(--bg-hover)] text-[var(--text-muted)]"
-                      title="Star chat"
-                    >
-                      <Star
-                        className={`w-3.5 h-3.5 ${
-                          activeConversation.starred ? 'fill-[var(--accent)] text-[var(--accent)]' : ''
-                        }`}
-                      />
-                    </button>
-                  )}
-                </div>
-              ) : (
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-[13px] font-medium text-[var(--text-secondary)]">New chat</span>
-                  {incognitoMode && <span className="v-chip">Incognito</span>}
-                </div>
-              )
-            ) : (
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="text-[13px] font-medium text-[var(--text-secondary)] truncate">
-                  {activeNav === 'projects'
-                    ? ui.projects
-                    : activeNav === 'library'
-                      ? ui.library
-                      : activeNav === 'explore'
-                        ? ui.explore
-                        : ui.plugins}
+      {/* Main stage: a rounded, quietly bordered frame like OpenCode's main panel. */}
+      <div className="flex-1 min-w-0 min-h-0 flex flex-col pr-2 pb-2">
+        <main className="relative flex-1 min-h-0 flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-stage)]">
+        {showStageHeader && (
+          <header className="h-11 px-3 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] shrink-0">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="text-[13px] font-medium text-[var(--text-primary)] truncate max-w-[340px]">
+                  {activeConversation?.title}
                 </span>
+                {!incognitoMode && (
+                  <button
+                    onClick={() => {
+                      if (!activeConversation) return;
+                      const updated = {
+                        ...activeConversation,
+                        starred: !activeConversation.starred,
+                      };
+                      void window.vesper.upsertConversation(updated).then(setConversations);
+                    }}
+                    className="p-1 rounded-md hover:bg-[var(--bg-hover)] text-[var(--text-muted)]"
+                    title="Star chat"
+                  >
+                    <Star
+                      className={`w-3.5 h-3.5 ${
+                        activeConversation?.starred ? 'fill-[var(--accent)] text-[var(--accent)]' : ''
+                      }`}
+                    />
+                  </button>
+                )}
+                {incognitoMode && <span className="v-chip">Incognito</span>}
               </div>
-            )}
 
-            {currentProject && (
-              <span className="v-chip v-chip-accent shrink-0">
-                <FolderKanban className="w-3 h-3" />
-                {currentProject.name}
-              </span>
-            )}
-
-            {(coworkMode || workspaceMode === 'code') && (
-              <button
-                onClick={() => void handlePickWorkspaceFolder()}
-                className={`flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-mono transition-colors shrink-0 ${
-                  settings.workspaceFolder
-                    ? 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
-                    : 'v-tone v-tone-orange'
-                }`}
-                title={settings.workspaceFolder || 'Choose local workspace folder for Code / Cowork'}
-              >
-                <FolderOpen className="w-3 h-3 text-[var(--accent)]" />
-                <span className="max-w-[140px] truncate">
-                  {settings.workspaceFolder
-                    ? settings.workspaceFolder.split(/[/\\]/).pop()
-                    : 'Select folder'}
+              {currentProject && (
+                <span className="v-chip v-chip-accent shrink-0">
+                  <FolderKanban className="w-3 h-3" />
+                  {currentProject.name}
                 </span>
-              </button>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1 no-drag shrink-0">
-            {activeNav === 'chat' && (workspaceMode === 'code' || coworkMode) && (
-              <button
-                onClick={() => {
-                  setActiveArtifact(null);
-                  setArtifactFullscreen(false);
-                  setWorkspacePanelOpen((v) => !v);
-                }}
-                className={`flex items-center gap-1.5 h-7 px-2.5 rounded-lg border text-[11.5px] font-medium mr-1 transition-colors ${
-                  workspacePanelOpen && !activeArtifact
-                    ? 'bg-[var(--accent-soft)] border-transparent text-[var(--accent)]'
-                    : 'bg-transparent border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
-                }`}
-                title="Toggle Files, Git Changes & Terminal panel"
-              >
-                <FolderTree className="w-3.5 h-3.5" />
-                <span>Workspace</span>
-              </button>
-            )}
-
-            {activeNav === 'chat' && activeConversation && (
-              <button
-                onClick={handleExportChat}
-                className="v-icon-btn"
-                title="Export conversation as Markdown"
-              >
-                <Download className="w-3.5 h-3.5" />
-              </button>
-            )}
-
-            {activeNav === 'chat' && conversationArtifacts.length > 0 && (
-              <button
-                onClick={() => {
-                  setArtifactFullscreen(false);
-                  setActiveArtifact((curr) =>
-                    curr ? null : conversationArtifacts[conversationArtifacts.length - 1]
-                  );
-                }}
-                className={`flex items-center gap-1.5 h-7 px-2.5 rounded-lg border text-[11.5px] font-medium mr-1 transition-colors ${
-                  activeArtifact
-                    ? 'bg-[var(--accent-soft)] border-transparent text-[var(--accent)]'
-                    : 'bg-transparent border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
-                }`}
-                title="Toggle artifacts panel"
-              >
-                <Layers className="w-3.5 h-3.5" />
-                <span className="font-mono">{conversationArtifacts.length}</span>
-              </button>
-            )}
-
-            <button
-              onClick={() => {
-                if (incognitoConv) abortStreamForConversation(incognitoConv.id, true);
-                setIncognitoMode((v) => !v);
-                setIncognitoConv(null);
-                setActiveConversationId(null);
-                setActiveArtifact(null);
-                setActiveNav('chat');
-              }}
-              className={`v-icon-btn mr-1 ${
-                incognitoMode ? '!bg-[var(--accent-soft)] !text-[var(--accent)]' : ''
-              }`}
-              title={incognitoMode ? 'Incognito chat active (not saved)' : 'Start temporary incognito chat'}
-            >
-              <Ghost className="w-4 h-4" />
-            </button>
-
-            <span className="w-px h-4 bg-[var(--border-subtle)] mx-1 shrink-0" />
-
-            <button
-              onClick={() => window.vesper.windowControl('minimize')}
-              className="w-8 h-7 rounded-md flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
-              title="Minimize"
-            >
-              <Minus className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={() => window.vesper.windowControl('maximize')}
-              className="w-8 h-7 rounded-md flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
-              title={isMaximized ? 'Restore' : 'Maximize'}
-            >
-              {isMaximized ? (
-                <RestoreIcon className="w-3.5 h-3.5" />
-              ) : (
-                <Square className="w-3 h-3" />
               )}
-            </button>
-            <button
-              onClick={() => window.vesper.windowControl('close')}
-              className="w-8 h-7 rounded-md flex items-center justify-center text-[var(--text-secondary)] hover:bg-[#e5484d] hover:text-white transition-colors"
-              title="Close to tray"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </header>
+
+              {(coworkMode || workspaceMode === 'code') && (
+                <button
+                  onClick={() => void handlePickWorkspaceFolder()}
+                  className={`flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-mono transition-colors shrink-0 ${
+                    settings.workspaceFolder
+                      ? 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
+                      : 'v-tone v-tone-orange'
+                  }`}
+                  title={settings.workspaceFolder || 'Choose local workspace folder for Code / Cowork'}
+                >
+                  <FolderOpen className="w-3 h-3 text-[var(--accent)]" />
+                  <span className="max-w-[140px] truncate">
+                    {settings.workspaceFolder
+                      ? settings.workspaceFolder.split(/[/\\]/).pop()
+                      : 'Select folder'}
+                  </span>
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1 shrink-0">
+              {activeNav === 'chat' && (workspaceMode === 'code' || coworkMode) && (
+                <button
+                  onClick={() => {
+                    setActiveArtifact(null);
+                    setArtifactFullscreen(false);
+                    setWorkspacePanelOpen((v) => !v);
+                  }}
+                  className={`flex items-center gap-1.5 h-7 px-2.5 rounded-lg border text-[11.5px] font-medium mr-1 transition-colors ${
+                    workspacePanelOpen && !activeArtifact
+                      ? 'bg-[var(--accent-soft)] border-transparent text-[var(--accent)]'
+                      : 'bg-transparent border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+                  }`}
+                  title="Toggle Files, Git Changes & Terminal panel"
+                >
+                  <FolderTree className="w-3.5 h-3.5" />
+                  <span>Workspace</span>
+                </button>
+              )}
+
+              {activeNav === 'chat' && activeConversation && (
+                <button
+                  onClick={handleExportChat}
+                  className="v-icon-btn"
+                  title="Export conversation as Markdown"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                </button>
+              )}
+
+              {activeNav === 'chat' && conversationArtifacts.length > 0 && (
+                <button
+                  onClick={() => {
+                    setArtifactFullscreen(false);
+                    setActiveArtifact((curr) =>
+                      curr ? null : conversationArtifacts[conversationArtifacts.length - 1]
+                    );
+                  }}
+                  className={`flex items-center gap-1.5 h-7 px-2.5 rounded-lg border text-[11.5px] font-medium mr-1 transition-colors ${
+                    activeArtifact
+                      ? 'bg-[var(--accent-soft)] border-transparent text-[var(--accent)]'
+                      : 'bg-transparent border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
+                  }`}
+                  title="Toggle artifacts panel"
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span className="font-mono">{conversationArtifacts.length}</span>
+                </button>
+              )}
+
+              <button
+                onClick={() => {
+                  if (incognitoConv) abortStreamForConversation(incognitoConv.id, true);
+                  setIncognitoMode((v) => !v);
+                  setIncognitoConv(null);
+                  setActiveConversationId(null);
+                  setActiveArtifact(null);
+                  setActiveNav('chat');
+                }}
+                className={`v-icon-btn ${
+                  incognitoMode ? '!bg-[var(--accent-soft)] !text-[var(--accent)]' : ''
+                }`}
+                title={incognitoMode ? 'Incognito chat active (not saved)' : 'Start temporary incognito chat'}
+              >
+                <Ghost className="w-4 h-4" />
+              </button>
+            </div>
+          </header>
+        )}
 
         {/* Body */}
         {activeNav === 'projects' ? (
@@ -2177,63 +2189,64 @@ export const App: React.FC = () => {
             {!artifactFullscreen && (
               <div className="flex-1 min-w-0 flex flex-col h-full relative">
                 {!activeConversation ? (
-                  <div className="relative flex-1 flex flex-col items-center overflow-y-auto">
-                    <div className="relative w-full flex-1 flex flex-col items-center px-6 pb-12">
-                      {/* Status strip */}
-                      <div className="w-full max-w-[820px] flex items-center justify-end gap-4 pt-4 pb-1 text-[11.5px] text-[var(--text-muted)]">
-                        <button
-                          onClick={() => setSettingsTab('providers')}
-                          className="flex items-center gap-1.5 hover:text-[var(--text-primary)] transition-colors"
-                          title="Manage BYOK provider keys"
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              readyProvidersCount > 0 ? 'bg-[var(--success)]' : 'bg-[var(--warning)]'
-                            }`}
-                          />
-                          <span>
-                            {readyProvidersCount} provider{readyProvidersCount === 1 ? '' : 's'} ready
-                          </span>
-                          <span className="text-[var(--text-faint)]">·</span>
-                          <span className="text-[var(--accent)]">Manage keys</span>
-                        </button>
-                        {mcpStates.some((s) => s.status === 'connected') && (
-                          <button
-                            onClick={() => setSettingsTab('mcp')}
-                            className="flex items-center gap-1.5 hover:text-[var(--text-primary)] transition-colors"
-                            title="Connected MCP plugins"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-                            <span>
-                              MCP · {mcpStates.filter((s) => s.status === 'connected').length} connected
-                            </span>
-                          </button>
-                        )}
+                  <div className="relative flex-1 min-h-0 overflow-y-auto">
+                    {/* Floating chat utilities (home has no header, OpenCode-style). */}
+                    <div className="absolute top-3 right-3 z-10 flex items-center gap-1">
+                      <button
+                        onClick={() => setSettingsTab('providers')}
+                        className="hidden sm:inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg text-[11.5px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors"
+                        title="Manage BYOK provider keys"
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            readyProvidersCount > 0 ? 'bg-[var(--success)]' : 'bg-[var(--warning)]'
+                          }`}
+                        />
+                        {readyProvidersCount} provider{readyProvidersCount === 1 ? '' : 's'} ready
+                      </button>
+                      <button
+                        onClick={() => {
+                          if (incognitoConv) abortStreamForConversation(incognitoConv.id, true);
+                          setIncognitoMode((v) => !v);
+                          setIncognitoConv(null);
+                          setActiveConversationId(null);
+                          setActiveArtifact(null);
+                          setActiveNav('chat');
+                        }}
+                        className={`v-icon-btn ${
+                          incognitoMode ? '!bg-[var(--accent-soft)] !text-[var(--accent)]' : ''
+                        }`}
+                        title={incognitoMode ? 'Incognito chat active (not saved)' : 'Start temporary incognito chat'}
+                        aria-label="Toggle incognito chat"
+                      >
+                        <Ghost className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <div className="min-h-full w-full flex flex-col items-center justify-center px-6 py-14">
+                      {/* Giant quiet wordmark: OpenCode's home focal point, in Vesper branding. */}
+                      <div className="mb-8 select-none flex items-center justify-center gap-4" aria-hidden="true">
+                        <VesperMark size={54} className="shrink-0 opacity-30 grayscale" />
+                        <span className="v-wordmark text-[56px] sm:text-[76px]">vesper</span>
                       </div>
 
-                      <div className="flex-1 w-full flex flex-col items-center justify-center pb-14 pt-4">
-                        {/* Hero */}
-                        <div className="mb-6 flex flex-col items-center text-center">
-                          <VesperMark size={40} className="mb-4" />
-                          {(incognitoMode || workspaceMode === 'code' || coworkMode) && (
-                            <div className="v-eyebrow mb-2.5">
-                              {incognitoMode
-                                ? 'Incognito session'
-                                : workspaceMode === 'code'
-                                  ? 'Code workspace'
-                                  : 'Cowork workspace'}
-                            </div>
-                          )}
-                          <h1 className="font-display text-[28px] sm:text-[32px] leading-[1.12] font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
-                            {incognitoMode
-                              ? 'Incognito thoughts'
-                              : workspaceMode === 'code'
-                                ? 'Code workspace'
-                                : settings.personalizedGreetings && (settings.callYou || settings.userName)
-                                  ? `${getTimeThoughts(ui)}, ${settings.callYou || settings.userName}`
-                                  : getTimeThoughts(ui)}
-                          </h1>
+                      {(incognitoMode || workspaceMode === 'code' || coworkMode) && (
+                        <div className="v-eyebrow mb-4 -mt-4">
+                          {incognitoMode
+                            ? 'Incognito session'
+                            : workspaceMode === 'code'
+                              ? 'Code workspace'
+                              : 'Cowork workspace'}
                         </div>
+                      )}
+
+                      {!incognitoMode && workspaceMode !== 'code' && !coworkMode && (
+                        <p className="-mt-4 mb-6 text-[13px] text-[var(--text-muted)]">
+                          {settings.personalizedGreetings && (settings.callYou || settings.userName)
+                            ? `${getTimeThoughts(ui)}, ${settings.callYou || settings.userName}`
+                            : getTimeThoughts(ui)}
+                        </p>
+                      )}
 
                       <Composer
                         centered
@@ -2306,9 +2319,29 @@ export const App: React.FC = () => {
                         onOpenSettings={(tab = 'providers') => setSettingsTab(tab)}
                       />
 
+                      {/* Project / workspace line under the composer (OpenCode home pattern). */}
+                      <div className="mt-3 w-full max-w-[820px] flex items-center justify-between gap-3 px-1 text-[12px] text-[var(--text-muted)]">
+                        <button
+                          onClick={() => navigateTo('projects', null)}
+                          className="flex items-center gap-1.5 rounded-md px-1.5 py-0.5 -ml-1.5 min-w-0 hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors"
+                          title="Open projects"
+                        >
+                          <VesperMark size={14} className="shrink-0" />
+                          <span className="truncate">{currentProject?.name || 'No project'}</span>
+                          <ChevronRight className="w-3 h-3 shrink-0 text-[var(--text-faint)]" />
+                        </button>
+                        <button
+                          onClick={() => void handlePickWorkspaceFolder()}
+                          className="truncate font-mono text-[11px] text-[var(--text-faint)] hover:text-[var(--text-secondary)] transition-colors min-w-0"
+                          title={settings.workspaceFolder || 'Select a workspace folder'}
+                        >
+                          {settings.workspaceFolder || 'Select workspace…'}
+                        </button>
+                      </div>
+
                       {/* Quick actions / starters */}
                       {workspaceMode === 'code' ? (
-                        <div className="mt-6 w-full max-w-[680px] flex flex-col items-center gap-2.5">
+                        <div className="mt-7 w-full max-w-[820px] flex flex-col items-center gap-2.5">
                           <span className="text-[12px] text-[var(--text-muted)]">Code actions</span>
                           <div className="flex flex-wrap items-center justify-center gap-2">
                             {[
@@ -2354,7 +2387,7 @@ export const App: React.FC = () => {
                           </div>
                         </div>
                       ) : coworkMode ? (
-                        <div className="mt-6 w-full max-w-[680px] flex flex-col items-center gap-2.5">
+                        <div className="mt-7 w-full max-w-[820px] flex flex-col items-center gap-2.5">
                           <span className="text-[12px] text-[var(--text-muted)]">Cowork actions</span>
                           <div className="flex flex-wrap items-center justify-center gap-2">
                             {[
@@ -2394,7 +2427,7 @@ export const App: React.FC = () => {
                           </div>
                         </div>
                       ) : !openChipId ? (
-                        <div className="mt-6 w-full max-w-[680px] flex flex-col items-center gap-2.5">
+                        <div className="mt-7 w-full max-w-[820px] flex flex-col items-center gap-2.5">
                           <div className="flex flex-wrap items-center justify-center gap-2">
                             {HOME_CHIPS.map((chip) => {
                               const Icon = chip.icon;
@@ -2427,7 +2460,7 @@ export const App: React.FC = () => {
                           if (!activeChip) return null;
                           const ChipIcon = activeChip.icon;
                           return (
-                            <div className="mt-5 w-full max-w-[660px] v-panel overflow-hidden">
+                            <div className="mt-5 w-full max-w-[820px] v-panel overflow-hidden">
                               <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border-subtle)]">
                                 <span className="flex items-center gap-2">
                                   <ChipIcon className="w-4 h-4 text-[var(--accent)]" />
@@ -2464,7 +2497,6 @@ export const App: React.FC = () => {
                           );
                         })()
                       )}
-                      </div>
                     </div>
                   </div>
                 ) : (
@@ -2662,6 +2694,113 @@ export const App: React.FC = () => {
             )}
           </div>
         )}
+
+      {settingsTab && (
+        <SettingsModal
+          initialTab={settingsTab}
+          settings={settings}
+          cloudUser={cloudUser}
+          syncStatus={syncStatus}
+          onSyncNow={async () => {
+            if (cloudUser) await syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
+          }}
+          onOpenAuthGate={() => {
+            setSettingsTab(null);
+            setShowAuthGate(true);
+          }}
+          onSignOutCloud={async () => {
+            setSettingsTab(null);
+            await handleSignOutCloud();
+          }}
+          providers={providers}
+          memories={memories}
+          conversations={conversations}
+          mcpConfigs={mcpConfigs}
+          mcpStates={mcpStates}
+          encryptionAvailable={encryptionAvailable}
+          onUpdateSettings={(partial) =>
+            void window.vesper.updateSettings(partial).then((next) => {
+              setSettings(next);
+              if (cloudUser && next.cloudSyncEnabled) {
+                void window.vesper.syncGitHubGist().catch(() => undefined);
+              }
+            })
+          }
+          onSetProviderKey={async (id, key) => {
+            const next = await window.vesper.setProviderKey(id, key);
+            setProviders(next);
+            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
+              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
+            }
+          }}
+          onUpdateProvider={async (id, updates) => {
+            const next = await window.vesper.updateProvider(id, updates);
+            setProviders(next);
+            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
+              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
+            }
+          }}
+          onFetchModels={async (id) => {
+            await window.vesper.fetchProviderModels(id);
+            const boot = await window.vesper.bootstrap();
+            setProviders(boot.providers);
+            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
+              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
+            }
+          }}
+          onAddCustomProvider={async (payload) => {
+            const next = await window.vesper.addCustomProvider(payload);
+            setProviders(next);
+            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
+              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
+            }
+          }}
+          onDeleteCustomProvider={async (id) => {
+            const next = await window.vesper.deleteCustomProvider(id);
+            setProviders(next);
+            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
+              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
+            }
+          }}
+          onUpsertMemory={async (mem) => {
+            const next = await window.vesper.upsertMemory(mem);
+            setMemories(next);
+          }}
+          onDeleteMemory={async (id) => {
+            const next = await window.vesper.deleteMemory(id);
+            setMemories(next);
+          }}
+          onClearAllConversations={async () => {
+            const next = await window.vesper.clearAllConversations();
+            setConversations(next);
+            setActiveConversationId(null);
+            setActiveArtifact(null);
+          }}
+          onPickWorkspaceFolder={handlePickWorkspaceFolder}
+          onSaveMcpConfigs={async (configs) => {
+            const next = await window.vesper.setMcpConfigs(configs);
+            setMcpConfigs(next);
+            setEnabledMcpServers(next.filter((c) => c.enabled).map((c) => c.name));
+          }}
+          onConnectMcp={async (name) => {
+            await window.vesper.connectMcpServer(name);
+          }}
+          onDisconnectMcp={async (name) => {
+            await window.vesper.disconnectMcpServer(name);
+          }}
+          onCheckForUpdate={checkForUpdates}
+          onInstallAppUpdate={installAppUpdate}
+          onImportClaudeMcp={async () => {
+            const res = await window.vesper.importClaudeMcp();
+            setMcpConfigs(res.configs);
+            return { imported: res.imported, sourcePath: res.sourcePath };
+          }}
+          onClose={() => setSettingsTab(null)}
+        />
+      )}
+
+        </main>
+      </div>
       </div>
 
       {menuOpen && (
@@ -2698,8 +2837,14 @@ export const App: React.FC = () => {
           onCloseWindow={() => window.vesper.windowControl('close')}
           onExit={() => window.vesper.windowControl('quit')}
           onToggleSidebar={() => setSidebarCollapsed((v) => !v)}
-          onGoBack={goBack}
-          onGoForward={goForward}
+          onGoBack={() => {
+            setSettingsTab(null);
+            goBack();
+          }}
+          onGoForward={() => {
+            setSettingsTab(null);
+            goForward();
+          }}
           onNavigate={(nav) => navigateTo(nav, nav === 'chat' ? activeConversationId : null)}
           onOpenSearch={() => setSearchOpen(true)}
           onOpenHelp={() => setHelpOpen(true)}
@@ -2857,110 +3002,6 @@ export const App: React.FC = () => {
             </div>
           </div>
         </div>
-      )}
-
-      {settingsTab && (
-        <SettingsModal
-          initialTab={settingsTab}
-          settings={settings}
-          cloudUser={cloudUser}
-          syncStatus={syncStatus}
-          onSyncNow={async () => {
-            if (cloudUser) await syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
-          }}
-          onOpenAuthGate={() => {
-            setSettingsTab(null);
-            setShowAuthGate(true);
-          }}
-          onSignOutCloud={async () => {
-            setSettingsTab(null);
-            await handleSignOutCloud();
-          }}
-          providers={providers}
-          memories={memories}
-          conversations={conversations}
-          mcpConfigs={mcpConfigs}
-          mcpStates={mcpStates}
-          encryptionAvailable={encryptionAvailable}
-          onUpdateSettings={(partial) =>
-            void window.vesper.updateSettings(partial).then((next) => {
-              setSettings(next);
-              if (cloudUser && next.cloudSyncEnabled) {
-                void window.vesper.syncGitHubGist().catch(() => undefined);
-              }
-            })
-          }
-          onSetProviderKey={async (id, key) => {
-            const next = await window.vesper.setProviderKey(id, key);
-            setProviders(next);
-            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
-              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
-            }
-          }}
-          onUpdateProvider={async (id, updates) => {
-            const next = await window.vesper.updateProvider(id, updates);
-            setProviders(next);
-            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
-              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
-            }
-          }}
-          onFetchModels={async (id) => {
-            await window.vesper.fetchProviderModels(id);
-            const boot = await window.vesper.bootstrap();
-            setProviders(boot.providers);
-            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
-              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
-            }
-          }}
-          onAddCustomProvider={async (payload) => {
-            const next = await window.vesper.addCustomProvider(payload);
-            setProviders(next);
-            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
-              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
-            }
-          }}
-          onDeleteCustomProvider={async (id) => {
-            const next = await window.vesper.deleteCustomProvider(id);
-            setProviders(next);
-            if (cloudUser && settings.cloudSyncEnabled && settings.syncApiKeys !== false) {
-              void syncAllWithCloud(cloudUser.uid, cloudUser.providerId);
-            }
-          }}
-          onUpsertMemory={async (mem) => {
-            const next = await window.vesper.upsertMemory(mem);
-            setMemories(next);
-          }}
-          onDeleteMemory={async (id) => {
-            const next = await window.vesper.deleteMemory(id);
-            setMemories(next);
-          }}
-          onClearAllConversations={async () => {
-            const next = await window.vesper.clearAllConversations();
-            setConversations(next);
-            setActiveConversationId(null);
-            setActiveArtifact(null);
-          }}
-          onPickWorkspaceFolder={handlePickWorkspaceFolder}
-          onSaveMcpConfigs={async (configs) => {
-            const next = await window.vesper.setMcpConfigs(configs);
-            setMcpConfigs(next);
-            setEnabledMcpServers(next.filter((c) => c.enabled).map((c) => c.name));
-          }}
-          onConnectMcp={async (name) => {
-            await window.vesper.connectMcpServer(name);
-          }}
-          onDisconnectMcp={async (name) => {
-            await window.vesper.disconnectMcpServer(name);
-          }}
-          onCheckForUpdate={checkForUpdates}
-          onInstallAppUpdate={installAppUpdate}
-          onImportClaudeMcp={async () => {
-            const res = await window.vesper.importClaudeMcp();
-            setMcpConfigs(res.configs);
-            return { imported: res.imported, sourcePath: res.sourcePath };
-          }}
-          onClose={() => setSettingsTab(null)}
-        />
       )}
 
       {availableUpdate && (

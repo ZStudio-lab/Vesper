@@ -1923,7 +1923,7 @@ export const Composer: React.FC<ComposerProps> = ({
     <div
       ref={composerRef}
       className={`relative w-full ${
-        centered ? 'max-w-[660px] mx-auto' : 'max-w-[780px] mx-auto px-5 pb-4 pt-2'
+        centered ? 'max-w-[820px] mx-auto' : 'max-w-[820px] mx-auto px-5 pb-4 pt-2'
       }`}
       onDragOver={(e) => {
         e.preventDefault();
@@ -2035,7 +2035,7 @@ export const Composer: React.FC<ComposerProps> = ({
       {centered ? (
         /* HOME COMPOSER */
         <div
-          className={`w-full rounded-xl border bg-[var(--bg-elevated)] transition-colors ${
+          className={`w-full rounded-2xl border bg-[var(--bg-elevated)] transition-colors ${
             dragOver
               ? 'border-[var(--accent)]'
               : 'border-[var(--border-subtle)] focus-within:border-[var(--border-strong)]'
@@ -2361,7 +2361,7 @@ export const Composer: React.FC<ComposerProps> = ({
         /* ACTIVE CHAT COMPOSER */
         <>
           <div
-            className={`rounded-xl border bg-[var(--bg-elevated)] transition-colors overflow-visible ${
+            className={`rounded-2xl border bg-[var(--bg-elevated)] transition-colors overflow-visible ${
               dragOver
                 ? 'border-[var(--accent)]'
                 : 'border-[var(--border-subtle)] focus-within:border-[var(--border-strong)]'

@@ -1,23 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
-  ChevronLeft,
   ChevronRight,
   Code2,
   ExternalLink,
   FolderKanban,
   Globe,
   HelpCircle,
+  Home,
   KeyRound,
   Library,
   ListFilter,
   LogIn,
   LogOut,
-  Menu,
   MessageSquare,
   Monitor,
   MoreHorizontal,
-  PanelLeftClose,
   Pencil,
   Plug,
   Plus,
@@ -37,13 +35,9 @@ export type WorkspaceMode = 'chat' | 'code';
 
 interface SidebarProps {
   collapsed: boolean;
-  onToggleCollapse: () => void;
+  settingsOpen?: boolean;
   workspaceMode: WorkspaceMode;
   onChangeWorkspaceMode: (mode: WorkspaceMode) => void;
-  canGoBack: boolean;
-  canGoForward: boolean;
-  onGoBack: () => void;
-  onGoForward: () => void;
   activeNav: ActiveNav;
   onSelectNav: (nav: ActiveNav) => void;
   conversations: Conversation[];
@@ -58,7 +52,6 @@ interface SidebarProps {
   onOpenSettings: (
     tab?: 'account' | 'providers' | 'mcp' | 'memory' | 'appearance' | 'desktop' | 'about'
   ) => void;
-  onOpenMenu: () => void;
   onOpenHelp: () => void;
   onOpenLanguageModal?: () => void;
   onOpenShortcutsModal?: () => void;
@@ -89,15 +82,15 @@ const formatStamp = (ts?: number): string => {
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 };
 
+/**
+ * OpenCode-inspired single sidebar: flat navigation, a plain thread list and a
+ * quiet footer. Replaces the old icon rail + contextual panel chrome.
+ */
 export const Sidebar: React.FC<SidebarProps> = ({
   collapsed,
-  onToggleCollapse,
+  settingsOpen = false,
   workspaceMode,
   onChangeWorkspaceMode,
-  canGoBack,
-  canGoForward,
-  onGoBack,
-  onGoForward,
   activeNav,
   onSelectNav,
   conversations,
@@ -110,7 +103,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onDeleteConversation,
   onOpenSearch,
   onOpenSettings,
-  onOpenMenu,
   onOpenHelp,
   onOpenLanguageModal,
   onOpenShortcutsModal,
@@ -152,7 +144,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   useEffect(() => {
     const onMouseMove = (e: MouseEvent) => {
       if (!resizingRef.current) return;
-      const next = Math.max(200, Math.min(460, e.clientX - 52));
+      const next = Math.max(200, Math.min(460, e.clientX));
       setSidebarWidth(next);
     };
     const onMouseUp = () => {
@@ -180,38 +172,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const configuredCount = providers.filter((p) => p.enabled && p.hasKey).length;
   const connectedMcpCount = mcpStates.filter((s) => s.status === 'connected').length;
 
-  const visibleChats = starredOnly
-    ? conversations.filter((c) => c.starred)
-    : conversations;
+  const visibleChats = starredOnly ? conversations.filter((c) => c.starred) : conversations;
   const displayedChats = showAllChats ? visibleChats : visibleChats.slice(0, 12);
 
   const navItems: Array<{
     id: ActiveNav;
     label: string;
     icon: React.FC<{ className?: string }>;
-    badge?: string;
     dot?: boolean;
   }> = [
-    { id: 'chat', label: 'Chats', icon: MessageSquare },
-    { id: 'projects', label: ui.projects, icon: FolderKanban, badge: 'New project' },
+    { id: 'projects', label: ui.projects, icon: FolderKanban },
     { id: 'library', label: ui.library, icon: Library },
     { id: 'explore', label: ui.explore, icon: Sparkles, dot: true },
     { id: 'plugins', label: ui.plugins, icon: Plug },
   ];
 
-  const panelTitle =
-    activeNav === 'chat'
-      ? 'History'
-      : activeNav === 'projects'
-        ? ui.projects
-        : activeNav === 'library'
-          ? ui.library
-          : activeNav === 'explore'
-            ? ui.explore
-            : ui.plugins;
-
   const renderConvItem = (c: Conversation) => {
-    const active = activeNav === 'chat' && c.id === activeConversationId;
+    const active = !settingsOpen && activeNav === 'chat' && c.id === activeConversationId;
     const isEditing = editingId === c.id;
     const isStreaming = streamingConversationIds.includes(c.id);
     const stamp = formatStamp(c.updatedAt);
@@ -219,7 +196,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     return (
       <div
         key={c.id}
-        className={`group relative flex items-center gap-2 rounded-lg pl-2.5 pr-1.5 py-2 text-[13px] cursor-pointer transition-colors ${
+        role="button"
+        tabIndex={0}
+        aria-current={active ? 'true' : undefined}
+        className={`group relative flex items-center gap-2 rounded-lg pl-2.5 pr-1.5 py-[7px] text-[13px] cursor-pointer transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent-ring)] ${
           active
             ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium'
             : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]/60 hover:text-[var(--text-primary)]'
@@ -230,18 +210,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onSelectConversation(c.id);
           }
         }}
+        onKeyDown={(e) => {
+          if (isEditing) return;
+          if (e.target !== e.currentTarget) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectNav('chat');
+            onSelectConversation(c.id);
+          }
+        }}
         onContextMenu={(e) => {
           e.preventDefault();
           e.stopPropagation();
           setMenuOpenId(c.id);
         }}
       >
-        {isStreaming && (
-          <span
-            className="w-1.5 h-1.5 rounded-full shrink-0 bg-[var(--accent)] animate-pulse"
-            title="Generating response…"
-          />
-        )}
         {isEditing ? (
           <input
             autoFocus
@@ -264,53 +247,49 @@ export const Sidebar: React.FC<SidebarProps> = ({
           />
         ) : (
           <>
-            <span className="truncate flex-1 min-w-0">{c.title || 'Untitled chat'}</span>
-            {c.starred && (
-              <Star className="w-3 h-3 text-[var(--accent)] fill-[var(--accent)] shrink-0 group-hover:hidden" />
+            {isStreaming ? (
+              <span
+                className="w-3.5 h-3.5 shrink-0 flex items-center justify-center"
+                title="Generating response…"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+              </span>
+            ) : c.starred ? (
+              <Star className="w-3.5 h-3.5 shrink-0 text-[var(--accent)] fill-[var(--accent)]" />
+            ) : (
+              <MessageSquare className="w-3.5 h-3.5 shrink-0 text-[var(--text-faint)]" />
             )}
-            {!isStreaming && stamp && menuOpenId !== c.id && (
+            <span className="truncate flex-1 min-w-0">{c.title || 'Untitled chat'}</span>
+            {!isStreaming && stamp && (
               <span
                 className={`font-mono text-[10px] text-[var(--text-faint)] shrink-0 tabular-nums ${
-                  c.starred ? 'hidden group-hover:inline' : 'group-hover:hidden'
+                  menuOpenId === c.id ? 'hidden' : 'group-hover:hidden'
                 }`}
               >
                 {stamp}
               </span>
             )}
-            <div
-              className={`${
-                menuOpenId === c.id ? 'flex' : 'hidden group-hover:flex'
-              } items-center gap-0.5 shrink-0`}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setMenuOpenId(menuOpenId === c.id ? null : c.id);
+              }}
+              className={`p-1 rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] transition-colors shrink-0 ${
+                menuOpenId === c.id
+                  ? 'inline-flex bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                  : 'hidden group-hover:inline-flex group-focus-within:inline-flex'
+              }`}
+              title="Chat options"
+              aria-label="Chat options"
             >
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDeleteConversation(c.id);
-                }}
-                className="p-1 rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--danger)] transition-colors"
-                title="Delete chat"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setMenuOpenId(menuOpenId === c.id ? null : c.id);
-                }}
-                className={`p-1 rounded-md text-[var(--text-muted)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] transition-colors ${
-                  menuOpenId === c.id ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]' : ''
-                }`}
-                title="Chat options"
-              >
-                <MoreHorizontal className="w-3.5 h-3.5" />
-              </button>
-            </div>
+              <MoreHorizontal className="w-3.5 h-3.5" />
+            </button>
           </>
         )}
 
         {menuOpenId === c.id && (
           <div
-            className="v-popover absolute right-1 top-9 z-40 w-36 p-1 text-[12.5px]"
+            className="v-popover absolute right-1 top-8 z-40 w-36 p-1 text-[12.5px]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -354,6 +333,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
     );
   };
 
+  if (collapsed) return null;
+
   return (
     <div
       className="relative h-full shrink-0 flex select-none"
@@ -362,261 +343,127 @@ export const Sidebar: React.FC<SidebarProps> = ({
         if (profileOpen) setProfileOpen(false);
       }}
     >
-      {/* ------------------------------------------------ */}
-      {/* Icon rail (always visible)                       */}
-      {/* ------------------------------------------------ */}
-      <aside className="w-[52px] h-full shrink-0 flex flex-col items-center bg-[var(--bg-canvas)] border-r border-[var(--border-subtle)]">
-        <div className="h-12 w-full flex items-center justify-center drag-region shrink-0">
-          <button
-            onClick={onNewChat}
-            className="no-drag w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--bg-hover)] transition-colors"
-            title="Vesper — New chat"
-          >
-            <VesperMark size={22} />
-          </button>
-        </div>
-
-        <div className="flex flex-col items-center gap-1 w-full px-2">
-          <button
-            onClick={onNewChat}
-            title={`${ui.newBtn} (Ctrl+N)`}
-            aria-label={ui.newBtn}
-            className="no-drag w-9 h-9 rounded-xl bg-[var(--accent)] text-[var(--on-accent)] flex items-center justify-center hover:bg-[var(--accent-hover)] transition-colors shadow-[var(--shadow-tile)]"
-          >
-            <Plus className="w-[18px] h-[18px]" strokeWidth={2.4} />
-          </button>
-          <button
-            onClick={onOpenSearch}
-            className="v-rail-btn no-drag"
-            title={`${ui.search} (Ctrl+Shift+K)`}
-            aria-label={ui.search}
-          >
-            <Search className="w-[18px] h-[18px]" />
-          </button>
-        </div>
-
-        <div className="my-2.5 w-6 h-px bg-[var(--border-subtle)] shrink-0" />
-
-        <nav className="flex flex-col items-center gap-1 w-full px-2" aria-label="Primary">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeNav === item.id;
-            const handleClick = () => {
-              if (item.id === 'projects' && isActive && onNewProject) {
-                onNewProject();
-                return;
-              }
-              onSelectNav(item.id);
-            };
-            return (
-              <button
-                key={item.id}
-                onClick={handleClick}
-                data-active={isActive}
-                className="v-rail-btn no-drag"
-                title={item.label}
-                aria-label={item.label}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                <Icon className="w-[18px] h-[18px]" />
-                {item.dot && (
-                  <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-                )}
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="flex-1" />
-
-        {/* Workspace mode switch */}
+      <aside
+        style={{ width: `${sidebarWidth}px` }}
+        className="relative h-full shrink-0 flex flex-col bg-[var(--bg-sidebar)]"
+      >
+        {/* Drag-to-resize handle on right edge */}
         <div
-          className="flex flex-col items-center gap-0.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 mb-2.5"
-          role="group"
-          aria-label="Workspace mode"
-        >
-          <button
-            onClick={() => onChangeWorkspaceMode('chat')}
-            title="Chat mode"
-            aria-pressed={workspaceMode === 'chat'}
-            className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
-              workspaceMode === 'chat'
-                ? 'bg-[var(--bg-elevated)] text-[var(--accent)] shadow-[var(--shadow-tile)]'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <MessageSquare className="w-3.5 h-3.5" />
-          </button>
-          <button
-            onClick={() => onChangeWorkspaceMode('code')}
-            title="Code & Artifacts mode"
-            aria-pressed={workspaceMode === 'code'}
-            className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
-              workspaceMode === 'code'
-                ? 'bg-[var(--bg-elevated)] text-[var(--accent)] shadow-[var(--shadow-tile)]'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <Code2 className="w-3.5 h-3.5" />
-          </button>
-        </div>
+          onMouseDown={(e) => {
+            e.preventDefault();
+            resizingRef.current = true;
+            document.body.style.cursor = 'col-resize';
+            document.body.style.userSelect = 'none';
+          }}
+          onDoubleClick={() => setSidebarWidth(264)}
+          className="absolute top-0 right-0 w-1.5 h-full cursor-col-resize hover:bg-[var(--accent)]/40 active:bg-[var(--accent)] transition-colors z-30"
+          title="Drag to resize sidebar (double-click to reset)"
+        />
 
-        <div className="flex flex-col items-center gap-1 pb-2">
-          <button
-            onClick={onOpenHelp}
-            className="v-rail-btn"
-            title={`${ui.help} (Ctrl+/)`}
-            aria-label={ui.help}
-          >
-            <HelpCircle className="w-[18px] h-[18px]" />
-          </button>
-          <button
-            onClick={() => onOpenSettings('providers')}
-            className="v-rail-btn"
-            title={`${ui.settings} (Ctrl+,)`}
-            aria-label={ui.settings}
-          >
-            <Settings className="w-[18px] h-[18px]" />
-          </button>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setProfileOpen((v) => !v);
-            }}
-            title={userName || 'Account'}
-            aria-label="Account menu"
-            className={`mt-0.5 w-8 h-8 rounded-full overflow-hidden flex items-center justify-center text-[12px] font-semibold shrink-0 transition-all ${
-              profileOpen
-                ? 'bg-[var(--accent)] text-[var(--on-accent)] ring-2 ring-[var(--accent-ring)]'
-                : 'bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            {avatarDataUrl ? (
-              <img src={avatarDataUrl} alt="Profile" className="w-full h-full object-cover" />
-            ) : (
-              userName.slice(0, 1).toUpperCase() || 'V'
-            )}
-          </button>
-        </div>
-      </aside>
-
-      {/* ------------------------------------------------ */}
-      {/* Contextual panel (collapsible)                   */}
-      {/* ------------------------------------------------ */}
-      {!collapsed && (
-        <aside
-          style={{ width: `${sidebarWidth}px` }}
-          className="relative h-full shrink-0 flex flex-col bg-[var(--bg-canvas)] border-r border-[var(--border-subtle)]"
-        >
-          {/* Drag-to-resize handle on right edge */}
-          <div
-            onMouseDown={(e) => {
-              e.preventDefault();
-              resizingRef.current = true;
-              document.body.style.cursor = 'col-resize';
-              document.body.style.userSelect = 'none';
-            }}
-            onDoubleClick={() => setSidebarWidth(264)}
-            className="absolute top-0 right-0 w-1.5 h-full cursor-col-resize hover:bg-[var(--accent)]/40 active:bg-[var(--accent)] transition-colors z-30"
-            title="Drag to resize sidebar (double-click to reset)"
-          />
-
-          {/* Header */}
-          <div className="h-12 px-3 flex items-center justify-between gap-1 drag-region shrink-0">
-            <span className="v-eyebrow truncate pl-1">{panelTitle}</span>
-            <div className="flex items-center gap-0.5 no-drag shrink-0">
-              <button
-                onClick={onOpenMenu}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
-                title="Application menu"
-              >
-                <Menu className="w-4 h-4" />
-              </button>
-              {(canGoBack || canGoForward) && (
-                <>
-                  <button
-                    onClick={onGoBack}
-                    disabled={!canGoBack}
-                    className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors"
-                    title="Back"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={onGoForward}
-                    disabled={!canGoForward}
-                    className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-30 transition-colors"
-                    title="Forward"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </>
-              )}
-              <button
-                onClick={onToggleCollapse}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors"
-                title="Collapse sidebar (Ctrl+Shift+B)"
-              >
-                <PanelLeftClose className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Search trigger */}
-          <div className="px-2.5 pt-0.5 pb-2">
+        <div className="flex-1 min-h-0 overflow-y-auto px-2.5 pt-1 pb-2 flex flex-col">
+          {/* Primary navigation (OpenCode-style flat rows) */}
+          <nav className="space-y-0.5" aria-label="Primary">
+            <button
+              onClick={() => onNewChat()}
+              data-active={!settingsOpen && activeNav === 'chat' && !activeConversationId}
+              className="v-nav-item"
+              title="Home"
+            >
+              <Home className="w-4 h-4 shrink-0" />
+              <span className="flex-1">Home</span>
+            </button>
             <button
               onClick={onOpenSearch}
-              className="w-full flex items-center gap-2 rounded-lg bg-[var(--bg-surface)] px-2.5 py-1.5 text-[12.5px] text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-secondary)] transition-colors"
+              className="v-nav-item"
+              title={`${ui.search} (Ctrl K)`}
             >
-              <Search className="w-3.5 h-3.5 shrink-0" />
-              <span className="flex-1 text-left truncate">{ui.search}</span>
-              <span className="v-kbd">Ctrl K</span>
+              <Search className="w-4 h-4 shrink-0" />
+              <span className="flex-1">{ui.search}</span>
+              <span className="v-kbd shrink-0">Ctrl K</span>
             </button>
-          </div>
+
+            <div className="h-2.5" />
+
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = !settingsOpen && activeNav === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    if (item.id === 'projects' && isActive && onNewProject) {
+                      onNewProject();
+                      return;
+                    }
+                    onSelectNav(item.id);
+                  }}
+                  data-active={isActive}
+                  className="v-nav-item"
+                  title={item.label}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span className="flex-1 truncate">{item.label}</span>
+                  {item.dot && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" />
+                  )}
+                </button>
+              );
+            })}
+
+            <div className="my-2.5 mx-1 border-t border-[var(--border-subtle)]" />
+
+            <button
+              onClick={() => onNewChat()}
+              className="v-nav-item"
+              title={`${ui.newBtn} (Ctrl+N)`}
+            >
+              <Pencil className="w-4 h-4 shrink-0" />
+              <span className="flex-1">{ui.newBtn}</span>
+            </button>
+          </nav>
 
           {/* Threads header */}
-          <div className="group flex items-center justify-between px-3.5 pt-1.5 pb-1.5">
+          <div className="group flex items-center justify-between px-2.5 pt-4 pb-1">
             <button
               onClick={() => setChatsExpanded((v) => !v)}
-              className="flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+              className="flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
             >
               <ChevronDown
-                className={`w-3.5 h-3.5 text-[var(--text-muted)] transition-transform ${
-                  chatsExpanded ? '' : '-rotate-90'
-                }`}
+                className={`w-3 h-3 transition-transform ${chatsExpanded ? '' : '-rotate-90'}`}
               />
-              <span className="text-[12px] font-medium text-[var(--text-secondary)]">
-                {ui.chatsAndTasks}
-              </span>
-              <span className="text-[11px] text-[var(--text-faint)] tabular-nums">
+              <span className="text-[11px] font-medium tracking-[0.04em]">Threads</span>
+              <span className="text-[10.5px] text-[var(--text-faint)] tabular-nums">
                 {visibleChats.length}
               </span>
             </button>
             <button
               onClick={() => setStarredOnly((v) => !v)}
-              className={`p-1.5 rounded-md transition-all ${
+              className={`p-1 rounded-md transition-all ${
                 starredOnly
                   ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                   : 'text-[var(--text-muted)] opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
               }`}
               title={starredOnly ? 'Showing starred only (click for all)' : 'Filter starred chats'}
+              aria-label="Filter starred chats"
             >
               <ListFilter className="w-3.5 h-3.5" />
             </button>
           </div>
 
           {/* Conversation list */}
-          <div className="flex-1 overflow-y-auto px-2 pb-4">
+          <div className="flex-1 min-h-[80px]">
             {chatsExpanded && (
               <div className="space-y-0.5">
                 {displayedChats.length === 0 ? (
-                  <div className="mx-1 mt-1 rounded-xl border border-dashed border-[var(--border-default)] px-3 py-5 text-center">
+                  <div className="mx-1 mt-1 flex flex-col items-center gap-2 rounded-xl border border-dashed border-[var(--border-default)] px-3 py-6 text-center">
+                    <VesperMark size={22} />
                     <p className="text-[12.5px] text-[var(--text-secondary)]">
                       {starredOnly ? 'No starred chats yet.' : 'No chats yet.'}
                     </p>
                     <button
                       onClick={onNewChat}
-                      className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--accent)] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--accent)] hover:underline"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Start a new chat
@@ -638,12 +485,47 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
             )}
           </div>
+        </div>
 
-          {/* Status footer */}
-          <div className="px-3 py-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+        {/* Footer: workspace switch + runtime status + account */}
+        <div className="shrink-0 px-2.5 pt-1.5 pb-2.5">
+          <div
+            className="mb-1.5 flex items-center gap-0.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-[11.5px]"
+            role="group"
+            aria-label="Workspace mode"
+          >
+            <button
+              onClick={() => onChangeWorkspaceMode('chat')}
+              aria-pressed={workspaceMode === 'chat'}
+              title="Chat mode"
+              className={`flex-1 flex items-center justify-center gap-1.5 rounded-md py-1 transition-colors ${
+                workspaceMode === 'chat'
+                  ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <MessageSquare className="w-3 h-3" />
+              {ui.chat || 'Chat'}
+            </button>
+            <button
+              onClick={() => onChangeWorkspaceMode('code')}
+              aria-pressed={workspaceMode === 'code'}
+              title="Code & Artifacts mode"
+              className={`flex-1 flex items-center justify-center gap-1.5 rounded-md py-1 transition-colors ${
+                workspaceMode === 'code'
+                  ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <Code2 className="w-3 h-3" />
+              Code
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 px-1.5 pb-1.5 text-[11px] text-[var(--text-muted)]">
             <button
               onClick={() => onOpenSettings('providers')}
-              className="flex items-center gap-1.5 rounded-md px-1 py-0.5 hover:text-[var(--text-primary)] transition-colors min-w-0"
+              className="flex items-center gap-1.5 rounded-md py-0.5 hover:text-[var(--text-primary)] transition-colors min-w-0"
               title="Manage BYOK providers"
             >
               <span
@@ -658,7 +540,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {connectedMcpCount > 0 && (
               <button
                 onClick={() => onOpenSettings('mcp')}
-                className="flex items-center gap-1.5 rounded-md px-1 py-0.5 hover:text-[var(--text-primary)] transition-colors shrink-0"
+                className="flex items-center gap-1 rounded-md py-0.5 hover:text-[var(--text-primary)] transition-colors shrink-0"
                 title={`${connectedMcpCount} active MCP server${connectedMcpCount === 1 ? '' : 's'}`}
               >
                 <Monitor className="w-3 h-3" />
@@ -666,15 +548,68 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </button>
             )}
           </div>
-        </aside>
-      )}
 
-      {/* ------------------------------------------------ */}
-      {/* Profile popover (anchored to the rail)           */}
-      {/* ------------------------------------------------ */}
+          <button
+            onClick={onOpenHelp}
+            className="v-nav-item"
+            title={`${ui.help} (Ctrl+/)`}
+          >
+            <HelpCircle className="w-4 h-4 shrink-0" />
+            <span className="flex-1">{ui.help}</span>
+          </button>
+          <button
+            onClick={() => onOpenSettings('account')}
+            className="v-nav-item"
+            title={`${ui.settings} (Ctrl+,)`}
+          >
+            <Settings className="w-4 h-4 shrink-0" />
+            <span className="flex-1">{ui.settings}</span>
+            <span className="v-kbd shrink-0">Ctrl ,</span>
+          </button>
+
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setProfileOpen((v) => !v);
+            }}
+            title={userName || 'Account'}
+            aria-label="Account menu"
+            className={`mt-1 w-full flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors ${
+              profileOpen
+                ? 'bg-[var(--bg-hover)]'
+                : 'hover:bg-[var(--bg-hover)]'
+            }`}
+          >
+            <span
+              className={`w-6 h-6 rounded-full overflow-hidden flex items-center justify-center text-[11px] font-semibold shrink-0 ${
+                profileOpen
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)]'
+                  : 'bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)]'
+              }`}
+            >
+              {avatarDataUrl ? (
+                <img src={avatarDataUrl} alt="Profile" className="w-full h-full object-cover" />
+              ) : (
+                userName.slice(0, 1).toUpperCase() || 'V'
+              )}
+            </span>
+            <span className="min-w-0 flex-1 text-left">
+              <span className="block truncate text-[12.5px] font-medium text-[var(--text-primary)] leading-tight">
+                {userName || 'Creator'}
+              </span>
+              <span className="block truncate text-[11px] text-[var(--text-muted)] leading-tight vesper-sensitive">
+                {cloudUser?.email || 'Offline · BYOK'}
+              </span>
+            </span>
+            <ChevronRight className="w-3.5 h-3.5 text-[var(--text-faint)] shrink-0" />
+          </button>
+        </div>
+      </aside>
+
+      {/* Profile popover */}
       {profileOpen && (
         <div
-          className="v-popover absolute left-[58px] bottom-2 z-50 w-[272px] p-1.5 text-[13px]"
+          className="v-popover absolute left-2.5 bottom-[68px] z-50 w-[288px] max-h-[calc(100vh-96px)] overflow-y-auto p-1.5 text-[13px]"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center gap-2.5 px-2 py-2 mb-1 border-b border-[var(--border-subtle)]">

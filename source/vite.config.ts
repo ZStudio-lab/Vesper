@@ -15,6 +15,28 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    watch: {
+      // Keep the dev watcher away from build output and scratch folders. Without
+      // this, Electron verification runs writing profiles inside the repo (or
+      // electron-builder rewriting release/) crash Vite with EBUSY.
+      ignored: [
+        '**/node_modules/**',
+        '**/.git/**',
+        '**/dist/**',
+        '**/dist-electron/**',
+        '**/release/**',
+        '**/shots/**',
+        '**/INSP/**',
+        '**/.tmp/**',
+        '**/.backup/**',
+        '**/.github-pages/**',
+        '**/android/**',
+        '**/website/**',
+        '**/Something/**',
+        '**/branding/**',
+        '**/packaging/**',
+      ],
+    },
   },
   build: {
     outDir: 'dist',

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowUpRight,
   Bell,
   Brain,
@@ -180,7 +181,7 @@ const NAV_ITEMS: Array<{
   { id: 'account', label: 'Account', icon: User },
   { id: 'providers', label: 'BYOK & Keys', icon: CreditCard, dividerAfter: true },
   { id: 'appearance', label: 'Appearance', icon: Palette },
-  { id: 'memory', label: 'Your Vesper', icon: Sparkles },
+  { id: 'memory', label: 'Memory', icon: Sparkles },
   { id: 'capabilities', label: 'Capabilities', icon: Briefcase },
   { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'privacy', label: 'Privacy', icon: Shield },
@@ -190,6 +191,57 @@ const NAV_ITEMS: Array<{
   { id: 'desktop', label: 'Desktop app', icon: Monitor },
   { id: 'about', label: 'About', icon: Info },
 ];
+
+const SECTION_META: Record<SettingsSection, { title: string; subtitle: string }> = {
+  account: {
+    title: 'Account',
+    subtitle: 'Profile, cloud sync and how Vesper addresses you.',
+  },
+  providers: {
+    title: 'Providers',
+    subtitle: 'Connect and manage model providers, API keys and custom endpoints.',
+  },
+  appearance: {
+    title: 'Appearance',
+    subtitle: 'Customize theme, fonts, layout and accessibility.',
+  },
+  memory: {
+    title: 'Memory',
+    subtitle: 'Personalize what Vesper remembers about you.',
+  },
+  capabilities: {
+    title: 'Capabilities',
+    subtitle: 'Tools, voice, web search and advanced model features.',
+  },
+  notifications: {
+    title: 'Notifications',
+    subtitle: 'Choose what Vesper tells you and when.',
+  },
+  privacy: {
+    title: 'Privacy',
+    subtitle: 'Control local data, sync and what leaves this device.',
+  },
+  wellbeing: {
+    title: 'Wellbeing',
+    subtitle: 'Pacing and break reminders for healthier sessions.',
+  },
+  mcp: {
+    title: 'Plugins',
+    subtitle: 'Connect MCP servers and manage Vesper extensions.',
+  },
+  code: {
+    title: 'Code',
+    subtitle: 'Workspace, terminal and coding defaults.',
+  },
+  desktop: {
+    title: 'Desktop app',
+    subtitle: 'Window, shortcuts, storage and update behavior.',
+  },
+  about: {
+    title: 'About',
+    subtitle: 'Version, licenses and credits.',
+  },
+};
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   initialTab,
@@ -465,83 +517,81 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   );
 
   return (
-    <div
-      onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] flex items-center justify-center p-4 sm:p-8"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-[min(940px,90vw)] h-[min(86vh,760px)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[var(--shadow-panel)] flex flex-col overflow-hidden"
-      >
-        {/* Settings top bar */}
-        <div className="h-13 px-5 flex items-center justify-between border-b border-[var(--border-subtle)] shrink-0">
-          <div className="flex items-center gap-2.5">
-            <VesperMark size={20} boxed />
-            <h1 className="font-display text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
-              Settings
-            </h1>
+    <div className="absolute inset-0 z-40 flex bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <div className="flex-1 min-h-0 flex overflow-hidden">
+        {/* OpenCode-style preferences navigation column */}
+        <aside className="w-[252px] shrink-0 overflow-y-auto px-4 py-5 select-none">
+          <div className="flex items-center justify-between px-2">
+            <button
+              onClick={onClose}
+              aria-label="Close settings"
+              title="Close settings"
+              className="flex items-center gap-1.5 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to app
+            </button>
+            <button
+              onClick={onClose}
+              className="v-icon-btn"
+              title="Close preferences (Esc)"
+              aria-label="Close preferences"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            className="v-icon-btn"
-            title="Close Settings"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
 
-        <div className="flex-1 min-h-0 flex">
-          {/* Left Navigation Rail */}
-          <aside className="w-[224px] shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-sidebar)] flex flex-col justify-between p-3 select-none">
-            <div className="space-y-3 overflow-y-auto">
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  value={navSearch}
-                  onChange={(e) => setNavSearch(e.target.value)}
-                  placeholder="Find a setting"
-                  className="v-input !pl-8 !pr-3 !py-1.5"
-                />
-              </div>
+          <div className="relative mt-5 mb-3">
+            <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-2 top-1/2 -translate-y-1/2" />
+            <input
+              value={navSearch}
+              onChange={(e) => setNavSearch(e.target.value)}
+              placeholder="Search preferences"
+              className="w-full bg-transparent border border-transparent focus:border-[var(--border-default)] rounded-lg pl-7 pr-2 py-1.5 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
+            />
+          </div>
 
-              <nav className="space-y-0.5">
-                {filteredNav.map((item) => {
-                  const Icon = item.icon;
-                  const active = section === item.id;
-                  return (
-                    <React.Fragment key={item.id}>
-                      <button
-                        onClick={() => setSection(item.id)}
-                        className={`relative w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors ${
-                          active
-                            ? 'bg-[var(--bg-active)] text-[var(--text-primary)] font-medium'
-                            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {active && (
-                          <span className="absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-[var(--accent)]" />
-                        )}
-                        <Icon
-                          className={`w-4 h-4 shrink-0 ${
-                            active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
-                          }`}
-                        />
-                        <span>{item.label}</span>
-                      </button>
-                      {item.dividerAfter && !navSearch && (
-                        <div className="my-2.5 mx-1 border-t border-[var(--border-subtle)]" />
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </nav>
+          <nav className="space-y-0.5" aria-label="Settings sections">
+            {filteredNav.map((item) => {
+              const Icon = item.icon;
+              const active = section === item.id;
+              return (
+                <React.Fragment key={item.id}>
+                  <button
+                    onClick={() => setSection(item.id)}
+                    data-active={active}
+                    aria-current={active ? 'page' : undefined}
+                    className="v-nav-item"
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </button>
+                  {item.dividerAfter && !navSearch && (
+                    <div className="my-2 mx-2 border-t border-[var(--border-subtle)]" />
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </nav>
+
+          <div className="mt-8 px-2 flex items-center gap-2 text-[10.5px] font-mono text-[var(--text-faint)]">
+            <VesperMark size={14} />
+            <span>VESPER · GPL-3.0-OR-LATER</span>
+          </div>
+        </aside>
+
+        {/* Preferences content */}
+        <div className="flex-1 min-w-0 overflow-y-auto">
+          <div className="v-settings-scope w-full max-w-[780px] px-8 py-8">
+            <div className="mb-6">
+              <h1 className="text-[20px] font-semibold tracking-[-0.02em] leading-tight text-[var(--text-primary)]">
+                {SECTION_META[section].title}
+              </h1>
+              <p className="text-[13px] text-[var(--text-muted)] mt-1.5">
+                {SECTION_META[section].subtitle}
+              </p>
             </div>
-
-          </aside>
-
-          {/* Right Content Area */}
-          <main className="flex-1 overflow-y-auto px-8 py-7">
-            <div className="max-w-2xl space-y-6">
+            <div className="space-y-6">
               {section === 'account' && (
                 <>
                   <div>
@@ -1507,9 +1557,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
             {section === 'capabilities' && (
               <>
-                <h2 className="text-[17px] font-semibold text-[var(--text-primary)]">
-                  Capabilities
-                </h2>
                 <div className="divide-y divide-[var(--border-subtle)]/70 border-y border-[var(--border-subtle)]/70">
                   <div className="py-3.5 flex items-center justify-between gap-4">
                     <div>
@@ -1766,7 +1813,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
             {section === 'privacy' && (
               <>
-                <h2 className="text-[17px] font-semibold text-[var(--text-primary)]">Privacy</h2>
                 <div className="divide-y divide-[var(--border-subtle)]/70 border-y border-[var(--border-subtle)]/70">
                   <div className="py-4 flex items-center justify-between gap-4">
                     <div>
@@ -2237,9 +2283,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
             {section === 'desktop' && (
               <>
-                <h2 className="text-[17px] font-semibold text-[var(--text-primary)]">
-                  Desktop app
-                </h2>
                 <div className="divide-y divide-[var(--border-subtle)]/70 border-y border-[var(--border-subtle)]/70">
                   <div className="py-3.5 flex items-center justify-between gap-4">
                     <div className="text-[14px] font-medium text-[var(--text-primary)]">
@@ -2536,9 +2579,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             )}
 
             {section === 'about' && <VesperAbout appVersion={appVersion} />}
+            </div>
           </div>
-        </main>
-      </div>
+        </div>
       </div>
     </div>
   );
